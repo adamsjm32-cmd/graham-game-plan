@@ -387,13 +387,35 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 .sq-back{position:fixed;right:14px;bottom:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .sq-back[hidden]{display:none}
 .sq-hint .row{margin:6px 0}
+.dl-pick{display:flex;flex-wrap:wrap;gap:6px}
+.dl-pick button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.dl-pick button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.dlab-pic{position:relative;width:100%;max-width:560px;margin:8px auto 4px}
+.dlab-pic svg{display:block;width:100%;height:auto}
+.dz{position:absolute;transform:translate(-50%,-50%);min-height:26px;padding:2px 4px;border:2px dashed var(--sci);border-radius:8px;background:var(--card);color:var(--ink);font:700 12px/1.15 var(--body,inherit);cursor:pointer;display:grid;place-items:center;text-align:center}
+.dz.filled{border-style:solid;background:var(--sci-soft)}
+.dz.hover{outline:3px solid var(--gold)}
+.dz.ok{border-color:#1a8f4a;background:rgba(26,143,74,.2)}
+.dz.bad{border-color:#e07a00;background:rgba(224,122,0,.22)}
+.paint{cursor:pointer;--pc:#9AA4B5}.paint .shaft{stroke:var(--pc)}.paint .head{fill:var(--pc)}
+.paint.ok{filter:drop-shadow(0 0 3px #1a8f4a)}.paint.bad{filter:drop-shadow(0 0 5px #e07a00)}
+.dtray{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:40px;padding:8px;border-radius:12px;background:var(--soft)}
+.dchip{padding:7px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dchip.sel{background:var(--gold);color:#14213D}.dchip.used{opacity:.35}
+.dghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dl-out{margin:6px 0}
+.dl-steps{margin-top:12px;padding-top:10px;border-top:2px solid var(--line)}
+.dl-steplist{display:flex;flex-direction:column;gap:6px}
+.dl-step{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:15px;cursor:pointer}
+.dl-step.on{border-color:var(--sci);background:var(--sci-soft)}
+.dl-num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--sci);font-weight:700}
 .sq-send{display:flex;flex-direction:column;gap:6px;background:var(--math-soft);border:2px solid var(--math);border-radius:14px;padding:12px;margin:6px 0}
 .sq-send a.gbtn{align-self:flex-start;text-decoration:none}
 </style>
 
 <div class="wrap">
   <header>
-    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED SAT, DEC 5</span>
+    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED MON, DEC 7</span>
     <h1>Graham's Two-Week Game Plan</h1>
     <p class="sub">A running plan, refreshed every Sunday or Monday: this week, next week, and every past week saved. Each assignment from Google Classroom is placed on the night you'll work on it. Check boxes as you go.</p>
     <p class="sub"><a href="spelling/" target="_blank" rel="noopener" style="font-weight:700">Open Reps: spelling and math facts</a></p>
@@ -482,8 +504,8 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     <div class="card">
       <span class="tag">SCIENCE · MISS MORIELLO · UNIT TEST TUE 12/8</span>
       <h2>Oceans, Atmosphere &amp; Climate test coach</h2>
-      <p>This coach follows Miss Moriello’s study guide, question by question, in 7 parts. The notes in each part come from her slides and class notes. Read a part, cover it, then say it without looking.</p>
-      <div class="sk-rep"><span>Sun 12/6 · Parts 1–4 + Vocab deck · 25 min</span><span>Mon 12/7 · Parts 5–7 + practice quiz · 25 min</span><span>Mon 12/7 · Extra help after school with Miss Moriello</span><span>Tue morning · My misses deck · 5 min</span></div>
+      <p>This coach follows Miss Moriello’s study guide, question by question, in 7 parts. Every “say it without looking” check now matches <b>her answer key</b> (posted Dec 5). Read a part, cover it, say it, then build the diagrams in the <b>Diagram Lab</b>.</p>
+      <div class="sk-rep"><span>Mon 12/7 · Diagram Lab: all 6 · 10 min</span><span>Mon 12/7 · Parts 5–7 checks + practice quiz · 15 min</span><span>Tue morning · My misses deck + sea/land breeze steps · 5 min</span></div>
     </div>
 
     <div class="card">
@@ -543,7 +565,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
             <li>The rest is <b>absorbed</b> by Earth’s surface, land and ocean, and the surface heats up.</li>
             <li>The warm surface then <b>transfers energy to the air</b> right above it. Air mostly gets its energy from the ground and water, not straight from the sun.</li>
           </ul>
-          <details class="sg-check"><summary>✔ Say it without looking: explain how air gets energy in 3 steps using reflect, absorb and light waves. Then tap to check.</summary><p>1) The sun sends energy as electromagnetic light waves. 2) Some is reflected back to space, and the rest is absorbed by the land and ocean, which heat up. 3) The warm land and ocean transfer energy to the air above them.</p></details>
+          <details class="sg-check"><summary>✔ Say it without looking: explain how air gets energy in 3 steps using reflect, absorb and light waves. Then tap to check.</summary><p>Her answer: Electromagnetic waves from the sun radiate down onto Earth. The surface absorbs some energy and reflects some back, where it is transferred to the air. Q2: When solar energy hits land, it heats up quickly. When it hits water, it heats up slowly.</p></details>
         </div>
       </details>
 
@@ -579,9 +601,9 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
             <li>Warm water <b>heats the air</b> above it, and <b>wind carries</b> that warm air over the land. Thermal energy always moves from <b>warmer to cooler</b>.</li>
             <li>Cold water <b>cools the air</b>, and the cool wind lowers the temperature on the coast.</li>
             <li>The lesson example: Ireland is farther north than Maine but has milder winters, thanks to a warm current (the Gulf Stream).</li>
-            <li>For Q9, look back at Part 3: what pushes the water, and what makes it curve? (Continents also bend currents.)</li>
+            <li>For Q9, Miss Moriello’s two factors: what <b>pushes</b> the water, and what makes a current <b>change direction</b> when it runs into it?</li>
           </ul>
-          <details class="sg-check"><summary>✔ Say it without looking: answer 7A, 7B and 8. Then tap to check.</summary><p>7A) Location A. 7B) The warm ocean water transfers thermal energy to the cooler air above it, and wind carries that warm air over the land. 8) Warm currents make places warmer than normal for their latitude; cold currents make them cooler. 9) Global winds and the Coriolis effect (Earth’s rotation). If your notes list it a little differently, your notes win.</p></details>
+          <details class="sg-check"><summary>✔ Say it without looking: answer 7A, 7B and 8. Then tap to check.</summary><p>7A) Location A. 7B) Location A has a warm current from the equator. Thermal energy from the warm water transfers to the cooler air and raises the air temperature. 8) Currents from the equator make temperatures warmer; currents from the poles make temperatures colder. 9) <b>Wind</b> and <b>landmasses</b> (landmasses make currents change direction). For the drawing: northern currents turn <b>clockwise</b>.</p></details>
         </div>
       </details>
 
@@ -613,7 +635,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
             <li>Near <b>30° (the Horse Latitudes)</b> the cool air’s particles slow down and move <b>closer together</b>. It is <b>denser</b>, so it <b>sinks</b> and makes <b>high pressure</b>.</li>
             <li>The sinking air spreads out along the ground: <b>trade winds</b> blow back toward the equator, <b>westerlies</b> blow toward the poles. The Coriolis effect curves them.</li>
           </ul>
-          <details class="sg-check"><summary>✔ Say it without looking: explain the loop from the equator to 30° using the words dense, rises, sinks, pressure. Then tap to check.</summary><p>10) The sun hits the equator directly, so the air gets very warm. 11) Warm air particles spread apart, so the air is less dense and rises (low pressure). 12) Near 30° the air cools, its particles slow down and move closer together, it becomes denser and sinks (high pressure), then it flows along the surface as the trade winds and westerlies.</p></details>
+          <details class="sg-check"><summary>✔ Say it without looking: explain the loop from the equator to 30° using the words dense, rises, sinks, pressure. Then tap to check.</summary><p>10) The sun hits the equator directly, making it hot. At the poles sunlight hits indirectly (spread out) because Earth is curved, so it’s not as warm. 11) Warm air particles spread apart, so the air is less dense and rises (low pressure). 12) Near 30° the air cools, its particles slow down and move closer together, it becomes denser and sinks (high pressure), then it flows along the surface as the trade winds and westerlies.</p></details>
         </div>
       </details>
 
@@ -630,7 +652,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
             <div class="look"><b>🌙 LAND BREEZE · NIGHT</b><br>Land = cool (H) · Water = warm (L)<ol class="sg-list"><li>Warm, less dense air <b>rises</b> off the water.</li><li>The warm air <b>cools</b> as it rises.</li><li>It flows toward the land.</li><li>The cooled air <b>sinks</b> over the land (more dense).</li><li>Wind blows <b>from the cool land</b> (H) to the warm water (L).</li></ol></div>
           </div>
           <p class="sub">Practice the labeling in the <b>Draw it</b> card below. Red arrows = warm air, blue arrows = cool air.</p>
-          <details class="sg-check"><summary>✔ Say it without looking: the 5 steps of a sea breeze, then flip everything for a land breeze. Then tap to check.</summary><p>Sea breeze (day): warm air rises over land → cools as it rises → flows toward the water → cool dense air sinks over the water → cool air blows from the sea (H) to the land (L). Land breeze (night): warm air rises off the water → cools → flows toward land → sinks over the land → wind blows from the land (H) to the water (L).</p></details>
+          <details class="sg-check"><summary>✔ Say it without looking: the 5 steps of a sea breeze, then flip everything for a land breeze. Then tap to check.</summary><p><b>Miss Moriello’s sea breeze:</b> Air becomes less dense and has low pressure as it heats up quickly over land. It gets pulled over the water where it is cooler. As air cools it becomes more dense, has high pressure, and sinks. <b>Her land breeze:</b> During the night water is warmer for longer. Air above the water rises and gets pulled over the land where it is cooler. Air becomes more dense as it cools and sinks.</p></details>
         </div>
       </details>
 
@@ -655,17 +677,25 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
             <li>The air takes on the temperature of the surface below it. That temperature difference is what makes the sea and land breezes in Part 6.</li>
             <li>Bonus from the practice sheet: being close to water keeps a town’s temperature milder. That is why Trumbull gets more snow days than towns on the shore.</li>
           </ul>
-          <details class="sg-check"><summary>✔ Say it without looking: answer 19, 20, 22 and 23. Then tap to check.</summary><p>19) Land (sand). 20) Land (sand). 22) In a solid the molecules touch, so energy transfers quickly and it heats up fast; in water the molecules move freely and take longer to transfer energy, and water has a high heat capacity, so it heats slowly. 23) During the day the air over land gets warmer than the air over water (and at night the air over land gets cooler). That difference makes pressure differences, which make wind.</p></details>
+          <details class="sg-check"><summary>✔ Say it without looking: answer 19, 20, 22 and 23. Then tap to check.</summary><p>19) Land (sand). 20) Land (sand). 22) Land: molecules close together make energy transfer faster; LOW heat capacity, it doesn’t need as much energy to heat up. Water: molecules moving and farther apart make energy transfer slower; HIGH heat capacity, it needs more energy. 23) Land heats up and cools off quickly, so the air above land gets hotter (day) and colder (night) than the air above water.</p></details>
         </div>
       </details>
 
       </div>
     </div>
 
+    <div class="card" id="dlab">
+      <span class="lbl">Diagram Lab · the test asks you to label and draw · about 10 min</span>
+      <h3>Build the 6 diagrams from the study guide</h3>
+      <p class="sub">Drag each label onto its box. Tap the arrows to color them: tap once for <b style="color:#D7263D">red = warm air</b>, twice for <b style="color:#1D6FD8">blue = cool air</b>. Then tap <b>Check my diagram</b>. Stuck? <b>Show me</b> gives Miss Moriello’s answer, then build it again yourself.</p>
+      <div class="dl-pick" id="dlPick"></div>
+      <div id="dlStage"></div>
+    </div>
+
     <div class="card" id="oacQuizCard">
       <span class="lbl">Practice quiz · all 7 parts · about 12 min</span>
       <h3>Unit test practice quiz</h3>
-      <p class="sub">21 questions, 3 from each part. A wrong answer gives you a hint that sends you to the right part. Find it, come back, try again. Your score for each part shows at the end.</p>
+      <p class="sub">22 questions from all 7 parts. A wrong answer gives you a hint that sends you to the right part. Find it, come back, try again. Your score for each part shows at the end.</p>
       <div class="row"><button type="button" class="gbtn" id="oqStart">Start the quiz</button><span class="sub" id="oqLast"></span></div>
       <div class="qbox" id="oqBox" aria-live="polite" hidden></div>
       <div id="oqResults" hidden></div>
@@ -1590,9 +1620,9 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
      bigs:[['TUE 12/8','SCIENCE: Oceans, Atmosphere & Climate unit test','Miss Moriello · study guide + coach','#oac'],['MON 12/7','Science extra help after school','Miss Moriello · bring one question'],['MON 12/7','Trimester 1 Reflection','Mrs. Marini · Report Card Check-In'],['WED 12/9','Math: Unit 4 Fraction Operations Review','Mr. DeNuzzo · Pear Assessment · 34 Qs · no calculator · 42 pts'],['THU 12/10','Winter Workshop (optional)','Grade 6 · study skills + organization · sign-up form on Classroom']],
      days:[
       ['2026-12-07','Mon 12/7',[['e07a','ela','TRIMESTER 1 REFLECTION: Report Card Check-In worksheet (Marini)',0,1],['e07b','sci','Science extra help after school (Moriello)',0,1,'#oac']],
-        [['e07c','sci','Science test tomorrow: coach Parts 5–7, then the practice quiz. Redo every miss.',25,0,'#oac'],['e07d','math','Pear Assessment Unit 4 review: start it (34 Qs, no calculator, due Wed). Do 12 tonight.',20,0],['e07e','span','Spanish: the Thanksgiving activity (11/24) still says Missing. Ask Ms. Bedoya if it still counts.',2,0],['e07f',...CHECK]]],
+        [['e07c','sci','Science test tomorrow: Diagram Lab (all 6), then the practice quiz. Redo every miss.',25,0,'#oac'],['e07d','math','Pear Assessment Unit 4 review: start it (34 Qs, no calculator, due Wed). Do 12 tonight.',20,0],['e07e','span','Spanish: the Thanksgiving activity (11/24) still says Missing. Ask Ms. Bedoya if it still counts.',2,0],['e07f',...CHECK]]],
       ['2026-12-08','Tue 12/8',[['e08a','sci','SCIENCE TEST: Oceans, Atmosphere & Climate (Moriello)',0,1,'#oac']],
-        [['e08b','sci','Before school: My misses flashcard deck',5,0,'#oac'],['e08c','math','Pear Assessment: next 12 questions',20,0],['e08d',...CHECK]]],
+        [['e08b','sci','Before school: My misses deck + put the sea and land breeze steps in order',5,0,'#oac'],['e08c','math','Pear Assessment: next 12 questions',20,0],['e08d',...CHECK]]],
       ['2026-12-09','Wed 12/9',[['e09a','math','UNIT 4 FRACTION OPERATIONS REVIEW, Pear Assessment (DeNuzzo, 42 pts)',0,1]],
         [['e09b','math','Finish the last Pear questions before class. Watch for the Unit 4 test date.',15,0],['e09c',...CHECK]]],
       ['2026-12-10','Thu 12/10',[['e10a','skill','Winter Workshop, if you signed up (study skills + organization)',0,1]],
@@ -2596,6 +2626,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       ['Same latitude: warm current at A, cold current at B. Which is warmer?','Location A, the one with the warm current.'],
       ['How does thermal energy move between warm ocean water and the air?','From the warm water to the cooler air above it. Wind carries that warm air over the land.'],
       ['How do currents affect the places they pass?','Warm currents make places warmer than normal for their latitude. Cold currents make them cooler.'],
+      ['What two factors determine how ocean currents move?','Wind and landmasses (landmasses make currents change direction).'],
       ['How does sunlight hit the equator, and what does that do to the air?','Directly, so the equator gets the most energy and the warmest air.'],
       ['Why does air over the equator rise?','Warm air particles spread apart, so it is less dense. Less dense air rises (low pressure).'],
       ['What happens to the air near 30° (Horse Latitudes)?','It cools, its particles slow down and move closer together, it gets denser and sinks (high pressure).'],
@@ -2673,6 +2704,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     [3,'If global winds get stronger, surface currents will…',['Move faster','Move slower','Stop','Turn into deep currents'],'More wind energy transfers to the water, so it moves faster.','Go to <b>Part 3</b>. Read the last bullet and think: more energy in the wind means…?'],
     [4,'Two towns are at the same latitude. Town A has a warm current. Town B has a cold current. Which is warmer?',['Town A','Town B','They are the same','You can’t tell'],'The warm current heats the air, and wind carries it over Town A.','Go to <b>Part 4</b>. Look at the picture: which side has the red arrow?'],
     [4,'Where do cold ocean currents come from?',['Near the poles','Near the equator','From deep underground','From rivers'],'The poles get indirect sunlight, so their water is cold.','Go to <b>Part 4</b>. Read the first bullet.'],
+    [4,'On the study guide, what two factors determine how ocean currents move?',['Wind and landmasses','Salt and sand','The moon and the sun','Rain and rivers'],'Wind pushes the water, and landmasses make currents change direction.','Go to <b>Part 4</b>. Read the Q9 bullet: what pushes the water, and what does it run into?'],
     [4,'How does a warm current warm a coastal town?',['The warm water heats the air, and wind carries the warm air over the land','The warm water flows up onto the land','The current blocks the sun','The current makes the town’s soil darker'],'Energy moves from the warm water to the air, then wind brings it ashore.','Go to <b>Part 4</b>. Read the second bullet.'],
     [5,'Why is the air over the equator so warm?',['The sun hits it directly','It is closest to the moon','It has the most wind','The water there is salty'],'Direct sunlight = the most energy.','Go to <b>Part 5</b>. Read the first bullet.'],
     [5,'Why does the warm air over the equator rise?',['Its particles spread apart, so it is less dense','Its particles pack together, so it is more dense','The wind pushes it up','Cold air pulls it up'],'Less dense air rises.','Go to <b>Part 5</b>. Read the second bullet.'],
@@ -2735,6 +2767,131 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     res.querySelector('#oqAgain').addEventListener('click',()=>{round=1;firstTry={};hintsUsed=0;start(Q.map((_,n)=>n))});
   }
   startBtn.addEventListener('click',()=>{round=1;firstTry={};hintsUsed=0;start(Q.map((_,n)=>n))});
+})();
+</script>
+<script>
+// Diagram Lab for the Oceans, Atmosphere & Climate test: drag labels, tap arrows to color, put steps in order (added Dec 7, matches Miss Moriello's answer key)
+(function(){
+  const root=document.getElementById('dlab');if(!root)return;
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  const RED='#D7263D',BLUE='#1D6FD8',GRAY='#9AA4B5';
+  function arrow(x1,y1,x2,y2,ans,dash){const a=Math.atan2(y2-y1,x2-x1),h=13,w=8;
+    const bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a),p1=[bx+w*Math.sin(a),by-w*Math.cos(a)],p2=[bx-w*Math.sin(a),by+w*Math.cos(a)];
+    return `<g class="paint" data-ans="${ans}" role="button" tabindex="0" aria-label="Arrow: tap to color it"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="22"/><line class="shaft" x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width="6" stroke-linecap="round" ${dash?'stroke-dasharray="8 6"':''}/><polygon class="head" points="${x2},${y2} ${p1.join(',')} ${p2.join(',')}"/></g>`}
+  function plainArrow(x1,y1,x2,y2,col,dash){const a=Math.atan2(y2-y1,x2-x1),h=11,w=7;const bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);
+    return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''}/><polygon fill="${col}" points="${x2},${y2} ${bx+w*Math.sin(a)},${by-w*Math.cos(a)} ${bx-w*Math.sin(a)},${by+w*Math.cos(a)}"/>`}
+  const palm=`<path d="M335 182 q4 -40 -2 -70" stroke="#7a5a2b" stroke-width="5" fill="none"/><path d="M333 112 q-24 -10 -40 6 M333 112 q-6 -22 -26 -26 M333 112 q16 -20 38 -14 M333 112 q24 0 34 18" stroke="#2f8f46" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const shore=`<rect x="0" y="185" width="205" height="65" fill="var(--sci-soft)" stroke="var(--line)"/><path d="M10 205 q10 -6 20 0 t20 0 t20 0 M110 225 q10 -6 20 0 t20 0 t20 0" stroke="var(--sci)" stroke-width="2" fill="none"/><text x="100" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">WATER</text><path d="M205 250 V180 Q300 170 400 176 V250 Z" fill="#d9c79a" stroke="var(--line)"/><text x="300" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#3b2f16">LAND</text>`+palm;
+  const D=[
+   {id:'energy',name:'How air gets energy',ask:'Study guide #1: “Create a model to show how air gets energy.” Label the sun, the light waves, the sand, and the energy arrows.',
+    vb:[400,240],
+    svg:`<rect x="0" y="182" width="400" height="58" fill="#e8cf8f" stroke="var(--line)"/><circle cx="45" cy="42" r="26" fill="var(--gold)"/><g stroke="var(--gold)" stroke-width="3"><line x1="45" y1="4" x2="45" y2="10"/><line x1="83" y1="42" x2="77" y2="42"/><line x1="72" y1="15" x2="67" y2="20"/></g>`+
+      plainArrow(70,62,225,178,'#E0A100')+`<polyline points="80,75 100,72 112,88 132,85 144,101 164,98 176,114 196,111 208,127" fill="none" stroke="#E0A100" stroke-width="2"/>`+
+      plainArrow(232,176,318,72,'#7d8799',true)+arrow(70,178,70,122,'red')+arrow(108,178,108,122,'red'),
+    zones:[[128,30,92,'Sun'],[160,140,104,'Light waves'],[352,112,84,'Reflect'],[232,212,84,'Absorb'],[345,212,84,'Sand'],[90,102,110,'Heats the air']],
+    chips:['Sun','Light waves','Reflect','Absorb','Sand','Heats the air'],
+    tip:'Tap the 2 short arrows coming off the sand: what color is energy going UP into the air?',
+    key:'Light waves come down from the sun. Some light is REFLECTED (bounces off). The rest is ABSORBED by the sand, which warms up and heats the air above it (red arrows going up).'},
+   {id:'sea',name:'Sea breeze (day)',ask:'Study guide #13: label high and low pressure, the warm and cold surfaces, and the warm and cold wind currents.',
+    vb:[400,250],
+    svg:shore+arrow(318,48,92,48,'red')+arrow(70,58,70,150,'blue')+arrow(92,164,318,164,'blue')+arrow(340,150,340,58,'red'),
+    zones:[[200,104,86,'☀️ Day'],[118,104,54,'H'],[282,104,54,'L'],[100,212,70,'COOL'],[300,212,70,'WARM']],
+    chips:['H','L','WARM','COOL','☀️ Day','🌙 Night'],
+    tip:'Tap each arrow to color it. Red = warm air. Blue = cool air.',
+    key:'DAY. Land = WARM, low pressure (L): warm air RISES over the land (red), flows over the water (red), cools and SINKS over the water (blue), high pressure (H), then blows from the water onto the land (blue).',
+    steps:['The sun heats the land up quickly.','Warm air over the land becomes less dense (low pressure) and rises.','The air gets pulled out over the water, where it is cooler.','As the air cools, it becomes more dense (high pressure) and sinks.','Cool air blows from the water toward the land: a sea breeze.']},
+   {id:'land',name:'Land breeze (night)',ask:'Study guide #16: label high and low pressure, the warm and cold surfaces, and the warm and cold wind currents.',
+    vb:[400,250],
+    svg:shore+arrow(92,48,318,48,'red')+arrow(340,58,340,150,'blue')+arrow(318,164,92,164,'blue')+arrow(70,150,70,58,'red'),
+    zones:[[200,104,86,'🌙 Night'],[118,104,54,'L'],[282,104,54,'H'],[100,212,70,'WARM'],[300,212,70,'COOL']],
+    chips:['H','L','WARM','COOL','☀️ Day','🌙 Night'],
+    tip:'Tap each arrow to color it. Red = warm air. Blue = cool air.',
+    key:'NIGHT. Water stays WARM longer: warm air RISES off the water (red), low pressure (L). It flows over the land (red), cools and SINKS over the COOL land (blue), high pressure (H), then blows from the land out to the water (blue).',
+    steps:['At night the land cools off fast, but the water stays warmer longer.','Warm air over the water becomes less dense (low pressure) and rises.','The air gets pulled over the land, where it is cooler.','As the air cools, it becomes more dense (high pressure) and sinks.','Cool air blows from the land out to the water: a land breeze.']},
+   {id:'global',name:'Global winds',ask:'Study guide #10–12: where air rises and sinks, the calm areas, and the wind belts.',
+    vb:[400,300],
+    svg:`<circle cx="150" cy="150" r="125" fill="var(--sci-soft)" stroke="var(--line)" stroke-width="2"/><line x1="25" y1="150" x2="275" y2="150" stroke="var(--ink)" stroke-width="2.5"/><line x1="42" y1="87.5" x2="258" y2="87.5" stroke="var(--ink)" stroke-dasharray="5 4"/><line x1="42" y1="212.5" x2="258" y2="212.5" stroke="var(--ink)" stroke-dasharray="5 4"/><line x1="88" y1="41.7" x2="212" y2="41.7" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <g font-size="11" font-weight="700" fill="var(--ink)"><text x="2" y="46">60°N</text><text x="2" y="92">30°N</text><text x="2" y="155">0°</text><text x="2" y="217">30°S</text></g>
+      <g stroke="var(--muted)" stroke-width="1.5"><line x1="275" y1="150" x2="290" y2="150"/><line x1="258" y1="87.5" x2="290" y2="87.5"/><line x1="258" y1="212.5" x2="290" y2="212.5"/><line x1="200" y1="33" x2="290" y2="33"/></g>`+
+      arrow(225,170,225,132,'red')+arrow(225,62,225,98,'blue'),
+    zones:[[150,118,104,'Trade winds'],[150,66,100,'Westerlies'],[342,33,106,'Polar easterlies'],[342,87.5,106,'Horse Latitudes'],[342,150,106,'Doldrums'],[342,212.5,106,'Horse Latitudes']],
+    chips:['Doldrums','Horse Latitudes','Horse Latitudes','Trade winds','Westerlies','Polar easterlies'],
+    tip:'Tap the 2 arrows: the one at the equator shows air RISING, the one at 30° shows air SINKING. Which is warm, which is cool?',
+    key:'Equator (0°): direct sun, warm air RISES (red) = the Doldrums, calm. Near 30°: the air cools, gets dense and SINKS (blue) = the Horse Latitudes, calm. Between 0° and 30°: Trade winds. Between 30° and 60°: Westerlies. Near the poles: Polar easterlies.'},
+   {id:'curr',name:'Currents + climate',ask:'Study guide #7: draw the currents passing Location A (warm current) and Location B (cold current) with arrows.',
+    vb:[400,230],
+    svg:`<rect x="150" y="22" width="100" height="186" rx="14" fill="#d9c79a" stroke="var(--line)"/><text x="200" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">NORTH POLE (cold water starts here)</text><text x="200" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">EQUATOR (warm water starts here)</text><circle cx="160" cy="115" r="6" fill="var(--ink)"/><text x="170" y="120" font-size="14" font-weight="700" fill="#3b2f16">B</text><circle cx="240" cy="115" r="6" fill="var(--ink)"/><text x="218" y="120" font-size="14" font-weight="700" fill="#3b2f16">A</text>`+
+      arrow(122,30,122,200,'blue')+arrow(278,200,278,30,'red'),
+    zones:[[58,78,100,'Cold current'],[342,78,100,'Warm current'],[58,152,100,'Cooler climate'],[342,152,100,'Warmer climate']],
+    chips:['Warm current','Cold current','Warmer climate','Cooler climate'],
+    tip:'Tap each arrow to color it. Which current comes DOWN from the pole? Which comes UP from the equator?',
+    key:'Location A: a WARM current flows up from the equator (red), heats the air, so A has the warmer climate. Location B: a COLD current flows down from the pole (blue), so B is cooler. In the Northern Hemisphere currents turn clockwise.'},
+   {id:'mol',name:'Solid vs. liquid',ask:'Study guide #21–22: draw the molecules of a solid (land) and a liquid (water), and explain heating speed and heat capacity.',
+    vb:[400,240],
+    svg:`<rect x="20" y="42" width="170" height="110" rx="8" fill="#f3e6c4" stroke="var(--line)" stroke-width="2"/><g fill="#a67c2e">${[0,1,2].map(r=>[0,1,2,3,4,5,6].map(c=>`<circle cx="${45+c*20}" cy="${72+r*20}" r="9"/>`).join('')).join('')}</g><rect x="210" y="42" width="170" height="110" rx="8" fill="var(--sci-soft)" stroke="var(--line)" stroke-width="2"/><g fill="var(--sci)">${[[240,70],[290,64],[345,78],[262,112],[318,120],[360,132],[232,136],[300,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g><g stroke="var(--sci)" stroke-width="2"><path d="M252 62 l6 -5 M302 56 l6 -5 M357 70 l6 -5 M274 104 l6 -5"/></g>`,
+    zones:[[105,22,150,'Solid (land)'],[295,22,150,'Liquid (water)'],[105,178,150,'Heats + cools FAST'],[295,178,150,'Heats + cools SLOW'],[105,216,150,'Low heat capacity'],[295,216,150,'High heat capacity']],
+    chips:['Solid (land)','Liquid (water)','Heats + cools FAST','Heats + cools SLOW','Low heat capacity','High heat capacity'],
+    tip:'Look at the molecules: which ones are touching? Touching molecules pass energy faster.',
+    key:'Solid (land): molecules close together and touching, so energy transfers faster. It heats up and cools off FAST: low heat capacity. Liquid (water): molecules moving and farther apart, energy transfers slower. It heats and cools SLOW: high heat capacity, it needs more energy.'}
+  ];
+  const pick=root.querySelector('#dlPick'),stage=root.querySelector('#dlStage');
+  D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+d.name;b.setAttribute('aria-pressed',i===0);b.addEventListener('click',()=>{pick.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(i)});pick.appendChild(b)});
+  let ghost=null;
+  function render(i){
+    const d=D[i];const [W,H]=d.vb;
+    stage.textContent='';
+    const head=document.createElement('div');head.innerHTML=`<h3 style="margin:6px 0 2px">${d.name}</h3><p class="sub">${d.ask}</p>`;stage.appendChild(head);
+    const wrap=document.createElement('div');wrap.className='dlab-pic';
+    wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.name} diagram">${d.svg}</svg>`;
+    stage.appendChild(wrap);
+    const placed={};let sel=null;
+    const tray=document.createElement('div');tray.className='dtray';
+    const chips=shuffle(d.chips.map((t,n)=>({t,n})));
+    chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='dchip';b.textContent=c.t;b.dataset.n=c.n;c.el=b;tray.appendChild(b)});
+    const zones=d.zones.map(([x,y,w,ans],k)=>{const z=document.createElement('button');z.type='button';z.className='dz';z.style.left=(x/W*100)+'%';z.style.top=(y/H*100)+'%';z.style.width=(w/W*100)+'%';z.textContent='?';z.setAttribute('aria-label','Drop zone '+(k+1));wrap.appendChild(z);return {z,ans,k}});
+    const tipP=document.createElement('p');tipP.className='sub';tipP.innerHTML='<b>How:</b> drag a label onto a box (or tap a label, then tap a box). '+d.tip;stage.insertBefore(tipP,wrap);
+    stage.appendChild(tray);
+    const ctr=document.createElement('div');ctr.className='row';ctr.innerHTML='<button type="button" class="gbtn" data-a="check">Check my diagram</button><button type="button" class="gbtn ghost" data-a="show">Show me</button><button type="button" class="gbtn ghost" data-a="reset">Start over</button>';stage.appendChild(ctr);
+    const out=document.createElement('p');out.className='dl-out';out.setAttribute('aria-live','polite');stage.appendChild(out);
+    function clearMarks(){zones.forEach(o=>o.z.classList.remove('ok','bad'));wrap.querySelectorAll('.paint').forEach(g=>g.classList.remove('ok','bad'));out.textContent=''}
+    function refresh(){zones.forEach(o=>{const c=placed[o.k];o.z.textContent=c?c.t:'?';o.z.classList.toggle('filled',!!c)});chips.forEach(c=>{const used=Object.values(placed).includes(c);c.el.classList.toggle('used',used);c.el.classList.toggle('sel',sel===c)})}
+    function place(c,o){Object.keys(placed).forEach(k=>{if(placed[k]===c)delete placed[k]});placed[o.k]=c;sel=null;clearMarks();refresh()}
+    zones.forEach(o=>o.z.addEventListener('click',()=>{if(sel){place(sel,o)}else if(placed[o.k]){delete placed[o.k];clearMarks();refresh()}}));
+    chips.forEach(c=>{
+      c.el.addEventListener('pointerdown',e=>{if(e.button>0)return;const sx=e.clientX,sy=e.clientY;let drag=false;c.el.setPointerCapture(e.pointerId);
+        const move=ev=>{if(!drag&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){drag=true;ghost=c.el.cloneNode(true);ghost.className='dchip dghost';document.body.appendChild(ghost)}
+          if(drag){ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+'px';zones.forEach(o=>{const r=o.z.getBoundingClientRect();o.z.classList.toggle('hover',ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)})}};
+        const up=ev=>{c.el.removeEventListener('pointermove',move);c.el.removeEventListener('pointerup',up);c.el.removeEventListener('pointercancel',up);
+          if(drag){ghost.remove();ghost=null;const hit=zones.find(o=>{const r=o.z.getBoundingClientRect();return ev.clientX>=r.left-6&&ev.clientX<=r.right+6&&ev.clientY>=r.top-8&&ev.clientY<=r.bottom+8});zones.forEach(o=>o.z.classList.remove('hover'));if(hit)place(c,hit)}
+          else{sel=sel===c?null:c;refresh()}};
+        c.el.addEventListener('pointermove',move);c.el.addEventListener('pointerup',up);c.el.addEventListener('pointercancel',up)});
+      c.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=sel===c?null:c;refresh()}})});
+    const cyc=[GRAY,RED,BLUE];
+    wrap.querySelectorAll('.paint').forEach(g=>{g.dataset.c='0';g.style.setProperty('--pc',GRAY);
+      const tap=()=>{const n=(+g.dataset.c+1)%3;g.dataset.c=n;g.style.setProperty('--pc',cyc[n]);clearMarks()};
+      g.addEventListener('click',tap);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}})});
+    ctr.querySelector('[data-a=check]').addEventListener('click',()=>{let ok=0,tot=0;
+      zones.forEach(o=>{tot++;const c=placed[o.k];const good=c&&c.t===o.ans;if(good)ok++;o.z.classList.toggle('ok',!!good);o.z.classList.toggle('bad',!good)});
+      wrap.querySelectorAll('.paint').forEach(g=>{tot++;const want=g.dataset.ans==='red'?'1':'2';const good=g.dataset.c===want;if(good)ok++;g.classList.toggle('ok',good);g.classList.toggle('bad',!good)});
+      out.innerHTML=ok===tot?`<b>${ok} of ${tot}. Perfect diagram!</b> Now draw it on scrap paper from memory.`:`<b>${ok} of ${tot} right.</b> Fix the orange ones, then check again.`});
+    ctr.querySelector('[data-a=show]').addEventListener('click',()=>{Object.keys(placed).forEach(k=>delete placed[k]);const pool=chips.slice();zones.forEach(o=>{const i2=pool.findIndex(c=>c.t===o.ans);if(i2>=0){placed[o.k]=pool[i2];pool.splice(i2,1)}});
+      wrap.querySelectorAll('.paint').forEach(g=>{const n=g.dataset.ans==='red'?1:2;g.dataset.c=n;g.style.setProperty('--pc',cyc[n])});sel=null;clearMarks();refresh();out.innerHTML='<b>Miss Moriello’s answer:</b> '+d.key+' <br><span class="sub">Now tap Start over and build it yourself.</span>'});
+    ctr.querySelector('[data-a=reset]').addEventListener('click',()=>render(i));
+    refresh();
+    if(d.steps){
+      const box=document.createElement('div');box.className='dl-steps';
+      box.innerHTML=`<span class="lbl">Put the ${d.steps.length} steps in order</span><p class="sub">Tap the steps in order, 1 to ${d.steps.length}. Tap a numbered step to undo it.</p>`;
+      const list=document.createElement('div');list.className='dl-steplist';box.appendChild(list);
+      const order=[];const items=shuffle(d.steps.map((t,n)=>({t,n})));
+      const sOut=document.createElement('p');sOut.className='dl-out';sOut.setAttribute('aria-live','polite');
+      function draw(){list.textContent='';items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='dl-step';const pos=order.indexOf(it);
+        b.innerHTML=`<span class="dl-num">${pos>=0?pos+1:''}</span><span>${it.t}</span>`;if(pos>=0)b.classList.add('on');
+        b.addEventListener('click',()=>{const p=order.indexOf(it);if(p>=0)order.splice(p);else order.push(it);sOut.textContent='';draw();
+          if(order.length===items.length){const ok=order.filter((o,k)=>o.n===k).length;sOut.innerHTML=ok===items.length?'<b>All 5 in order!</b> Now say them out loud without looking.':`<b>${ok} of ${items.length} in the right spot.</b> Tap step 1 again to clear and retry.`}});
+        list.appendChild(b)})}
+      draw();box.appendChild(sOut);stage.appendChild(box)}
+  }
+  render(0);
 })();
 </script>
 </body>

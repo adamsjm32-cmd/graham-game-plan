@@ -409,13 +409,30 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 .dl-step{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:15px;cursor:pointer}
 .dl-step.on{border-color:var(--sci);background:var(--sci-soft)}
 .dl-num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--sci);font-weight:700}
+.m4-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.m4-moves div{background:var(--math-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.m4-moves b{font-family:var(--display);font-size:16px;color:var(--math)}
+.m4part{margin-top:14px;padding-top:10px;border-top:2px solid var(--line)}
+.m4q{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.m4q.ok{border-color:var(--math);background:var(--math-soft)}
+.m4top{display:flex;gap:10px;align-items:flex-start;font-size:17px}
+.m4n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--display);font-weight:700;font-size:14px}
+.m4in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.m4in input{font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:170px;min-height:44px}
+.m4fb{margin:0;min-height:1em}
+.m4steps{background:var(--gold-soft);border-radius:10px;padding:8px 10px}
+.m4steps summary{cursor:pointer;font-weight:700}
+.m4pic{display:block;max-width:320px;width:100%;margin-top:8px}
+.m4-score{display:flex;flex-direction:column;gap:6px;font-family:var(--display)}
+.m4-score .bar{display:block;height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.m4-score .bar i{display:block;height:100%;background:var(--math)}
 .sq-send{display:flex;flex-direction:column;gap:6px;background:var(--math-soft);border:2px solid var(--math);border-radius:14px;padding:12px;margin:6px 0}
 .sq-send a.gbtn{align-self:flex-start;text-decoration:none}
 </style>
 
 <div class="wrap">
   <header>
-    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED TUE, DEC 8</span>
+    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED WED, DEC 9</span>
     <h1>Graham's Two-Week Game Plan</h1>
     <p class="sub">A running plan, refreshed every Sunday or Monday: this week, next week, and every past week saved. Each assignment from Google Classroom is placed on the night you'll work on it. Check boxes as you go.</p>
     <p class="sub"><a href="spelling/" target="_blank" rel="noopener" style="font-weight:700">Open Reps: spelling and math facts</a></p>
@@ -479,6 +496,9 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <label class="lbl" for="coachPick">Choose a coach</label>
         <select id="coachPick">
           <option value="">Pick a coach…</option>
+          <optgroup label="Use this week">
+            <option value="math4">Unit 4 math practice test (test Thu 12/10)</option>
+          </optgroup>
           <optgroup label="Completed">
             <option value="oac">Oceans, Atmosphere &amp; Climate test coach</option>
             <option value="pjtest">Percy Jackson test coach</option>
@@ -496,6 +516,42 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <div class="coachgrid" id="coachGrid"></div>
     </div>
 
+
+  <!-- UNIT 4 MATH TEST COACH (added Dec 9) -->
+  <section class="panel coach" id="math4" hidden>
+    <div class="card">
+      <span class="tag">MATH · MR. DENUZZO · UNIT 4 TEST THU 12/10 · NO CALCULATOR</span>
+      <h2>Unit 4 Fraction Operations: practice test</h2>
+      <p>This practice test follows Mr. DeNuzzo’s Unit 4 Review: models, matching values, mixed numbers and word problems. Do each problem on paper, type your answer, then check it. Missed one? Tap <b>Show the steps</b>, find where your work went a different way, and try again.</p>
+      <div class="sk-rep"><span>Tonight round 1 · Steps card + Q1–11 · 15 min</span><span>Tonight round 2 · Q12–21 · 15 min</span><span>Thursday morning · Redo your misses · 5 min</span></div>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Your game plan for every problem</span>
+      <h3>The 5 moves</h3>
+      <div class="m4-moves">
+        <div><b>1. Read it</b><span>What’s the question? Circle the key words. <i>“How many fit / how many groups”</i> = divide. <i>“Each … and there are 12”</i> or <i>“of”</i> = multiply.</span></div>
+        <div><b>2. Change mixed numbers</b><span>Mixed number → improper fraction <b>first</b>. 2⅓ = (2×3+1)/3 = 7/3. Whole number → over 1: 4 = 4/1.</span></div>
+        <div><b>3. Dividing? Keep, change, flip</b><span><b>Keep</b> the first fraction, <b>change</b> ÷ to ×, <b>flip</b> the second (its reciprocal). Never flip the first one.</span></div>
+        <div><b>4. Multiply</b><span>Cross-cancel if you can, then top × top and bottom × bottom.</span></div>
+        <div><b>5. Simplify + sense check</b><span>Divide top and bottom by the same number. Top bigger than bottom? Make it a mixed number. <b>It divides evenly? It’s a whole number:</b> 16/8 = 2, not 2/8.</span></div>
+      </div>
+      <details class="sg-check"><summary>✔ Sense checks that catch mistakes</summary><ul class="sg-list">
+        <li>Multiplying by a fraction less than 1 makes the answer <b>smaller</b>.</li>
+        <li>Dividing by a fraction less than 1 makes the answer <b>bigger</b>.</li>
+        <li>Word problem about “how many fit”: if the answer is tiny, the order is probably flipped. It’s <b>total ÷ size of one</b>.</li>
+        <li>Model: count <b>all</b> the boxes for the bottom number, and only the <b>overlap</b> for the top number.</li>
+      </ul></details>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Practice test · 21 questions · write your work on paper</span>
+      <div class="m4-score" id="m4Score" aria-live="polite"></div>
+      <div id="m4Test"></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="gbtn ghost" id="m4Reset">Start over</button></div>
+      <div id="m4Send"></div>
+    </div>
+  </section>
 
   <!-- OCEANS, ATMOSPHERE & CLIMATE TEST COACH (added Dec 5) -->
   <section class="panel coach" id="oac" hidden>
@@ -1615,16 +1671,16 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       ['g5b','sci','Sun · Coach Parts 3–4: Coriolis, surface currents, currents + climate. Say each check out loud.',15,0,'#oac'],
       ['g5c','sci','Sun · Draw it Reps 1–2 on scrap paper (energy model + sea breeze), then check the list',10,0,'#oac'],
       ['g5d','ela','Sun · Marini Trimester 1 Reflection: fill in your Report Card Check-In worksheet (due Mon)',15,0]]},
-     bigs:[['THU 12/10','MATH: Unit 4 Fraction Operations TEST','Mr. DeNuzzo · study Edgems review + Gimkits'],['WED 12/9','Math: Edgems Unit 4 Online Review','Mr. DeNuzzo · by 11:59 PM (12/8 Unit 4 Final Review)'],['WED 12/9','Reading extra help after school (moved from Mon)','Mrs. Pacelli · bring the Christmas Carol summary packet'],['TUE 12/8','Science unit test ✓ (taken)','Miss Moriello','#oac'],['THU 12/10','Winter Workshop (optional)','Grade 6 · study skills + organization']],
+     bigs:[['THU 12/10','MATH: Unit 4 Fraction Operations TEST','Mr. DeNuzzo · practice test in Coaching','#math4'],['WED 12/9','Math: Edgems Unit 4 Online Review','Mr. DeNuzzo · by 11:59 PM (12/8 Unit 4 Final Review)'],['WED 12/9','Reading extra help after school (moved from Mon)','Mrs. Pacelli · bring the Christmas Carol summary packet'],['TUE 12/8','Science unit test ✓ (taken)','Miss Moriello','#oac'],['THU 12/10','Winter Workshop (optional)','Grade 6 · study skills + organization']],
      days:[
       ['2026-12-07','Mon 12/7',[['e07a','ela','TRIMESTER 1 REFLECTION (Marini) ✓ turned in',0,1],['e07b','sci','Science extra help after school (Moriello)',0,1,'#oac']],
         [['e07c','sci','Science test tomorrow: Diagram Lab (all 6), then the practice quiz. Redo every miss.',25,0,'#oac'],['e07d','math','Pear Assessment Unit 4 review ✓ turned in',0,0],['e07e','span','Spanish: the Thanksgiving activity (11/24) still says Missing. Ask Ms. Bedoya if it still counts.',2,0],['e07f',...CHECK]]],
       ['2026-12-08','Tue 12/8',[['e08a','sci','SCIENCE TEST: Oceans, Atmosphere & Climate (Moriello) ✓',0,1,'#oac'],['e08e','ela','Claim and Evidence + Write about the topic (Heffernan) ✓ turned in',0,1],['e08f','read','A Christmas Carol Scene 2 Summary, paper packet (Pacelli). She posted a LATE reminder today.',0,1]],
         [['e08g','read','Open your Christmas Carol summary packet: is Scene 2 done? If not, finish it tonight and hand it in Wed.',15,0],['e08h','math','Start the Edgems Unit 4 Online Review (due Wed 11:59 PM). Do half tonight.',20,0],['e08d',...CHECK]]],
       ['2026-12-09','Wed 12/9',[['e09d','math','EDGEMS UNIT 4 ONLINE REVIEW, by 11:59 PM (DeNuzzo)',0,1],['e09e','read','Mrs. Pacelli’s extra help after school (moved from Mon), if you need Scene 2 help',0,1]],
-        [['e09f','math','Finish the Edgems online review',20,0],['e09g','math','Math test tomorrow: do the Edgems Unit 4 Review worksheet, then check it with the answer key Mr. DeNuzzo attached. Circle misses and redo them.',20,0],['e09c',...CHECK]]],
+        [['e09f','math','Finish the Edgems online review',20,0],['e09g','math','Math test tomorrow: Unit 4 practice test. Round 1 = the 5 moves + Q1–11, round 2 = Q12–21. Send Dad your score.',30,0,'#math4'],['e09c',...CHECK]]],
       ['2026-12-10','Thu 12/10',[['e10t','math','MATH UNIT 4 TEST: Fraction Operations, no calculator (DeNuzzo)',0,1],['e10a','skill','Winter Workshop, if you signed up (study skills + organization)',0,1]],
-        [['e10g','math','Before school: one practice Gimkit from the 12/8 Final Review post (5 min)',5,0],['e10c',...CHECK]]],
+        [['e10g','math','Before school: redo any practice-test question you missed (5 min)',5,0,'#math4'],['e10c',...CHECK]]],
       ['2026-12-11','Fri 12/11',[['e11a','math','Weekly Review #15, by 2:30 PM, if posted (DeNuzzo)',0,1]],
         [['e11b','sci','Science film review: when the test comes back, circle 2 misses and say why the right answer is right',10,0,'#oac'],['e11c','skill','Weekly film review: what worked, what’s next?',5,0]]]
      ],
@@ -1759,6 +1815,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 
   // coaching library
   const COACHES=[
+    ['math4','Unit 4 math practice test','Mr. DeNuzzo · Math','active','Use this week: test Thu 12/10 · no calculator'],
     ['oac','Oceans, Atmosphere & Climate test coach','Miss Moriello · Science','done','Completed · test Dec 8 · use it for film review'],
     ['pjtest','Percy Jackson test coach','Mrs. Pacelli · Reading','done','Completed · test Nov 20'],
     ['currents','Ocean Currents quiz coach','Miss Moriello · Science','done','Completed · quiz Nov 18'],
@@ -2890,6 +2947,94 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       draw();box.appendChild(sOut);stage.appendChild(box)}
   }
   render(0);
+})();
+</script>
+<script>
+// Unit 4 Fraction Operations practice test (added Dec 9). Parallel to Mr. DeNuzzo's EdGems Unit 4 Review: same skills, different numbers.
+(function(){
+  const box=document.getElementById('m4Test');if(!box)return;
+  const S={get(k,d){try{const v=localStorage.getItem('ggp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ggp:'+k,JSON.stringify(v))}catch(e){}}};
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+  function parse(s){s=String(s||'').trim().replace(/\s+/g,' ').replace(/[−–]/g,'-');if(!s)return null;let m;
+    if((m=s.match(/^(\d+) (\d+)\/(\d+)$/))){const w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return {n:w*d+n,d,form:'mixed',fn:n,fd:d}}
+    if((m=s.match(/^(\d+)\/(\d+)$/))){const n=+m[1],d=+m[2];if(!d)return null;return {n,d,form:'frac',fn:n,fd:d}}
+    if((m=s.match(/^\d+$/)))return {n:+s,d:1,form:'whole'};
+    if((m=s.match(/^\d*\.\d+$/))){const p=s.split('.')[1].length,d=10**p;return {n:Math.round(parseFloat(s)*d),d,form:'dec'}}
+    return null}
+  function eq(a,b){return a.n*b.d===b.n*a.d}
+  function pretty(f){const g=gcd(f.n,f.d),n=f.n/g,d=f.d/g;if(d===1)return String(n);if(n>d)return Math.floor(n/d)+' '+(n%d)+'/'+d;return n+'/'+d}
+  // pictures for the model questions
+  function grid(cols,rows,shadeCols,shadeRows){const W=240,H=150,cw=W/cols,rh=H/rows;let r='';
+    for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const c=j<shadeCols,ro=i<shadeRows;const f=c&&ro?'%232b4c8c':c?'%239cc3f2':ro?'%23ffe28a':'%23ffffff';r+=`<rect x='${10+j*cw}' y='${10+i*rh}' width='${cw}' height='${rh}' fill='${f}' stroke='%2314213D' stroke-width='2'/>`}
+    return `<img class='m4pic' alt='Area model grid' src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W+20} ${H+20}'>${r}</svg>">`}
+  function bars(wholes,parts,groupSize,shaded){const W=300,bh=34,pw=W/parts;let r='',k=0;const cols=['%239cc3f2','%23c9b3f0'];
+    for(let b=0;b<wholes;b++)for(let p=0;p<parts;p++){const on=k<shaded;const g=Math.floor(k/groupSize);r+=`<rect x='${10+p*pw}' y='${10+b*(bh+12)}' width='${pw}' height='${bh}' fill='${on?cols[g%2]:'%23ffffff'}' stroke='%2314213D' stroke-width='2'/>`;if(on&&k%groupSize===0)r+=`<circle cx='${10+p*pw+9}' cy='${10+b*(bh+12)+9}' r='7' fill='%2314213D'/>`;k++}
+    const H=wholes*(bh+12)+10;return `<img class='m4pic' alt='Bar model' src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W+20} ${H}'>${r}</svg>">`}
+  const PARTS={1:'Part 1 · Models (Lessons 4.1 + 4.2)',2:'Part 2 · Match each expression to its value',3:'Part 3 · Find the value (simplest form)',4:'Part 4 · Word problems',5:'Part 5 · Find the mistake'};
+  const PARTNOTE={1:'Draw the model on paper first, then type the value it shows.',2:'Answer bank: a. 1/6 · b. 3 · c. 2¼ · d. 4½ · e. 3/10. Pick the letter. A value can be used more than once or not at all.',3:'No calculator. Use the 5 moves.',4:'Step 1 is always: is this multiply or divide?',5:'Each student made one mistake. Find the right answer.'};
+  const BANK=['a. 1/6','b. 3','c. 2¼','d. 4½','e. 3/10'];
+  // [id, part, prompt, type, answer (num) or correct option index (mc), options, hint, steps[], pic]
+  const Q=[
+    ['q1',1,'Draw an area model for <b>2/3 × 1/4</b>. What value does it show?','num','1/6',null,'Make 4 columns and shade 1 (that’s 1/4). Make 3 rows and shade 2 (that’s 2/3). Count the overlap out of ALL the boxes.',['4 columns × 3 rows = <b>12 boxes</b> in all.','Shade 1 column = 1/4. Shade 2 rows = 2/3.','The overlap is <b>2 boxes</b>, so 2/12.','Simplify: 2/12 = <b>1/6</b>. Check: (2×1)/(3×4) = 2/12 = 1/6 ✓'],()=>grid(4,3,1,2)],
+    ['q2',1,'Draw a model for <b>3 ÷ 3/4</b>. How many 3/4s fit in 3?','num','4',null,'Draw 3 whole bars. Cut each into 4 pieces (fourths). Circle groups of 3 pieces.',['Cut each of the 3 wholes into fourths: 12 pieces.','Circle groups of 3 fourths (that’s 3/4).','You get <b>4 groups</b>, so 3 ÷ 3/4 = <b>4</b>.','Check: 3/1 × 4/3 = 12/3 = 4 ✓'],()=>bars(3,4,3,12)],
+    ['q3',1,'To model <b>3/4 ÷ 1/8</b>, Jada cuts one bar into eighths and shades 3/4 of it. How many 1/8 pieces are shaded? That’s the answer.','num','6',null,'3/4 = ?/8. Make the pieces match the divisor.',['Make the pieces match the divisor: 3/4 = <b>6/8</b>.','Each group is one 1/8 piece. Count them: <b>6</b>.','Check: 3/4 × 8/1 = 24/4 = 6 ✓'],()=>bars(1,8,1,6)],
+    ['q4',2,'<b>3/5 × 1/2</b>','mc',4,BANK,'Top × top, bottom × bottom.',['3 × 1 = 3 and 5 × 2 = 10.','3/5 × 1/2 = <b>3/10</b>, letter <b>e</b>.']],
+    ['q5',2,'<b>3/4 ÷ 1/4</b>','mc',1,BANK,'How many 1/4s fit in 3/4? Or: keep, change, flip.',['Keep 3/4, change ÷ to ×, flip 1/4 → 4/1.','3/4 × 4/1 = 12/4 = <b>3</b>, letter <b>b</b>.','Makes sense: three 1/4s make 3/4.']],
+    ['q6',2,'<b>1/2 ÷ 3</b>','mc',0,BANK,'Write 3 as 3/1, then flip it.',['3 = 3/1. Flip it: 1/3.','1/2 × 1/3 = <b>1/6</b>, letter <b>a</b>.','Makes sense: half shared by 3 people is a small piece.']],
+    ['q7',2,'<b>1½ × 3</b>','mc',3,BANK,'Change 1½ to an improper fraction first.',['1½ = 3/2, and 3 = 3/1.','3/2 × 3/1 = 9/2.','9/2 = 9 ÷ 2 = 4 R 1 = <b>4½</b>, letter <b>d</b>.']],
+    ['q8',2,'<b>3⅜ ÷ 1½</b>','mc',2,BANK,'Both are mixed numbers. Change both to improper fractions, then keep, change, flip.',['3⅜ = (3×8+3)/8 = 27/8. 1½ = 3/2.','Keep, change, flip: 27/8 × 2/3.','Cross-cancel: 27 and 3 → 9 and 1. 2 and 8 → 1 and 4. So 9/4.','9/4 = <b>2¼</b>, letter <b>c</b>.']],
+    ['q9',3,'<b>4/9 × 3/8</b>','num','1/6',null,'Cross-cancel: 4 and 8 share 4. 3 and 9 share 3.',['Cross-cancel: 4/8 → 1/2 and 3/9 → 1/3.','Now 1/3 × 1/2 = <b>1/6</b>.','Without cancelling: 12/72, which simplifies to 1/6 too.']],
+    ['q10',3,'<b>5/6 ÷ 5/12</b>','num','2',null,'Keep, change, flip. Then watch out: does it divide evenly?',['Keep, change, flip: 5/6 × 12/5.','5 × 12 = 60 and 6 × 5 = 30, so 60/30.','60 ÷ 30 = <b>2</b>. A whole number, not 2/30!']],
+    ['q11',3,'<b>2⅔ × 1¼</b>','num','3 1/3',null,'Change both mixed numbers first. Type a mixed number like 3 1/3.',['2⅔ = 8/3 and 1¼ = 5/4.','8/3 × 5/4: cross-cancel 8 and 4 → 2 and 1. Now 2/3 × 5/1 = 10/3.','10 ÷ 3 = 3 R 1 = <b>3⅓</b>.']],
+    ['q12',3,'<b>4½ ÷ 3/4</b>','num','6',null,'4½ = ?/2. Then keep, change, flip.',['4½ = 9/2.','Keep, change, flip: 9/2 × 4/3.','Cross-cancel: 9 and 3 → 3 and 1. 4 and 2 → 2 and 1. So 3 × 2 = <b>6</b>.']],
+    ['q13',3,'<b>2/5 ÷ 4</b>','num','1/10',null,'Write 4 as 4/1. Which one do you flip?',['4 = 4/1. Flip the divisor: 1/4.','2/5 × 1/4 = 2/20.','Simplify: <b>1/10</b>. Makes sense: splitting 2/5 four ways gives a small piece.']],
+    ['q14',4,'Each book is <b>1¼ inches</b> thick. Lena stacks <b>12</b> books. How tall is the stack, in inches?','num','15',null,'12 books, each 1¼ thick. Is that multiply or divide?',['12 books of the same thickness: <b>multiply</b>. 1¼ × 12.','1¼ = 5/4. 5/4 × 12/1 = 60/4.','60 ÷ 4 = <b>15 inches</b>. Sense check: about 1 inch × 12 books ≈ 12, a bit more ✓']],
+    ['q15',4,'<b>2/3</b> of a pizza is left. Each slice is <b>1/12</b> of the pizza. How many slices are left?','num','8',null,'How many 1/12s fit in 2/3? That’s divide.',['“How many fit” = <b>divide</b>: 2/3 ÷ 1/12.','Keep, change, flip: 2/3 × 12/1 = 24/3.','24 ÷ 3 = <b>8 slices</b>.']],
+    ['q16',4,'Each board is <b>1½ inches</b> thick. A stack of boards is <b>22½ inches</b> tall. How many boards are in the stack?','num','15',null,'Total height ÷ thickness of one board.',['How many boards fit = <b>total ÷ one board</b>: 22½ ÷ 1½.','22½ = 45/2 and 1½ = 3/2.','Keep, change, flip: 45/2 × 2/3. The 2s cancel: 45/3 = <b>15 boards</b>.']],
+    ['q17',4,'Mia has <b>3 cups</b> of flour. Each batch of muffins uses <b>3/4 cup</b>. How many batches can she make?','num','4',null,'Total ÷ size of one batch. Which number goes first?',['Total ÷ one batch: <b>3 ÷ 3/4</b> (not 3/4 ÷ 3!).','Keep, change, flip: 3/1 × 4/3 = 12/3.','12 ÷ 3 = <b>4 batches</b>. Sense check: each batch uses less than 1 cup, so more than 3 batches ✓']],
+    ['q18',4,'A trail is <b>4½ miles</b> long. Kai walked <b>2/3</b> of it. How many miles did he walk?','num','3',null,'“2/3 of” means multiply.',['“2/3 <b>of</b> 4½” = <b>multiply</b>: 2/3 × 4½.','4½ = 9/2. 2/3 × 9/2: cross-cancel 2 and 2, 9 and 3 → 1/1 × 3/1.','= <b>3 miles</b>. Sense check: less than the whole trail ✓']],
+    ['q19',5,'Lee worked out <b>3/4 ÷ 3/8</b> and got 24/12, then wrote <b>2/12</b>. What is the correct answer?','num','2',null,'What does 24/12 mean? 24 ÷ 12 = ?',['Lee’s first step was right: 3/4 × 8/3 = 24/12.','But 24/12 means 24 ÷ 12 = <b>2</b>. It divides evenly, so the answer is a whole number.','Lee’s mistake: writing the quotient over 12. When it divides evenly, nothing is left to put over the bottom.']],
+    ['q20',5,'Reese says <b>2/3 ÷ 4 = 2/3 × 4 = 8/3</b>. What is the correct answer?','num','1/6',null,'Reese changed ÷ to × but forgot one move.',['Reese forgot to <b>flip</b>. 4 = 4/1, flipped is 1/4.','2/3 × 1/4 = 2/12.','Simplify: <b>1/6</b>. Sense check: dividing by 4 should make it smaller, and 8/3 is bigger!']],
+    ['q21',5,'Without solving: is <b>5/8 ÷ 1/4</b> bigger or smaller than 5/8?','mc',0,['Bigger than 5/8','Smaller than 5/8','Exactly 5/8'],'Dividing by a fraction less than 1: how many quarters fit?',['Dividing by a fraction less than 1 gives a <b>bigger</b> answer.','Check: 5/8 × 4/1 = 20/8 = 2½, which is bigger than 5/8 ✓']]
+  ];
+  let st=S.get('m4',{});
+  function save(){S.set('m4',st)}
+  function score(){const done=Q.filter(q=>st[q[0]]&&st[q[0]].right);const first=Q.filter(q=>st[q[0]]&&st[q[0]].first);
+    const el=document.getElementById('m4Score');el.innerHTML=`<b>${done.length} of ${Q.length} done</b> · ${first.length} right on the first try<span class="bar"><i style="width:${done.length/Q.length*100}%"></i></span>`;
+    if(done.length===Q.length)sendBox(first.length)}
+  function render(){box.textContent='';let part=0;
+    Q.forEach(([id,p,prompt,type,ans,opts,hint,steps,pic],k)=>{
+      if(p!==part){part=p;const h=document.createElement('div');h.className='m4part';h.innerHTML=`<h3>${PARTS[p]}</h3><p class="sub">${PARTNOTE[p]}</p>`;box.appendChild(h)}
+      const s=st[id]||{};const c=document.createElement('div');c.className='m4q'+(s.right?' ok':'');c.id='m4-'+id;
+      c.innerHTML=`<div class="m4top"><span class="m4n">${k+1}</span><span>${prompt}</span></div><div class="m4in"></div><p class="m4fb" aria-live="polite"></p><details class="m4steps"${s.tries?'':' hidden'}><summary>Show the steps</summary><ol class="sg-list">${steps.map(x=>'<li>'+x+'</li>').join('')}</ol>${pic?pic():''}</details>`;
+      const inp=c.querySelector('.m4in'),fb=c.querySelector('.m4fb'),det=c.querySelector('.m4steps');
+      function mark(ok,msg){s.tries=(s.tries||0)+1;if(ok){if(!s.right)s.first=s.tries===1;s.right=true;c.classList.add('ok')}st[id]=s;save();fb.innerHTML=msg;det.hidden=false;score()}
+      if(type==='num'){
+        inp.innerHTML=`<input type="text" inputmode="text" autocomplete="off" placeholder="like 3/4 or 2 1/3" aria-label="Answer for question ${k+1}"><button type="button" class="gbtn">Check</button>`;
+        const field=inp.querySelector('input'),btn=inp.querySelector('button');if(s.right)field.value=s.val||'';
+        const go=()=>{const v=parse(field.value);if(!v){fb.textContent='Type a number like 3, 3/4 or 2 1/3.';return}
+          s.val=field.value;const a=parse(ans);
+          if(eq(v,a)){let msg='<b>✔ Correct!</b>';
+            if(v.form==='frac'&&gcd(v.fn,v.fd)>1)msg='<b>✔ Right value!</b> Now write it in simplest form: <b>'+pretty(v)+'</b>.';
+            else if(v.form==='frac'&&v.n>v.d)msg='<b>✔ Correct!</b> As a mixed number: <b>'+pretty(v)+'</b>.';
+            else if(v.form==='mixed'&&gcd(v.fn,v.fd)>1)msg='<b>✔ Right value!</b> Simplify the fraction part: <b>'+pretty(v)+'</b>.';
+            mark(true,msg)}
+          else{const big=v.n*a.d>a.n*v.d;mark(false,'<b>Not yet.</b> '+hint+(s.tries>=1?' Your answer is too '+(big?'big':'small')+'.':'')+' Open <b>Show the steps</b> if you’re stuck.')}};
+        btn.addEventListener('click',go);field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+      }else{
+        inp.className='m4in opts';opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;if(s.right&&i===ans)b.classList.add('right');
+          b.addEventListener('click',()=>{if(s.right)return;if(i===ans){b.classList.add('right');mark(true,'<b>✔ Correct!</b>')}else{b.classList.add('wrong');mark(false,'<b>Not yet.</b> '+hint)}});inp.appendChild(b)})}
+      box.appendChild(c)});
+    score()}
+  function sendBox(first){const sb=document.getElementById('m4Send');if(sb.dataset.done)return;sb.dataset.done='1';
+    const missed=Q.filter(q=>st[q[0]]&&!st[q[0]].first);const by=[1,2,3,4,5].map(p=>{const qs=Q.filter(q=>q[1]===p);return `  ${PARTS[p]}: ${qs.filter(q=>st[q[0]]&&st[q[0]].first).length} of ${qs.length}`});
+    const lines=[`Graham's Unit 4 math practice test`,'',`Right on the first try: ${first} of ${Q.length}`,'',...by];
+    if(missed.length){lines.push('','Needed a second try:');missed.forEach(q=>lines.push(`  - Q${Q.indexOf(q)+1}: ${q[2].replace(/<[^>]+>/g,'')}`))}
+    lines.push('','Sent from Graham\'s Game Plan.');
+    const to=['adamsjm32','gmail.com'].join('@'),subj=`Graham's Unit 4 math practice: ${first} of ${Q.length}`,body=lines.join('\n');
+    sb.innerHTML=`<div class="sq-send"><b>All 21 done! Last step: send your results to Dad.</b><span class="sub">Gmail opens with the email written. Just tap Send.</span><a class="gbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">📧 Send my results to Dad (Gmail)</a><a class="sub" href="mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app instead.</a></div>`}
+  document.getElementById('m4Reset').addEventListener('click',()=>{st={};save();const sb=document.getElementById('m4Send');sb.textContent='';delete sb.dataset.done;render()});
+  render();
 })();
 </script>
 </body>

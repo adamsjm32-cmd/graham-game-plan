@@ -522,8 +522,8 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     <div class="card">
       <span class="tag">MATH · MR. DENUZZO · UNIT 4 TEST THU 12/10 · NO CALCULATOR</span>
       <h2>Unit 4 Fraction Operations: practice test</h2>
-      <p>This practice test follows Mr. DeNuzzo’s Unit 4 Review: models, matching values, mixed numbers and word problems. Do each problem on paper, type your answer, then check it. Missed one? Tap <b>Show the steps</b>, find where your work went a different way, and try again.</p>
-      <div class="sk-rep"><span>Tonight round 1 · Steps card + Q1–11 · 15 min</span><span>Tonight round 2 · Q12–21 · 15 min</span><span>Thursday morning · Redo your misses · 5 min</span></div>
+      <p>This practice test follows Mr. DeNuzzo’s Unit 4 Review: matching values, mixed numbers and word problems. Do each problem on paper, type your answer, then check it. Missed one? Tap <b>Show the steps</b>, find where your work went a different way, and try again.</p>
+      <div class="sk-rep"><span>Tonight round 1 · Steps card + Q1–9 · 15 min</span><span>Tonight round 2 · Q10–18 · 15 min</span><span>Thursday morning · Redo your misses · 5 min</span></div>
     </div>
 
     <div class="card">
@@ -540,12 +540,11 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <li>Multiplying by a fraction less than 1 makes the answer <b>smaller</b>.</li>
         <li>Dividing by a fraction less than 1 makes the answer <b>bigger</b>.</li>
         <li>Word problem about “how many fit”: if the answer is tiny, the order is probably flipped. It’s <b>total ÷ size of one</b>.</li>
-        <li>Model: count <b>all</b> the boxes for the bottom number, and only the <b>overlap</b> for the top number.</li>
       </ul></details>
     </div>
 
     <div class="card">
-      <span class="lbl">Practice test · 21 questions · write your work on paper</span>
+      <span class="lbl">Practice test · 18 questions · write your work on paper</span>
       <div class="m4-score" id="m4Score" aria-live="polite"></div>
       <div id="m4Test"></div>
       <div class="row" style="margin-top:8px"><button type="button" class="gbtn ghost" id="m4Reset">Start over</button></div>
@@ -1678,7 +1677,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       ['2026-12-08','Tue 12/8',[['e08a','sci','SCIENCE TEST: Oceans, Atmosphere & Climate (Moriello) ✓',0,1,'#oac'],['e08e','ela','Claim and Evidence + Write about the topic (Heffernan) ✓ turned in',0,1],['e08f','read','A Christmas Carol Scene 2 Summary, paper packet (Pacelli). She posted a LATE reminder today.',0,1]],
         [['e08g','read','Open your Christmas Carol summary packet: is Scene 2 done? If not, finish it tonight and hand it in Wed.',15,0],['e08h','math','Start the Edgems Unit 4 Online Review (due Wed 11:59 PM). Do half tonight.',20,0],['e08d',...CHECK]]],
       ['2026-12-09','Wed 12/9',[['e09d','math','EDGEMS UNIT 4 ONLINE REVIEW, by 11:59 PM (DeNuzzo)',0,1],['e09e','read','Mrs. Pacelli’s extra help after school (moved from Mon), if you need Scene 2 help',0,1]],
-        [['e09f','math','Finish the Edgems online review',20,0],['e09g','math','Math test tomorrow: Unit 4 practice test. Round 1 = the 5 moves + Q1–11, round 2 = Q12–21. Send Dad your score.',30,0,'#math4'],['e09c',...CHECK]]],
+        [['e09f','math','Finish the Edgems online review',20,0],['e09g','math','Math test tomorrow: Unit 4 practice test. Round 1 = the 5 moves + Q1–9, round 2 = Q10–18. Send Dad your score.',30,0,'#math4'],['e09c',...CHECK]]],
       ['2026-12-10','Thu 12/10',[['e10t','math','MATH UNIT 4 TEST: Fraction Operations, no calculator (DeNuzzo)',0,1],['e10a','skill','Winter Workshop, if you signed up (study skills + organization)',0,1]],
         [['e10g','math','Before school: redo any practice-test question you missed (5 min)',5,0,'#math4'],['e10c',...CHECK]]],
       ['2026-12-11','Fri 12/11',[['e11a','math','Weekly Review #15, by 2:30 PM, if posted (DeNuzzo)',0,1]],
@@ -2970,14 +2969,11 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
   function bars(wholes,parts,groupSize,shaded){const W=300,bh=34,pw=W/parts;let r='',k=0;const cols=['%239cc3f2','%23c9b3f0'];
     for(let b=0;b<wholes;b++)for(let p=0;p<parts;p++){const on=k<shaded;const g=Math.floor(k/groupSize);r+=`<rect x='${10+p*pw}' y='${10+b*(bh+12)}' width='${pw}' height='${bh}' fill='${on?cols[g%2]:'%23ffffff'}' stroke='%2314213D' stroke-width='2'/>`;if(on&&k%groupSize===0)r+=`<circle cx='${10+p*pw+9}' cy='${10+b*(bh+12)+9}' r='7' fill='%2314213D'/>`;k++}
     const H=wholes*(bh+12)+10;return `<img class='m4pic' alt='Bar model' src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W+20} ${H}'>${r}</svg>">`}
-  const PARTS={1:'Part 1 · Models (Lessons 4.1 + 4.2)',2:'Part 2 · Match each expression to its value',3:'Part 3 · Find the value (simplest form)',4:'Part 4 · Word problems',5:'Part 5 · Find the mistake'};
-  const PARTNOTE={1:'Draw the model on paper first, then type the value it shows.',2:'Answer bank: a. 1/6 · b. 3 · c. 2¼ · d. 4½ · e. 3/10. Pick the letter. A value can be used more than once or not at all.',3:'No calculator. Use the 5 moves.',4:'Step 1 is always: is this multiply or divide?',5:'Each student made one mistake. Find the right answer.'};
+  const PARTS={2:'Part 1 · Match each expression to its value',3:'Part 2 · Find the value (simplest form)',4:'Part 3 · Word problems',5:'Part 4 · Find the mistake'};
+  const PARTNOTE={2:'Answer bank: a. 1/6 · b. 3 · c. 2¼ · d. 4½ · e. 3/10. Pick the letter. A value can be used more than once or not at all.',3:'No calculator. Use the 5 moves.',4:'Step 1 is always: is this multiply or divide?',5:'Each student made one mistake. Find the right answer.'};
   const BANK=['a. 1/6','b. 3','c. 2¼','d. 4½','e. 3/10'];
   // [id, part, prompt, type, answer (num) or correct option index (mc), options, hint, steps[], pic]
   const Q=[
-    ['q1',1,'Draw an area model for <b>2/3 × 1/4</b>. What value does it show?','num','1/6',null,'Make 4 columns and shade 1 (that’s 1/4). Make 3 rows and shade 2 (that’s 2/3). Count the overlap out of ALL the boxes.',['4 columns × 3 rows = <b>12 boxes</b> in all.','Shade 1 column = 1/4. Shade 2 rows = 2/3.','The overlap is <b>2 boxes</b>, so 2/12.','Simplify: 2/12 = <b>1/6</b>. Check: (2×1)/(3×4) = 2/12 = 1/6 ✓'],()=>grid(4,3,1,2)],
-    ['q2',1,'Draw a model for <b>3 ÷ 3/4</b>. How many 3/4s fit in 3?','num','4',null,'Draw 3 whole bars. Cut each into 4 pieces (fourths). Circle groups of 3 pieces.',['Cut each of the 3 wholes into fourths: 12 pieces.','Circle groups of 3 fourths (that’s 3/4).','You get <b>4 groups</b>, so 3 ÷ 3/4 = <b>4</b>.','Check: 3/1 × 4/3 = 12/3 = 4 ✓'],()=>bars(3,4,3,12)],
-    ['q3',1,'To model <b>3/4 ÷ 1/8</b>, Jada cuts one bar into eighths and shades 3/4 of it. How many 1/8 pieces are shaded? That’s the answer.','num','6',null,'3/4 = ?/8. Make the pieces match the divisor.',['Make the pieces match the divisor: 3/4 = <b>6/8</b>.','Each group is one 1/8 piece. Count them: <b>6</b>.','Check: 3/4 × 8/1 = 24/4 = 6 ✓'],()=>bars(1,8,1,6)],
     ['q4',2,'<b>3/5 × 1/2</b>','mc',4,BANK,'Top × top, bottom × bottom.',['3 × 1 = 3 and 5 × 2 = 10.','3/5 × 1/2 = <b>3/10</b>, letter <b>e</b>.']],
     ['q5',2,'<b>3/4 ÷ 1/4</b>','mc',1,BANK,'How many 1/4s fit in 3/4? Or: keep, change, flip.',['Keep 3/4, change ÷ to ×, flip 1/4 → 4/1.','3/4 × 4/1 = 12/4 = <b>3</b>, letter <b>b</b>.','Makes sense: three 1/4s make 3/4.']],
     ['q6',2,'<b>1/2 ÷ 3</b>','mc',0,BANK,'Write 3 as 3/1, then flip it.',['3 = 3/1. Flip it: 1/3.','1/2 × 1/3 = <b>1/6</b>, letter <b>a</b>.','Makes sense: half shared by 3 people is a small piece.']],
@@ -3027,12 +3023,12 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       box.appendChild(c)});
     score()}
   function sendBox(first){const sb=document.getElementById('m4Send');if(sb.dataset.done)return;sb.dataset.done='1';
-    const missed=Q.filter(q=>st[q[0]]&&!st[q[0]].first);const by=[1,2,3,4,5].map(p=>{const qs=Q.filter(q=>q[1]===p);return `  ${PARTS[p]}: ${qs.filter(q=>st[q[0]]&&st[q[0]].first).length} of ${qs.length}`});
+    const missed=Q.filter(q=>st[q[0]]&&!st[q[0]].first);const by=[2,3,4,5].map(p=>{const qs=Q.filter(q=>q[1]===p);return `  ${PARTS[p]}: ${qs.filter(q=>st[q[0]]&&st[q[0]].first).length} of ${qs.length}`});
     const lines=[`Graham's Unit 4 math practice test`,'',`Right on the first try: ${first} of ${Q.length}`,'',...by];
     if(missed.length){lines.push('','Needed a second try:');missed.forEach(q=>lines.push(`  - Q${Q.indexOf(q)+1}: ${q[2].replace(/<[^>]+>/g,'')}`))}
     lines.push('','Sent from Graham\'s Game Plan.');
     const to=['adamsjm32','gmail.com'].join('@'),subj=`Graham's Unit 4 math practice: ${first} of ${Q.length}`,body=lines.join('\n');
-    sb.innerHTML=`<div class="sq-send"><b>All 21 done! Last step: send your results to Dad.</b><span class="sub">Gmail opens with the email written. Just tap Send.</span><a class="gbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">📧 Send my results to Dad (Gmail)</a><a class="sub" href="mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app instead.</a></div>`}
+    sb.innerHTML=`<div class="sq-send"><b>All ${Q.length} done! Last step: send your results to Dad.</b><span class="sub">Gmail opens with the email written. Just tap Send.</span><a class="gbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">📧 Send my results to Dad (Gmail)</a><a class="sub" href="mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app instead.</a></div>`}
   document.getElementById('m4Reset').addEventListener('click',()=>{st={};save();const sb=document.getElementById('m4Send');sb.textContent='';delete sb.dataset.done;render()});
   render();
 })();

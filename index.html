@@ -523,14 +523,14 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <span class="tag">MATH · MR. DENUZZO · UNIT 4 TEST THU 12/10 · NO CALCULATOR</span>
       <h2>Unit 4 Fraction Operations: practice test</h2>
       <p>This practice test follows Mr. DeNuzzo’s Unit 4 Review: matching values, mixed numbers and word problems. Do each problem on paper, type your answer, then check it. Missed one? Tap <b>Show the steps</b>, find where your work went a different way, and try again.</p>
-      <div class="sk-rep"><span>Tonight round 1 · Steps card + Q1–9 · 15 min</span><span>Tonight round 2 · Q10–18 · 15 min</span><span>Thursday morning · Redo your misses · 5 min</span></div>
+      <div class="sk-rep"><span>Warm-up · Multiply or divide? · 3 min</span><span>Tonight round 1 · Steps card + Q1–9 · 15 min</span><span>Tonight round 2 · Q10–18 · 15 min</span><span>Thursday morning · Redo your misses · 5 min</span></div>
     </div>
 
     <div class="card">
       <span class="lbl">Your game plan for every problem</span>
       <h3>The 5 moves</h3>
       <div class="m4-moves">
-        <div><b>1. Read it</b><span>What’s the question? Circle the key words. <i>“How many fit / how many groups”</i> = divide. <i>“Each … and there are 12”</i> or <i>“of”</i> = multiply.</span></div>
+        <div><b>1. Read it: multiply or divide?</b><span>Don’t go by “how many” alone. Ask what you’re finding. <b>How many groups of one size fit into a total?</b> → divide (total ÷ size of one). <b>A part “of” something</b> (2/3 of the trail), or <b>a total of equal groups</b> (12 books, each 1¼ in) → multiply.</span></div>
         <div><b>2. Change mixed numbers</b><span>Mixed number → improper fraction <b>first</b>. 2⅓ = (2×3+1)/3 = 7/3. Whole number → over 1: 4 = 4/1.</span></div>
         <div><b>3. Dividing? Keep, change, flip</b><span><b>Keep</b> the first fraction, <b>change</b> ÷ to ×, <b>flip</b> the second (its reciprocal). Never flip the first one.</span></div>
         <div><b>4. Multiply</b><span>Cross-cancel if you can, then top × top and bottom × bottom.</span></div>
@@ -541,6 +541,13 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <li>Dividing by a fraction less than 1 makes the answer <b>bigger</b>.</li>
         <li>Word problem about “how many fit”: if the answer is tiny, the order is probably flipped. It’s <b>total ÷ size of one</b>.</li>
       </ul></details>
+    </div>
+
+    <div class="card" id="m4Op">
+      <span class="lbl">Warm-up · 3 min · don’t solve, just choose</span>
+      <h3>Multiply or divide?</h3>
+      <p class="sub">The hard part of a word problem is picking the operation. Ask yourself: <b>will the answer be bigger or smaller than the number I start with?</b> Then pick × or ÷.</p>
+      <div id="m4OpList"></div>
     </div>
 
     <div class="card">
@@ -2988,7 +2995,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     ['q15',4,'<b>2/3</b> of a pizza is left. Each slice is <b>1/12</b> of the pizza. How many slices are left?','num','8',null,'How many 1/12s fit in 2/3? That’s divide.',['“How many fit” = <b>divide</b>: 2/3 ÷ 1/12.','Keep, change, flip: 2/3 × 12/1 = 24/3.','24 ÷ 3 = <b>8 slices</b>.']],
     ['q16',4,'Each board is <b>1½ inches</b> thick. A stack of boards is <b>22½ inches</b> tall. How many boards are in the stack?','num','15',null,'Total height ÷ thickness of one board.',['How many boards fit = <b>total ÷ one board</b>: 22½ ÷ 1½.','22½ = 45/2 and 1½ = 3/2.','Keep, change, flip: 45/2 × 2/3. The 2s cancel: 45/3 = <b>15 boards</b>.']],
     ['q17',4,'Mia has <b>3 cups</b> of flour. Each batch of muffins uses <b>3/4 cup</b>. How many batches can she make?','num','4',null,'Total ÷ size of one batch. Which number goes first?',['Total ÷ one batch: <b>3 ÷ 3/4</b> (not 3/4 ÷ 3!).','Keep, change, flip: 3/1 × 4/3 = 12/3.','12 ÷ 3 = <b>4 batches</b>. Sense check: each batch uses less than 1 cup, so more than 3 batches ✓']],
-    ['q18',4,'A trail is <b>4½ miles</b> long. Kai walked <b>2/3</b> of it. How many miles did he walk?','num','3',null,'“2/3 of” means multiply.',['“2/3 <b>of</b> 4½” = <b>multiply</b>: 2/3 × 4½.','4½ = 9/2. 2/3 × 9/2: cross-cancel 2 and 2, 9 and 3 → 1/1 × 3/1.','= <b>3 miles</b>. Sense check: less than the whole trail ✓']],
+    ['q18',4,'A trail is <b>4½ miles</b> long. Kai walked <b>2/3</b> of it. How many miles did he walk?','num','3',null,'Careful: “how many miles” here is not “how many fit.” He walked a part OF the trail, so the answer must be less than 4½. Part of = multiply.',['“2/3 <b>of</b> 4½” = <b>multiply</b>: 2/3 × 4½.','4½ = 9/2. 2/3 × 9/2: cross-cancel 2 and 2, 9 and 3 → 1/1 × 3/1.','= <b>3 miles</b>. Sense check: less than the whole trail ✓']],
     ['q19',5,'Lee worked out <b>3/4 ÷ 3/8</b> and got 24/12, then wrote <b>2/12</b>. What is the correct answer?','num','2',null,'What does 24/12 mean? 24 ÷ 12 = ?',['Lee’s first step was right: 3/4 × 8/3 = 24/12.','But 24/12 means 24 ÷ 12 = <b>2</b>. It divides evenly, so the answer is a whole number.','Lee’s mistake: writing the quotient over 12. When it divides evenly, nothing is left to put over the bottom.']],
     ['q20',5,'Reese says <b>2/3 ÷ 4 = 2/3 × 4 = 8/3</b>. What is the correct answer?','num','1/6',null,'Reese changed ÷ to × but forgot one move.',['Reese forgot to <b>flip</b>. 4 = 4/1, flipped is 1/4.','2/3 × 1/4 = 2/12.','Simplify: <b>1/6</b>. Sense check: dividing by 4 should make it smaller, and 8/3 is bigger!']],
     ['q21',5,'Without solving: is <b>5/8 ÷ 1/4</b> bigger or smaller than 5/8?','mc',0,['Bigger than 5/8','Smaller than 5/8','Exactly 5/8'],'Dividing by a fraction less than 1: how many quarters fit?',['Dividing by a fraction less than 1 gives a <b>bigger</b> answer.','Check: 5/8 × 4/1 = 20/8 = 2½, which is bigger than 5/8 ✓']]
@@ -2997,7 +3004,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
   function save(){S.set('m4',st)}
   function score(){const done=Q.filter(q=>st[q[0]]&&st[q[0]].right);const first=Q.filter(q=>st[q[0]]&&st[q[0]].first);
     const el=document.getElementById('m4Score');el.innerHTML=`<b>${done.length} of ${Q.length} done</b> · ${first.length} right on the first try<span class="bar"><i style="width:${done.length/Q.length*100}%"></i></span>`;
-    if(done.length===Q.length)sendBox(first.length)}
+    sendBox(first.length,done.length)}
   function render(){box.textContent='';let part=0;
     Q.forEach(([id,p,prompt,type,ans,opts,hint,steps,pic],k)=>{
       if(p!==part){part=p;const h=document.createElement('div');h.className='m4part';h.innerHTML=`<h3>${PARTS[p]}</h3><p class="sub">${PARTNOTE[p]}</p>`;box.appendChild(h)}
@@ -3009,7 +3016,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         inp.innerHTML=`<input type="text" inputmode="text" autocomplete="off" placeholder="like 3/4 or 2 1/3" aria-label="Answer for question ${k+1}"><button type="button" class="gbtn">Check</button>`;
         const field=inp.querySelector('input'),btn=inp.querySelector('button');if(s.right)field.value=s.val||'';
         const go=()=>{const v=parse(field.value);if(!v){fb.textContent='Type a number like 3, 3/4 or 2 1/3.';return}
-          s.val=field.value;const a=parse(ans);
+          s.val=field.value;const a=parse(ans);s.att=(s.att||[]).concat([{v:field.value,ok:eq(v,a)}]);
           if(eq(v,a)){let msg='<b>✔ Correct!</b>';
             if(v.form==='frac'&&gcd(v.fn,v.fd)>1)msg='<b>✔ Right value!</b> Now write it in simplest form: <b>'+pretty(v)+'</b>.';
             else if(v.form==='frac'&&v.n>v.d)msg='<b>✔ Correct!</b> As a mixed number: <b>'+pretty(v)+'</b>.';
@@ -3019,19 +3026,42 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         btn.addEventListener('click',go);field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
       }else{
         inp.className='m4in opts';opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;if(s.right&&i===ans)b.classList.add('right');
-          b.addEventListener('click',()=>{if(s.right)return;if(i===ans){b.classList.add('right');mark(true,'<b>✔ Correct!</b>')}else{b.classList.add('wrong');mark(false,'<b>Not yet.</b> '+hint)}});inp.appendChild(b)})}
+          b.addEventListener('click',()=>{if(s.right)return;s.att=(s.att||[]).concat([{v:o,ok:i===ans}]);if(i===ans){b.classList.add('right');mark(true,'<b>✔ Correct!</b>')}else{b.classList.add('wrong');mark(false,'<b>Not yet.</b> '+hint)}});inp.appendChild(b)})}
       box.appendChild(c)});
     score()}
-  function sendBox(first){const sb=document.getElementById('m4Send');if(sb.dataset.done)return;sb.dataset.done='1';
-    const missed=Q.filter(q=>st[q[0]]&&!st[q[0]].first);const by=[2,3,4,5].map(p=>{const qs=Q.filter(q=>q[1]===p);return `  ${PARTS[p]}: ${qs.filter(q=>st[q[0]]&&st[q[0]].first).length} of ${qs.length}`});
-    const lines=[`Graham's Unit 4 math practice test`,'',`Right on the first try: ${first} of ${Q.length}`,'',...by];
-    if(missed.length){lines.push('','Needed a second try:');missed.forEach(q=>lines.push(`  - Q${Q.indexOf(q)+1}: ${q[2].replace(/<[^>]+>/g,'')}`))}
+  function sendBox(first,doneN){const sb=document.getElementById('m4Send');
+    const tried=Q.filter(q=>st[q[0]]&&st[q[0]].tries);if(!tried.length){sb.textContent='';return}
+    const clean=h=>h.replace(/<[^>]+>/g,'');const num=q=>'Q'+(Q.indexOf(q)+1);
+    const by=[2,3,4,5].map(p=>{const qs=Q.filter(q=>q[1]===p);return `  ${PARTS[p]}: ${qs.filter(q=>st[q[0]]&&st[q[0]].first).length} of ${qs.length} first try`});
+    const retry=Q.filter(q=>st[q[0]]&&st[q[0]].right&&!st[q[0]].first),notyet=Q.filter(q=>st[q[0]]&&st[q[0]].tries&&!st[q[0]].right),skipped=Q.filter(q=>!st[q[0]]||!st[q[0]].tries);
+    const wrongs=q=>{const w=(st[q[0]].att||[]).filter(x=>!x.ok).map(x=>x.v);return w.length?` | his wrong answer${w.length>1?'s':''}: ${w.join(', ')}`:''};
+    const lines=[`Graham's Unit 4 math practice test`,'',`Done: ${doneN} of ${Q.length} · Right on the first try: ${first}`,'',...by];
+    if(retry.length){lines.push('','Got it after more tries:');retry.forEach(q=>lines.push(`  - ${num(q)} (${st[q[0]].tries} tries): ${clean(q[2])}${wrongs(q)}`))}
+    if(notyet.length){lines.push('','Not right yet:');notyet.forEach(q=>lines.push(`  - ${num(q)}: ${clean(q[2])}${wrongs(q)}`))}
+    if(skipped.length)lines.push('',`Not tried yet: ${skipped.map(num).join(', ')}`);
     lines.push('','Sent from Graham\'s Game Plan.');
-    const to=['adamsjm32','gmail.com'].join('@'),subj=`Graham's Unit 4 math practice: ${first} of ${Q.length}`,body=lines.join('\n');
-    sb.innerHTML=`<div class="sq-send"><b>All ${Q.length} done! Last step: send your results to Dad.</b><span class="sub">Gmail opens with the email written. Just tap Send.</span><a class="gbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">📧 Send my results to Dad (Gmail)</a><a class="sub" href="mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app instead.</a></div>`}
-  document.getElementById('m4Reset').addEventListener('click',()=>{st={};save();const sb=document.getElementById('m4Send');sb.textContent='';delete sb.dataset.done;render()});
+    const to=['adamsjm32','gmail.com'].join('@'),subj=`Graham's Unit 4 math practice: ${first} of ${Q.length} first try`,body=lines.join('\n');
+    sb.innerHTML=`<div class="sq-send"><b>${doneN===Q.length?'All '+Q.length+' done! ':''}Send your results to Dad.</b><span class="sub">Shows which ones took more than one try, so you two know what to review. Gmail opens with the email written. Just tap Send.</span><a class="gbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">📧 Send my results to Dad (Gmail)</a><a class="sub" href="mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app instead.</a></div>`}
+  document.getElementById('m4Reset').addEventListener('click',()=>{if(!window.__m4c){window.__m4c=1;const r=document.getElementById('m4Reset');r.textContent='Tap again to erase your answers';setTimeout(()=>{window.__m4c=0;r.textContent='Start over'},4000);return}window.__m4c=0;document.getElementById('m4Reset').textContent='Start over';st={};save();render()});
   render();
 })();
+</script>
+<script>
+// Multiply-or-divide warm-up (added Dec 9 after the practice test showed operation mix-ups on word problems)
+(function(){const box=document.getElementById('m4OpList');if(!box)return;
+const OP=[
+['Each bag holds 3/4 lb of trail mix. How many bags can you fill from 6 lb?','÷','How many 3/4s fit in 6? Total ÷ size of one. 6 ÷ 3/4 = 8 bags.'],
+['A recipe needs 2/3 cup of sugar. You make 4 batches. How much sugar?','×','4 equal groups of 2/3 = a total of equal groups. 4 × 2/3 = 2⅔ cups.'],
+['Sam ran 3/5 of a 10-mile course. How far did he run?','×','A part OF something. The answer must be less than 10. 3/5 × 10 = 6 miles.'],
+['A 5-foot ribbon is cut into 1/2-foot pieces. How many pieces?','÷','How many 1/2s fit in 5? 5 ÷ 1/2 = 10 pieces.'],
+['8 boxes, each 2½ inches tall, are stacked. How tall is the stack?','×','8 equal pieces stacked: total of equal groups. 8 × 2½ = 20 inches.'],
+['A stack of coins is 7½ inches tall. Each coin is 1/4 inch thick. How many coins?','÷','How many 1/4s fit in 7½? Total ÷ size of one. 7½ ÷ 1/4 = 30 coins.'],
+['Half of 3¼ pizzas were eaten. How much pizza was eaten?','×','“Half OF” = a part of something. 1/2 × 3¼ = 1⅝ pizzas.'],
+['3 cups of juice are poured into 1/3-cup glasses. How many glasses?','÷','How many 1/3s fit in 3? 3 ÷ 1/3 = 9 glasses.']];
+OP.forEach(([q,a,why],k)=>{const d=document.createElement('div');d.className='m4q';d.innerHTML=`<div class="m4top"><span class="m4n">${k+1}</span><span>${q}</span></div><div class="m4in opts"></div><p class="m4fb" aria-live="polite"></p>`;
+const o=d.querySelector('.opts'),fb=d.querySelector('.m4fb');let done=false;
+[['× Multiply','×'],['÷ Divide','÷']].forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{if(done)return;if(v===a){done=true;b.classList.add('right');d.classList.add('ok');fb.innerHTML='<b>✔ Yes!</b> '+why}else{b.classList.add('wrong');fb.innerHTML='<b>Not this one.</b> Will the answer be bigger or smaller than the number you start with?'}});o.appendChild(b)});
+box.appendChild(d)});})();
 </script>
 </body>
 </html>

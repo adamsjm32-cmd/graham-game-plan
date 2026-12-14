@@ -432,7 +432,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 
 <div class="wrap">
   <header>
-    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED WED, DEC 9</span>
+    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED MON, DEC 14</span>
     <h1>Graham's Two-Week Game Plan</h1>
     <p class="sub">A running plan, refreshed every Sunday or Monday: this week, next week, and every past week saved. Each assignment from Google Classroom is placed on the night you'll work on it. Check boxes as you go.</p>
     <p class="sub"><a href="spelling/" target="_blank" rel="noopener" style="font-weight:700">Open Reps: spelling and math facts</a></p>
@@ -496,10 +496,8 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <label class="lbl" for="coachPick">Choose a coach</label>
         <select id="coachPick">
           <option value="">Pick a coach…</option>
-          <optgroup label="Use this week">
-            <option value="math4">Unit 4 math practice test (test Thu 12/10)</option>
-          </optgroup>
           <optgroup label="Completed">
+            <option value="math4">Unit 4 math practice test</option>
             <option value="oac">Oceans, Atmosphere &amp; Climate test coach</option>
             <option value="pjtest">Percy Jackson test coach</option>
             <option value="currents">Ocean Currents quiz coach</option>
@@ -1692,14 +1690,25 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
      ],
      weekend:{label:'Weekend Dec 12–13',items:[['e12a','math','December Extra Credit form (DeNuzzo, due Fri 12/18). Check answers before you submit: no edits after.',15,0]]}},
 
-    {id:'dec14',label:'Dec 14 – 18',theme:'Look-ahead: math extra credit Friday',
-     bigs:[['FRI 12/18','Math: December Extra Credit','Mr. DeNuzzo · Google Form · one submission only']],
+    {id:'dec14',label:'Dec 14 – 18',theme:'Light week: Christmas Carol Scene 4 summary due Tue · math performance task finishes in class · Spirit Week Wed',
+     bigs:[['TUE 12/15','Reading: A Christmas Carol Scene 4 Summary','Mrs. Pacelli · paper summary packet'],['TUE 12/15','Math: finish the Unit 4 Performance Assessment in class, if needed','Mr. DeNuzzo · 7-point quiz grade · no homework'],['WED 12/16','Spirit Week starts','Student Council · Winter Rally']],
      days:[
-      ['2026-12-14','Mon 12/14',[],[['f14a',...CHECK]]],
-      ['2026-12-15','Tue 12/15',[],[['f15a',...CHECK]]],
-      ['2026-12-16','Wed 12/16',[],[['f16a',...CHECK]]],
+      ['2026-12-14','Mon 12/14',[],
+        [['f14b','read','A Christmas Carol: write the Scene 4 summary in your summary packet (due tomorrow). Use the audio link if it helps.',20,0],['f14c','read','Same packet: is your Scene 3 summary done? Mrs. Pacelli posted a LATE reminder on 12/11. If not, finish it tonight too.',10,0],['f14d','math','Math: no homework tonight ✓',0,0],['f14a',...CHECK]]],
+      ['2026-12-15','Tue 12/15',[['f15b','read','A CHRISTMAS CAROL SCENE 4 SUMMARY (Pacelli): hand in the packet',0,1],['f15c','math','Unit 4 Performance Assessment: finish in class if you didn’t on Monday (DeNuzzo)',0,1]],[['f15a',...CHECK]]],
+      ['2026-12-16','Wed 12/16',[['f16b','skill','Spirit Week starts (Student Council). Check the Grade 6 Classroom for each day’s theme.',0,1]],[['f16a',...CHECK]]],
       ['2026-12-17','Thu 12/17',[],[['f17a',...CHECK]]],
-      ['2026-12-18','Fri 12/18',[['f18a','math','December Extra Credit (DeNuzzo)',0,1]],[['f18b','skill','Weekly film review',5,0]]]
+      ['2026-12-18','Fri 12/18',[['f18a','math','December Extra Credit (DeNuzzo) ✓ turned in',0,1],['f18c','math','Weekly Review #16 (DeNuzzo) ✓ turned in',0,1]],[['f18b','skill','Weekly film review',5,0]]]
+     ]},
+
+    {id:'dec21',label:'Dec 21 – 25',theme:'Nothing posted yet. Check the Daily Report each day.',
+     bigs:[],
+     days:[
+      ['2026-12-21','Mon 12/21',[],[['g21a',...CHECK]]],
+      ['2026-12-22','Tue 12/22',[],[['g22a',...CHECK]]],
+      ['2026-12-23','Wed 12/23',[],[['g23a',...CHECK]]],
+      ['2026-12-24','Thu 12/24',[],[]],
+      ['2026-12-25','Fri 12/25',[],[]]
      ]}
   ];
   // The week whose last school day is today or later is "this week". On weekends that's the coming week.
@@ -1821,7 +1830,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 
   // coaching library
   const COACHES=[
-    ['math4','Unit 4 math practice test','Mr. DeNuzzo · Math','active','Use this week: test Thu 12/10 · no calculator'],
+    ['math4','Unit 4 math practice test','Mr. DeNuzzo · Math','done','Completed · test Dec 10'],
     ['oac','Oceans, Atmosphere & Climate test coach','Miss Moriello · Science','done','Completed · test Dec 8 · use it for film review'],
     ['pjtest','Percy Jackson test coach','Mrs. Pacelli · Reading','done','Completed · test Nov 20'],
     ['currents','Ocean Currents quiz coach','Miss Moriello · Science','done','Completed · quiz Nov 18'],

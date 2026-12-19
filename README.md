@@ -14,3 +14,7 @@ Graham's practice game, one app with a Spelling / Math switch: https://adamsjm32
 - Works in Safari on iPhone (Share > Add to Home Screen) and in any browser on a computer.
 - **Sync between devices:** one-time setup with `spelling/sync-Code.gs` as a Google Apps Script web app (steps in the Coach Room > Data > Sync). The save file lives in the parent's Google Drive as `spelling-reps-save.json`. The family key is never stored in this repo.
 - Quality checks: `spelling/tests.html` (uses a separate test save).
+
+## Coach tutor and results email
+Coach quizzes use the `Tutor` engine in index.html: spoken hints (where to look, then connect the clues), misses come back at the end, and each finished round is reported to Mom and Dad.
+Automatic email needs the Google Apps Script in `coach-results-email.gs` deployed as a web app; put its /exec URL in `window.TUTOR_ENDPOINT`. Until then, results go through a Gmail compose button.

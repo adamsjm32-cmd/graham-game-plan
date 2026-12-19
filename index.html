@@ -16,6 +16,15 @@
 .cc-clue b{font-family:var(--display);font-size:17px;color:var(--ela)}
 #carol textarea{width:100%;box-sizing:border-box}
 #carol .qbox .pj-story{background:var(--card)}
+/* Coach tutor (Dec 19) */
+.tutor-bubble{margin-top:10px;background:#fff7e6;border:2px solid #f2c46d;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tutor-bubble p{margin:0;font-size:17px;line-height:1.45}
+.tutor-who{font-family:var(--display);font-weight:700;color:#9a5b00;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.tutor-bubble .t-say{align-self:flex-start}
+.tutor-again-tag{display:inline-block;background:#fdecec;color:#b42318;border-radius:8px;padding:1px 8px;font-size:13px;margin-right:4px;vertical-align:middle}
+.qbox .opts button:disabled{opacity:.55;cursor:default}
+#carol .sq-send{margin-top:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tutor-bubble{background:#3a2c12;border-color:#7a5a1e}:root:not([data-theme="light"]) .tutor-who{color:#f2c46d}}
 </style>
 </head>
 <body>
@@ -557,18 +566,25 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <li><span><b>Check one question at a time.</b> Same idea? Check mark. Different? Put a star.</span></li>
         <li><span><b>For each star,</b> say the right answer out loud and tell Mom or Dad <b>why</b> it’s right.</span></li>
         <li><span><b>Play one Blooket round</b> (Mrs. Pacelli’s link in the Reading stream).</span></li>
-        <li><span><b>Sunday:</b> one round of the practice quiz below. Redo every miss.</span></li>
+        <li><span><b>Sat + Sun:</b> 3 rounds of the practice quiz below each day (about 6 minutes a round). Rounds 3–6 by Sunday night.</span></li>
       </ol>
       <p class="sub"><b>Done when:</b> every star has been said out loud, and you’ve finished one Blooket round.</p>
     </div>
 
     <div class="card">
-      <span class="lbl">Practice quiz · 3 rounds · misses come back at the end</span>
+      <span class="lbl">Practice quiz with Coach · 6 short rounds · built from your packet and study guide</span>
       <h3>Christmas Carol practice quiz</h3>
-      <p class="sub">This quiz covers the big story events. <b>Your packet and the Answer Key are the real source.</b> If your class version says something different, go with your packet.</p>
-      <div class="row"><div class="seg" id="ccRound"><button type="button" data-r="1" aria-pressed="true">Round 1 · Scrooge + Marley</button><button type="button" data-r="2" aria-pressed="false">Round 2 · Past + Present</button><button type="button" data-r="3" aria-pressed="false">Round 3 · Future + Christmas morning</button></div></div>
+      <p class="sub">Keep your <b>packet open</b> next to you. Miss one and Coach tells you <b>where to look</b> (scene and page). Miss again and Coach helps you <b>connect the clues</b>. Tap 💡 Hint anytime. At the end of each round, your results go to Mom and Dad.</p>
+      <div class="row"><button type="button" class="gbtn ghost" id="ccVoice" aria-pressed="true">🔊 Coach voice: on</button></div>
+      <div class="row"><div class="seg" id="ccRound">
+        <button type="button" data-r="1" data-label="Round 1 · Play words" aria-pressed="true">1 · Play words</button>
+        <button type="button" data-r="2" data-label="Round 2 · Characters, mood, theme" aria-pressed="false">2 · Characters, mood, theme</button>
+        <button type="button" data-r="3" data-label="Round 3 · Scenes I–II" aria-pressed="false">3 · Scenes I–II</button>
+        <button type="button" data-r="4" data-label="Round 4 · Scenes III–IV" aria-pressed="false">4 · Scenes III–IV</button>
+        <button type="button" data-r="5" data-label="Round 5 · Scenes V–VI" aria-pressed="false">5 · Scenes V–VI</button>
+        <button type="button" data-r="6" data-label="Round 6 · Test-style skills" aria-pressed="false">6 · Test-style skills</button></div></div>
       <div class="qbox" id="ccBox" aria-live="polite"></div>
-      <div class="row"><span id="ccScore" style="font-family:var(--display);font-weight:700"></span></div>
+      <div class="row"><span id="ccScore"></span></div>
     </div>
 
     <div class="card">
@@ -578,6 +594,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
         <li><span><b>Read ALL the choices</b> before you pick.</span></li>
         <li><span><b>Cross out two</b> that are clearly wrong.</span></li>
         <li><span><b>Ask: which ghost was this?</b> Wrong choices often mix up Past, Present and Future.</span></li>
+        <li><span><b>Not sure? Look back.</b> Ask Mrs. Pacelli if you can use your packet. You’re best when the text is in front of you.</span></li>
         <li><span><b>Don’t get stuck.</b> Skip, keep going, come back.</span></li>
       </ol>
     </div>
@@ -586,7 +603,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     <div class="card" id="cc-racer">
       <span class="lbl">Play 2 · RACER · Tue 12/22 · in class</span>
       <h3>Prove Scrooge is a dynamic character</h3>
-      <div class="look"><b>From Mrs. Pacelli:</b> A <b>dynamic character</b> changes over the story. You get an <b>answer frame</b> and your <b>full packet</b> during the test. You need <b>2 direct quotes</b>. They can come from <b>dialogue</b> (what characters say) or <b>stage directions</b> (the words in parentheses or italics that tell actors how to move or speak).</div>
+      <div class="look"><b>From Mrs. Pacelli:</b> A <b>dynamic character</b> changes over the story. You get an <b>answer frame</b> and your <b>full packet</b> during the test. You need <b>2 direct quotes</b>. Cite them like your study guide: <b>(Dickens</b> + page number<b>)</b>. They can come from <b>dialogue</b> (what characters say) or <b>stage directions</b> (the words in parentheses or italics that tell actors how to move or speak).</div>
       <div class="pj-vs">
         <div><b>Before</b><span>One quote that shows what Scrooge is like at the <b>start</b>.</span></div>
         <div><b>After</b><span>One quote that shows what he is like at the <b>end</b>.</span></div>
@@ -612,21 +629,21 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <h3>Highlight 3–4 possible quotes</h3>
       <p>Open your packet. Highlight <b>at least 2 “before”</b> and <b>at least 2 “after”</b> lines. Backups help if one doesn’t fit the frame.</p>
       <div class="cols">
-        <div class="look"><b>Where to look for “before”</b><br>The early scenes. Watch how Scrooge talks to Bob, to his nephew, and to the people who ask him to help the poor.</div>
-        <div class="look"><b>Where to look for “after”</b><br>The last scene, Christmas morning. Watch what he says and does now, and how the stage directions say he moves and sounds.</div>
+        <div class="look"><b>Where to look for “before”</b><br>Scene I, pages 2–5 (and the start of Scene II, page 5). Watch how Scrooge talks to Fred, to Bob, and to the gentleman visitor who asks for help for the poor.</div>
+        <div class="look"><b>Where to look for “after”</b><br>Scene VI, pages 15–16. Watch what he says and does on Christmas morning, and how the stage directions say he moves and sounds.</div>
       </div>
       <p class="sub"><b>Stage direction tip:</b> words like how he <i>shouts, laughs, slams, dances</i> or <i>whispers</i> are proof too. They show a trait without anyone saying it.</p>
-      <label class="lbl" for="ccEv1">My best “before” quote (copy it exactly + scene)</label>
-      <textarea id="ccEv1" placeholder="“ … ” (Scene __)"></textarea>
-      <label class="lbl" for="ccEv2">My best “after” quote (copy it exactly + scene)</label>
-      <textarea id="ccEv2" placeholder="“ … ” (Scene __)"></textarea>
+      <label class="lbl" for="ccEv1">My best “before” quote (copy it exactly + page)</label>
+      <textarea id="ccEv1" placeholder="“ … ” (Dickens __)"></textarea>
+      <label class="lbl" for="ccEv2">My best “after” quote (copy it exactly + page)</label>
+      <textarea id="ccEv2" placeholder="“ … ” (Dickens __)"></textarea>
       <div class="pj-sc" id="ccEvCheck">
         <span class="lbl">✔ Check my evidence</span>
         <div class="row"><button type="button" class="gbtn" id="ccEvBtn">Check it</button><span class="sub" id="ccEvMsg">Type both quotes first. The checklist unlocks after.</span></div>
         <div class="keys" id="ccEvKeys" hidden><b>Strong evidence has:</b><ul>
           <li>One quote from the <b>start</b> and one from the <b>end</b>.</li>
           <li>The <b>exact words</b> from the packet, inside “quotation marks.”</li>
-          <li>The <b>scene number</b> after it.</li>
+          <li>The citation after it: <b>(Dickens</b> + page<b>)</b>, like (Dickens 4).</li>
           <li>A quote that shows a <b>trait</b> (greedy, cold, generous, joyful…), not just an event.</li>
           <li>Ask Mom or Dad to check your words against the packet.</li>
         </ul></div>
@@ -639,7 +656,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <summary><span class="gbtn ghost">🎬 Show the model RACER</span> <span class="sub">Watch how the play works, then close it.</span></summary>
       <h3>Watch how it works first</h3>
       <div class="pj-story">
-        <b>“The Bench” (a short play)</b>
+        <b>“The Bench,” a short play by Lee</b> <span class="sub">(Scene 1 is page 1, Scene 2 is page 2, Scene 3 is page 3)</span>
         <p><b>Scene 1.</b> <i>(Jordan sits alone at the end of the bench, arms crossed, not looking at the new player.)</i><br>JORDAN: Starters only on this end. Go find your own spot.</p>
         <p><b>Scene 2.</b> <i>(After the game, Coach Lee pulls Jordan aside.)</i><br>COACH LEE: Remember your first day? Nobody talked to you either.</p>
         <p><b>Scene 3.</b> <i>(Jordan slides over and pats the empty spot next to him.)</i><br>JORDAN: Sit here. I’ll show you the drills before Coach starts.</p>
@@ -648,9 +665,9 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <div class="pj-model">
         <div><b>R</b><span>In the play “The Bench,” Jordan is a dynamic character because he changes from the start to the end.</span></div>
         <div><b>A</b><span>At first Jordan is unwelcoming, but by the end he is kind and helpful to the new player.</span></div>
-        <div><b>C</b><span>At the start, Jordan sits “arms crossed, not looking at the new player” and says, “Go find your own spot” (Scene 1).</span></div>
+        <div><b>C</b><span>At the start, Jordan sits “arms crossed, not looking at the new player” and says, “Go find your own spot” (Lee 1).</span></div>
         <div><b>E</b><span>This shows he is cold and shuts people out. His body and his words both push the new player away.</span></div>
-        <div><b>C</b><span>By the end, Jordan “slides over and pats the empty spot next to him” and says, “I’ll show you the drills” (Scene 3).</span></div>
+        <div><b>C</b><span>By the end, Jordan “slides over and pats the empty spot next to him” and says, “I’ll show you the drills” (Lee 3).</span></div>
         <div><b>E</b><span>This shows he has become welcoming. He makes room and offers help, which is the opposite of how he acted before.</span></div>
         <div><b>R</b><span>Clearly, Jordan changes from unwelcoming to kind after he remembers how it felt to be new.</span></div>
       </div>
@@ -665,13 +682,13 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <p class="sub">Your words, your quotes. It saves on this device. <b>Tap 🎤 Talk</b> next to a part, say it, then tap Stop. Fix any words it heard wrong. Mrs. Pacelli’s answer frame on Tuesday may word things a little differently. That’s fine. The parts are the same.</p>
       <label class="lbl" for="cr1">R · Restate</label><textarea id="cr1" placeholder="In A Christmas Carol, Scrooge is a dynamic character because …"></textarea>
       <label class="lbl" for="cr2">A · Answer</label><textarea id="cr2" placeholder="At first Scrooge is …, but by the end he is …"></textarea>
-      <label class="lbl" for="cr3">C · Cite #1 (before)</label><textarea id="cr3" placeholder="At the start, … “ … ” (Scene __)."></textarea>
+      <label class="lbl" for="cr3">C · Cite #1 (before)</label><textarea id="cr3" placeholder="At the start, … “ … ” (Dickens __)."></textarea>
       <label class="lbl" for="cr4">E · Explain #1</label><textarea id="cr4" placeholder="This shows that Scrooge is … because …"></textarea>
-      <label class="lbl" for="cr5">C · Cite #2 (after)</label><textarea id="cr5" placeholder="By the end, … “ … ” (Scene __)."></textarea>
+      <label class="lbl" for="cr5">C · Cite #2 (after)</label><textarea id="cr5" placeholder="By the end, … “ … ” (Dickens __)."></textarea>
       <label class="lbl" for="cr6">E · Explain #2</label><textarea id="cr6" placeholder="This shows that Scrooge has become … because …"></textarea>
       <label class="lbl" for="cr7">R · Recap</label><textarea id="cr7" placeholder="Clearly, Scrooge changes from … to …"></textarea>
       <div class="row">
-        <button class="gbtn" id="crBuild" type="button">Put it together</button>
+        <button class="gbtn" id="crBuild" type="button">Put it together + Coach check</button>
         <button class="gbtn ghost" id="crRead" type="button">Read it to me</button>
       </div>
       <div class="sk-out" id="crOut" aria-live="polite">Your paragraph will show up here.</div>
@@ -679,7 +696,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <div class="pj-checks">
         <label><input type="checkbox" id="crc1"><span>My first sentence names <i>A Christmas Carol</i> and says Scrooge is dynamic.</span></label>
         <label><input type="checkbox" id="crc2"><span>My Answer names a <b>before</b> trait AND an <b>after</b> trait.</span></label>
-        <label><input type="checkbox" id="crc3"><span>I have <b>2 quotes</b>, each in “quotation marks” with the scene.</span></label>
+        <label><input type="checkbox" id="crc3"><span>I have <b>2 quotes</b>, each in “quotation marks” with (Dickens + page).</span></label>
         <label><input type="checkbox" id="crc4"><span>Each Explain says what <b>trait</b> the quote shows. No retelling.</span></label>
         <label><input type="checkbox" id="crc5"><span>My Recap says the change again in new words.</span></label>
         <label><input type="checkbox" id="crc6"><span>I read it out loud and fixed capitals and periods.</span></label>
@@ -691,7 +708,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <ol class="sk-steps">
         <li><span><b>Read the prompt and the answer frame twice.</b> Circle what it asks for.</span></li>
         <li><span><b>Go to your highlights.</b> Pick your best before and after quotes.</span></li>
-        <li><span><b>Fill the frame one part at a time.</b> Copy quotes word for word.</span></li>
+        <li><span><b>Fill the frame one part at a time.</b> Copy quotes word for word, then add (Dickens + page).</span></li>
         <li><span><b>Explain is the money part.</b> Name the trait each quote shows.</span></li>
         <li><span><b>Last 3 minutes:</b> read it once. Fix capitals, periods and quote marks.</span></li>
       </ol>
@@ -720,9 +737,10 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     <div class="card">
       <span class="lbl">Monday · “Find the part” reps · 10 min</span>
       <h3>Short paragraphs, one part at a time</h3>
-      <p class="sub">3 choices each, just like the new retake. Misses come back at the end.</p>
+      <p class="sub">3 choices each, just like the new retake. Coach helps when you miss. Misses come back at the end, and your results go to Mom and Dad.</p>
+      <div class="row"><button type="button" class="gbtn ghost" id="faVoice" aria-pressed="true">🔊 Coach voice: on</button></div>
       <div class="qbox" id="faBox" aria-live="polite"></div>
-      <div class="row"><span id="faScore" style="font-family:var(--display);font-weight:700"></span><button type="button" class="gbtn ghost" id="faAgain">Start over</button></div>
+      <div class="row"><span id="faScore"></span><button type="button" class="gbtn ghost" id="faAgain">Start over</button></div>
     </div>
 
     <div class="card">
@@ -1945,9 +1963,10 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     {id:'dec21',label:'Dec 21 – 25',theme:'Short, big week: Christmas Carol test Mon · RACER + ELA retake Tue · essay frame due Tue night',
      pre:{label:'Weekend game plan · Sat 12/19 – Sun 12/20 · get ready for Monday and Tuesday',items:[
       ['h19a','read','Sat · Christmas Carol test review: open the ANSWER KEY Mrs. Pacelli posted. Check your study guide one question at a time. Star any you missed.',15,0,'#carol'],
-      ['h19b','read','Sat · Blooket review: one round (link in Mrs. Pacelli’s Classroom stream)',10,0,'#carol'],
+      ['h19b','read','Sat · Practice quiz with Coach: Rounds 1–3 (packet open). Results go to Mom and Dad.',20,0,'#carol'],
+      ['h19c','read','Sat · Blooket review: one round (link in Mrs. Pacelli’s Classroom stream)',10,0,'#carol'],
       ['h20a','read','Sun · RACER talk-through: tell Mom or Dad how you would prove Scrooge changes. Then highlight 3–4 possible quotes in your packet.',20,0,'#carol'],
-      ['h20b','read','Sun · Christmas Carol practice quiz, one round. Redo every miss.',10,0,'#carol'],
+      ['h20b','read','Sun · Practice quiz with Coach: Rounds 4–6 (packet open). Redo any round under 5 first-try.',20,0,'#carol'],
       ['h20c','ela','Sun · Argumentative Essay Frame (due Tue): open it next to the Sentence Starters. Do the first part only. Stop at 15 minutes.',15,0,'#carol']]},
      bigs:[['MON 12/21','Reading: A Christmas Carol test (Google Form)','Mrs. Pacelli · study guide + answer key','#carol'],
        ['TUE 12/22','Reading: RACER · prove Scrooge is a dynamic character','Mrs. Pacelli · answer frame + full packet · 2 quotes','#carol'],
@@ -3341,71 +3360,215 @@ const o=d.querySelector('.opts'),fb=d.querySelector('.m4fb');let done=false;
 box.appendChild(d)});})();
 </script>
 <script>
-// Christmas Carol + ELA retake week coach (added Dec 19)
+// ===== Coach Tutor engine (added Dec 19) =====
+// Reusable: voice tutor with tiered hints (where to look -> what to connect -> show + find it),
+// misses come back at the end, every pick is logged, results auto-send to Mom and Dad.
+// TUTOR_ENDPOINT: the Google Apps Script web-app URL (see coach-results-email.gs in this repo).
+// While it is blank, results go through the Gmail compose button instead.
+window.TUTOR_ENDPOINT = '';
+window.TUTOR_TOKEN = 'graham-coach-2026';
+window.Tutor = (function(){
+  const S={get(k,d){try{const v=localStorage.getItem('ggp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ggp:'+k,JSON.stringify(v))}catch(e){}}};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const strip=t=>String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  let voiceOn=S.get('tutorVoice',true);
+  function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));return vs.find(v=>/Samantha|Google US English|Aria|Jenny|Guy|Daniel/i.test(v.name))||vs[0]||null}catch(e){return null}}
+  function say(t,force){if(!voiceOn&&!force)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(t));u.rate=.95;u.pitch=1.02;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+  function hush(){try{speechSynthesis.cancel()}catch(e){}}
+  const CHEER=['Nice. That’s the one.','Yes! You found it.','That’s it. Good look-back.','Right. Strong rep.','Got it.'];
+  const RECOVER=['There you go. Using the clue worked.','Yes. That’s how you find it.','Good fix. You went back and checked.'];
+
+  function send(payload,box){
+    const to=['adamsjm32','gmail.com'].join('@'),cc=['lina.k.adams','gmail.com'].join('@');
+    const lines=[payload.title,'',`First try: ${payload.firstTry} of ${payload.total}`,`Hints used: ${payload.hints}`,`Time: about ${payload.minutes} min`,''];
+    const miss=payload.items.filter(i=>!i.firstTry);
+    if(miss.length){lines.push('Needed more than one try:');miss.forEach(i=>lines.push(`  - ${i.q}`,`      Picked first: ${i.picks[0]}`,`      Answer: ${i.answer}${i.where?`   (${i.where})`:''}`))}else lines.push('Every one right on the first try!');
+    lines.push('','Sent from Graham’s Game Plan coach.');
+    const subj=`Graham's ${payload.short}: ${payload.firstTry} of ${payload.total} first try`,body=lines.join('\n');
+    const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const fallback=`<a class="gbtn" href="${gmail}" target="_blank" rel="noopener">📧 Send my results (Gmail)</a><a class="sub" href="mailto:${to}?cc=${cc}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Not using Gmail? Use my email app.</a>`;
+    const hist=S.get('tutorHistory',[]);hist.unshift({t:Date.now(),title:payload.short,firstTry:payload.firstTry,total:payload.total,hints:payload.hints});S.set('tutorHistory',hist.slice(0,40));
+    if(!window.TUTOR_ENDPOINT){box.innerHTML=`<b>Last step: send your results to Mom and Dad.</b><span class="sub">Gmail opens with it written. Just tap Send.</span>${fallback}`;return}
+    box.innerHTML='<b>Sending your results to Mom and Dad…</b>';
+    fetch(window.TUTOR_ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(Object.assign({token:window.TUTOR_TOKEN},payload))})
+      .then(()=>{box.innerHTML='<b>✔ Sent to Mom and Dad.</b><span class="sub">They’ll see what you got and which ones to review together.</span>'})
+      .catch(()=>{box.innerHTML=`<b>Couldn’t send automatically.</b><span class="sub">No problem. Send it this way:</span>${fallback}`});
+  }
+
+  // mount({box, scoreEl, items, title, short, coach, rounds:{id:label}, roundPick:el, voiceToggle:el})
+  // item: [round, question, [correct, ...wrong], where, connect, why, passageHTML?]
+  function mount(cfg){
+    const {box,items}=cfg;let list=[],qi=0,log={},t0=0,label='';
+    function start(filter,lbl){hush();label=lbl||'';list=shuffle(items.map((q,i)=>filter(q)?i:-1).filter(i=>i>=0));qi=0;log={};t0=Date.now();if(cfg.scoreEl)cfg.scoreEl.textContent='';ask()}
+    function finish(){
+      const ks=Object.keys(log).map(Number),first=ks.filter(k=>log[k].firstTry).length,hints=ks.reduce((a,k)=>a+log[k].hints,0);
+      const mins=Math.max(1,Math.round((Date.now()-t0)/60000));
+      const pct=first/ks.length;const msg=pct===1?'Every one on the first try. Game ready.':pct>=.8?'Strong round. Redo the misses tomorrow and you’re set.':'Good reps. The ones you missed are the ones to look back at in your packet.';
+      box.innerHTML=`<span class="prompt">Round done: ${first} of ${ks.length} on the first try.</span><p>${msg}</p><p class="sub">Hints used: ${hints}. Every hint is a rep, not a penalty.</p><div class="sq-send tutor-send"></div><div class="row"><button type="button" class="gbtn ghost tutor-again">Do this round again</button></div>`;
+      say(`Round done. ${first} of ${ks.length} on the first try. ${msg}`);
+      box.querySelector('.tutor-again').addEventListener('click',()=>start(cfg._filter,label));
+      send({coach:cfg.coach,round:label,title:`${cfg.title}${label?' · '+label:''}`,short:`${cfg.short}${label?' ('+label+')':''}`,total:ks.length,firstTry:first,hints,minutes:mins,
+        items:ks.map(k=>({q:strip(items[k][1]),answer:items[k][2][0],where:items[k][3]?strip(items[k][3]).replace(/^Look (back )?(at|in) /i,''):'',picks:log[k].picks,firstTry:log[k].firstTry,hints:log[k].hints,shown:log[k].shown}))},box.querySelector('.tutor-send'));
+    }
+    function ask(){
+      if(qi>=list.length){finish();return}
+      const k=list[qi],[,stem,opts,where,connect,why,passage]=items[k];
+      if(!log[k])log[k]={picks:[],firstTry:true,hints:0,shown:false};
+      const L=log[k],retry=L.picks.length>0;
+      const order=shuffle(opts.map((_,i)=>i));let misses=0,done=false;
+      box.innerHTML=(passage?`<div class="pj-story">${passage}</div>`:'')+
+        `<span class="prompt">${retry?'<span class="tutor-again-tag">Back for another look</span> ':''}${stem}</span>
+        <div class="row"><button type="button" class="gbtn ghost t-read">🔊 Read to me</button><button type="button" class="gbtn ghost t-hint">💡 Hint</button><span class="sub">${qi+1} of ${list.length}</span></div>
+        <div class="opts"></div><div class="tutor-bubble" hidden aria-live="polite"><span class="tutor-who">Coach</span><p></p><button type="button" class="gbtn ghost t-say">🔊 Say it again</button></div>`;
+      const bub=box.querySelector('.tutor-bubble'),bp=bub.querySelector('p');
+      function coach(html,speak=true){bub.hidden=false;bp.innerHTML=html;bub.dataset.say=strip(html);if(speak)say(html)}
+      box.querySelector('.t-say').addEventListener('click',()=>say(bub.dataset.say,true));
+      box.querySelector('.t-read').addEventListener('click',()=>say((passage?strip(passage)+'. ':'')+strip(stem)+'. '+order.map((o,i)=>'Choice '+(i+1)+'. '+opts[o]).join('. '),true));
+      const hintBtn=box.querySelector('.t-hint');
+      hintBtn.addEventListener('click',()=>{if(done)return;L.hints++;
+        if(misses===0&&!bub.dataset.tier){bub.dataset.tier='1';coach('<b>Where to look:</b> '+where)}
+        else{bub.dataset.tier='2';coach('<b>Connect it:</b> '+connect)}});
+      const el=box.querySelector('.opts');
+      order.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=opts[o];
+        b.addEventListener('click',()=>{if(done||b.disabled)return;L.picks.push(opts[o]);
+          if(o===0){done=true;b.classList.add('right');
+            const good=misses===0&&!retry&&L.hints===0;if(misses>0||retry)L.firstTry=false;
+            coach((good?CHEER[Math.floor(Math.random()*CHEER.length)]:RECOVER[Math.floor(Math.random()*RECOVER.length)])+' <b>Why:</b> '+why);
+            const nx=document.createElement('button');nx.type='button';nx.className='gbtn';nx.textContent='Next ▶';nx.addEventListener('click',()=>{qi++;ask()});box.appendChild(nx);nx.focus({preventScroll:true});
+          }else{misses++;L.firstTry=false;b.classList.add('wrong');b.disabled=true;
+            if(misses===1){bub.dataset.tier='1';coach('Not that one. That’s OK. <b>Where to look:</b> '+where)}
+            else if(misses===2){bub.dataset.tier='2';L.hints++;coach('Close. Let’s think it through. <b>Connect it:</b> '+connect)}
+            else{done=true;L.shown=true;const rb=[...el.children].find(x=>x.textContent===opts[0]);if(rb)rb.classList.add('right');
+              coach('Here’s the answer: <b>'+esc(opts[0])+'</b>. '+why+' Find it in your packet and put your finger on it. This one comes back at the end.');
+              list.push(k);
+              const nx=document.createElement('button');nx.type='button';nx.className='gbtn';nx.textContent='Got it. Next ▶';nx.addEventListener('click',()=>{qi++;ask()});box.appendChild(nx)}}
+        });el.appendChild(b)});
+    }
+    if(cfg.voiceToggle){const v=cfg.voiceToggle;const set=()=>{v.textContent=voiceOn?'🔊 Coach voice: on':'🔇 Coach voice: off';v.setAttribute('aria-pressed',voiceOn)};set();
+      v.addEventListener('click',()=>{voiceOn=!voiceOn;S.set('tutorVoice',voiceOn);if(!voiceOn)hush();set()})}
+    const api={start:(f,l)=>{cfg._filter=f;start(f,l)}};
+    if(cfg.roundPick){const bs=[...cfg.roundPick.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));api.start(q=>q[0]===+b.dataset.r,b.dataset.label||b.textContent)}))}
+    return api;
+  }
+  return {mount,say,hush,history:()=>S.get('tutorHistory',[])};
+})();
+</script>
+<script>
+// Christmas Carol + ELA retake week coach (added Dec 19; tutor + class-text quiz added Dec 19 afternoon)
 (function(){
   if(!document.getElementById('carol'))return;
   const S={get(k,d){try{const v=localStorage.getItem('ggp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ggp:'+k,JSON.stringify(v))}catch(e){}}};
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-  function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+  function speak(t){Tutor.say(t,true)}
 
-  // Multiple-choice runner: items are [group, stem, [correct, ...wrong], why, passage?]
-  function runner(box,scoreEl,items){
-    let list=[],qi=0,first=0,missed=[],total=0;
-    function start(filter){list=shuffle(items.map((q,i)=>filter(q)?i:-1).filter(i=>i>=0));total=list.length;qi=0;first=0;missed=[];scoreEl.textContent='';ask()}
-    function ask(){
-      if(qi>=list.length){
-        if(missed.length){scoreEl.textContent=`${first} of ${total} on the first try. Your misses are next.`;list=missed;missed=[];qi=0;setTimeout(ask,900);return}
-        box.innerHTML='<span class="prompt">Round done. Nice reps.</span><span class="sub">Pick another round, or start over.</span>';
-        if(!scoreEl.textContent)scoreEl.textContent=`${first} of ${total} on the first try.`;return}
-      const k=list[qi],[,stem,opts,why,passage]=items[k];const order=shuffle(opts.map((_,i)=>i));
-      box.innerHTML=(passage?`<div class="pj-story">${passage}</div>`:'')+`<span class="prompt">${esc(stem)}</span><div class="row"><button type="button" class="speak gbtn ghost">Read to me</button><span class="sub">${qi+1} of ${list.length}</span></div><div class="opts"></div><p class="sub fq-why" hidden></p>`;
-      box.querySelector('.speak').addEventListener('click',()=>speak((passage?passage.replace(/<[^>]+>/g,' ')+'. ':'')+stem+'. '+order.map((o,i)=>'Choice '+(i+1)+': '+opts[o]).join('. ')));
-      let wrong=false;const el=box.querySelector('.opts');
-      order.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=opts[o];
-        b.addEventListener('click',()=>{if(!box.querySelector('.fq-why').hidden)return;
-          if(o===0){b.classList.add('right');if(!wrong)first++;else missed.push(k);const w=box.querySelector('.fq-why');w.hidden=false;w.innerHTML='<b>Why:</b> '+esc(why);
-            const nx=document.createElement('button');nx.type='button';nx.className='gbtn';nx.textContent=qi+1<list.length||missed.length?'Next':'Finish';nx.addEventListener('click',()=>{qi++;ask()});box.appendChild(nx);nx.focus()}
-          else{b.classList.add('wrong');wrong=true}});
-        el.appendChild(b)});
-    }
-    return start;
-  }
-
-  // ---------- Christmas Carol practice quiz (big story events only) ----------
+  // ---------- A Christmas Carol (Gaines play version) — built from the class packet + Mrs. Pacelli's study guide ----------
+  // [round, question, [correct, ...wrong], where to look, connect it, why, passage?]
   const CQ=[
-    [1,'At the start of the story, how does Scrooge feel about Christmas?',['He thinks it is humbug, a waste of time and money','He loves it and decorates his office','He has never heard of it','He only likes the presents'],'Scrooge calls Christmas “humbug.” That is your clue to what he is like at the start.'],
-    [1,'Who is Bob Cratchit?',['Scrooge’s clerk, who works for him','Scrooge’s nephew','Scrooge’s old boss','The first ghost'],'Bob works in Scrooge’s cold counting-house for very little pay.'],
-    [1,'What does Scrooge’s nephew Fred invite him to do?',['Come to Christmas dinner','Lend him money','Visit Marley’s grave','Go on a trip'],'Fred invites Scrooge to Christmas dinner, and Scrooge turns him down.'],
-    [1,'Two gentlemen visit Scrooge’s office. What do they ask for?',['Money to help the poor','A job','Directions to Fred’s house','A loan for their business'],'They are collecting for the poor. Scrooge refuses to give anything.'],
-    [1,'Who was Jacob Marley?',['Scrooge’s business partner, who died seven years ago','Scrooge’s brother','Bob Cratchit’s father','The Ghost of Christmas Present'],'Marley was Scrooge’s partner. His ghost comes to warn Scrooge.'],
-    [1,'Why is Marley’s ghost wrapped in chains?',['He made them in life by caring only about money and not about people','He was in jail','Scrooge locked him up','The chains keep him warm'],'Marley’s chains show what greed did to him. He warns Scrooge that his own chain is even longer.'],
-    [1,'What does Marley tell Scrooge will happen next?',['Three spirits will visit him','He will lose all his money','Bob will quit','Fred will move away'],'Marley warns that three spirits are coming. It is Scrooge’s one chance to change.'],
-    [2,'What does the Ghost of Christmas Past show Scrooge first?',['Himself as a lonely boy at school','His own grave','The Cratchit family’s dinner','Fred’s party'],'Scrooge sees himself alone at school at Christmas, and he starts to feel sad for the boy he was.'],
-    [2,'Who is Fezziwig?',['Scrooge’s kind old boss who threw a joyful Christmas party','A ghost','Bob’s son','Scrooge’s banker'],'Fezziwig made his workers happy without spending much. It shows Scrooge a different way to be a boss.'],
-    [2,'Why does Belle end her engagement to young Scrooge?',['He has come to love money more than her','She moves away to London','Fezziwig tells her to','Scrooge is too poor'],'Belle sees that money has taken her place in Scrooge’s heart.'],
-    [2,'Where does the Ghost of Christmas Present take Scrooge?',['To the Cratchits’ home on Christmas','To his old school','To a graveyard','To Marley’s house'],'Scrooge sees the Cratchits enjoy a small Christmas dinner together, even though they are poor.'],
-    [2,'Who is Tiny Tim?',['Bob Cratchit’s young son, who is very sick','Fred’s dog','A ghost','Scrooge as a boy'],'Tiny Tim is ill but cheerful. He says, “God bless us, every one!”'],
-    [2,'What does the Ghost of Christmas Present warn about Tiny Tim?',['If nothing changes, Tiny Tim may die','He will become rich','He will move to America','He will become Scrooge’s clerk'],'This warning is a big turning point. Scrooge starts to care what happens to Tim.'],
-    [3,'How is the Ghost of Christmas Yet to Come different from the other ghosts?',['It never speaks and only points','It is very cheerful','It wears a crown of holly','It is Marley’s brother'],'The silent, dark spirit makes the future feel scary and serious.'],
-    [3,'In the future, people talk about a man who died that nobody misses. Who is it?',['Scrooge','Bob Cratchit','Fred','Fezziwig'],'Scrooge finally sees that the lonely man is him, and it shakes him.'],
-    [3,'What does Scrooge see at the end of his visit to the future?',['His own name on a gravestone','A pile of gold','Belle’s wedding','A new office'],'Seeing his name on the grave is the moment he begs for a chance to change.'],
-    [3,'What does Scrooge send to the Cratchits on Christmas morning?',['A huge prize turkey','A bill','A letter firing Bob','Nothing'],'He buys the biggest turkey and sends it to the Cratchit family.'],
-    [3,'What does Scrooge do for Bob Cratchit after Christmas?',['Raises his salary and helps his family','Fires him','Moves him to a colder room','Makes him work on Christmas'],'Scrooge becomes a generous boss, the opposite of how he started.'],
-    [3,'What does Scrooge do on Christmas Day that he refused to do at the start?',['Goes to Fred’s house for Christmas dinner','Counts his money','Visits Marley’s grave','Closes his office forever'],'Saying yes to Fred shows Scrooge has changed. That is a dynamic character.'],
-    [3,'What happens to Tiny Tim in the end?',['He does not die, and Scrooge becomes like a second father to him','He moves away','He becomes a ghost','The story never says'],'Because Scrooge changed, Tiny Tim’s future changed too.']
+    // Round 1: Play words
+    [1,'What is an <b>inference</b>?',['An educated guess using clues from the story plus what you already know','A fact the author says directly','A short retelling of the whole story','A word that means the opposite of another word'],
+      'your study guide, question 1.','An inference has two parts: a clue from the text, plus what you already know. Which choice has both parts?','An inference is an educated guess about something the story doesn’t say directly. You combine text clues with your own knowledge.'],
+    [1,'What is a <b>symbol</b>?',['An object or thing that stands for something else','A character who changes','The feeling a story gives you','A direction that tells actors how to move'],
+      'your study guide, question 7.','Think of a stop sign. It’s a shape, but it stands for an idea: stop. Which choice works like that?','A symbol is an object that represents something else, like an idea or a feeling.'],
+    [1,'Which is a <b>symbol</b> in this play?',['Marley’s chains stand for his greed','The prize turkey stands for Scrooge’s favorite food','Fezziwig’s party stands for Scrooge’s job','The doorbell stands for Christmas morning'],
+      'Scene II, page 6, where Marley says, “I forged it, each link.”','What word does Marley say right after he lists the locks, vaults and golden coins in his chain?','Marley says he forged the chain through “Greed.” The chain is a thing that stands for his greed.'],
+    [1,'What does the lonely <b>parrot</b> from <i>Robinson Crusoe</i> stand for?',['Scrooge’s loneliness as a boy','Scrooge’s love of money','Fan’s happiness','Fezziwig’s party'],
+      'Scene III, page 8. Read what Child Scrooge says about Robinson Crusoe and the parrot.','Child Scrooge says Robinson Crusoe was “still all alone there.” Who else in this scene is alone at school at Christmas?','The parrot and the island connect to how alone young Scrooge felt. That’s on your study guide too, question 11.'],
+    [1,'What is the purpose of <b>stage directions</b>?',['They tell actors how to move and speak, and show what characters feel','They list every character in the play','They are the lines characters say out loud','They tell the lesson of the play'],
+      'any words in (parentheses) in your packet, like “(muttering)” on page 3.','When you read “(muttering)” or “(Scoffing),” who is that written for: the audience to hear, or the actor to do?','Stage directions give instructions for acting a scene, which helps the reader see how characters feel. Study guide question 9.'],
+    [1,'Which element is found in a <b>play</b> but NOT in most other texts?',['Stage directions','Characters','A setting','A conflict'],
+      'your study guide, question 8.','Stories and novels have characters, settings and conflicts too. Which choice would only be in a script?','Plays have a cast of characters, stage directions, lines, acts and scenes. Novels don’t.'],
+    // Round 2: Characters, mood, theme
+    [2,'What is a <b>dynamic</b> character?',['A character who changes throughout the story','A character who stays the same','The villain of the story','A character who is a ghost'],
+      'your study guide, question 12.','Dynamic sounds like “dynamite.” Something big happens and things change. Which choice is about change?','A dynamic character changes over the story. This is the big idea for Tuesday’s RACER.'],
+    [2,'Which character is <b>static</b>?',['Bob Cratchit, who stays kind and patient the whole play','Scrooge, who becomes generous','Scrooge, who becomes greedy at the end','Marley, who becomes a kind ghost'],
+      'compare Bob in Scene I (pages 2 to 5) with Bob in Scene IV (pages 11 and 12).','Static means stays the same. Is Bob kind at the start? Is he still kind when he toasts Scrooge on page 11?','Bob stays patient, kind and grateful from start to finish, so he is static. Study guide question 15.'],
+    [2,'What is the <b>mood</b> of a story?',['The feeling or atmosphere the writer creates for the reader','The lesson the story teaches','Where and when the story happens','The main character’s job'],
+      'your study guide, question 17, or the Annotation Cheat Sheet on page 17.','Mood is about feeling. Which choice talks about a feeling?','Mood is the feeling a writer creates through word choice, setting and events.'],
+    [2,'How does the <b>mood</b> change from the start of the play to the end?',['From dark and spooky to joyful','From joyful to dark and spooky','It stays calm the whole time','From funny to sad'],
+      'compare Marley’s ghost in Scene II (page 6) with Scrooge shouting “Merry Christmas!” in Scene VI (page 15).','How does a ghost in chains make you feel? How does Scrooge dancing around on Christmas morning make you feel?','The mood starts dark, cold and spooky and ends in pure joy when Scrooge changes.'],
+    [2,'Which sentence is a <b>theme</b> of the play?',['It is never too late to become a better person','Scrooge sends a turkey to the Cratchits','The play happens in London','Fred is Scrooge’s nephew'],
+      'your study guide, question 6.','A theme is a life lesson that could fit any story. The other choices are just facts from this one. Which choice is a lesson?','Themes: money can’t buy happiness; it’s never too late to change; we should help others.'],
+    // Round 3: Scenes I and II
+    [3,'How does Scrooge answer when Fred says, “A Merry Christmas, Uncle!”?',['“Bah! Humbug!”','“Merry Christmas to you too!”','“Come in and get warm.”','“Thank you, Nephew.”'],
+      'Scene I, page 2, near the top.','Scrooge’s first words show what he thinks of Christmas. Is he happy or grumpy about it?','He says, “Bah! Humbug!” It shows how cold he is at the start.'],
+    [3,'What does Scrooge think of the poor at the <b>beginning</b> of the play?',['They should go to prisons or workhouses, or die and “decrease the surplus population”','He wants to give them meat and drink','He feels sorry for them and asks how to help','He gives the gentleman visitor a big gift'],
+      'Scene I, page 4, when the gentleman visitor asks for money.','What does Scrooge say when the visitor says many of the poor “would rather die”?','He says, “If they would rather die, they had better do it and decrease the surplus population” (Dickens 4). That’s study guide question 10.'],
+    [3,'Where does Scrooge say the poor should go? (Two places.)',['Prisons and workhouses','Churches and schools','Fred’s house and the shop','Hospitals and inns'],
+      'Scene I, pages 3 and 4. Scrooge asks the visitor two questions about them.','Scrooge asks, “Are there no debtor’s prisons?” What is the other place he asks about?','Prisons and workhouses. The Ghost of Christmas Present throws those words back at him on page 13.'],
+    [3,'What does Scrooge tell Bob about Christmas Day?',['Bob can have it off, but must come in earlier the next morning','Bob is fired','Bob gets a raise','Bob must work all day'],
+      'Scene I, bottom of page 4 and top of page 5.','Scrooge grumbles that it’s “not fair” to pay a day’s wage for no work. What does he say Bob must do the next morning?','He lets Bob have the day off with pay, then says, “Be here all the earlier the next morning.”'],
+    [3,'What is Marley’s <b>chain</b> made of, and why does he wear it?',['Locks, vaults and coins he forged through his own greed','Iron the police put on him','Christmas lights from the shop','Scrooge locked him up'],
+      'Scene II, page 6.','Marley says, “I forged it, each link.” Who made the chain?','Marley made his own chain by being greedy in life. Scrooge is building one too.'],
+    [3,'Marley says he wants “<b>Much</b>” from Scrooge. What does he mean?',['Scrooge must meet three spirits so he can change his greedy ways','Marley wants Scrooge’s money','Marley wants Scrooge to come with him right now','Marley wants a Christmas dinner'],
+      'Scene II, page 6. Read what Marley says right after “Much.”','Marley says, “I am commanded to bring you a chance.” What is the chance he describes next?','He has tasks for Scrooge: meet the Ghosts of Christmas Past, Present and Yet to Come, so he can change. Study guide question 2.'],
+    [3,'How does Scrooge treat Sparsit, the cook and the charwoman when he gets home?',['He refuses them and orders them out','He gives each of them a Christmas coin','He invites them to dinner','He thanks them for their help'],
+      'Scene II, page 5.','Each one says “Merry Christmas” and waits for a coin. What does Scrooge shout?','He ignores them and shouts, “Out! Out!” More proof of how cold he is before the ghosts.'],
+    // Round 4: Scenes III and IV
+    [4,'What does the Ghost of Christmas Past look like in this play?',['A little girl’s doll','Fezziwig','A bent, cloaked figure','Jacob Marley'],
+      'Scene III, page 7, right after the clock strikes.','Read the sentence that starts, “It is a figure dressed to look like…”','The first spirit is dressed to look like a little girl’s doll.'],
+    [4,'What is Child Scrooge doing when the first spirit shows him his past?',['Reading and playing alone at school while the other boys go home','Dancing at Fezziwig’s party','Counting money in the shop','Singing carols in the street'],
+      'Scene III, page 7. The boys are going home for the holidays, but one boy is not.','Scrooge says, “all of the children off home now… there was one.” What is that one boy doing?','He is alone at school, reading Ali Baba and Robinson Crusoe. It shows how lonely he was.'],
+    [4,'Who is <b>Fan</b>?',['Scrooge’s sister, who comes to bring him home','Scrooge’s sweetheart','The cook','Bob Cratchit’s daughter'],
+      'Scene III, page 8, and the Cast of Characters on page 1.','Check the Cast of Characters. What does it say in parentheses next to Fan?','Fan is Scrooge’s sister. Her one child is Fred, Scrooge’s nephew.'],
+    [4,'Why does Scrooge say Fezziwig was a good master?',['He made his workers happy, and that mattered more than money','He spent a fortune on the party','He paid Scrooge a lot of money','He gave Scrooge his business'],
+      'Scene III, page 9. Read what Scrooge says after the spirit calls the party “very small.”','Scrooge says, “But it wasn’t the money.” What does he say Fezziwig had the power to do?','Fezziwig had “the power to make us happy.” Right after, Scrooge wishes he could talk to his own clerk.'],
+    [4,'What happened between Scrooge and his <b>Sweetheart</b>?',['She released him from their engagement because he cared more about money','She moved away to live with Fan','He left her to work for Fezziwig','They married and lived happily'],
+      'Scene III, page 9. Read what Sweetheart says when she returns the ring.','She says she brings “no dowry,” only love, and asks, “Can you?” What did young Ebenezer care about more than love?','She broke up with him because he became too greedy. Study guide question 4.'],
+    [4,'What does the Ghost of Christmas Present look like in this play?',['Fezziwig','A little girl’s doll','A bent, cloaked figure','Tiny Tim'],
+      'Scene IV, page 10.','Scrooge’s first word when he sees the second spirit is a name. Whose name?','The second spirit looks like Fezziwig. Scrooge even says, “Fezziwig!”'],
+    [4,'What does Scrooge learn about <b>Tiny Tim</b>?',['He is very ill and may not live through the winter','He will become rich','He is angry at Scrooge','He goes to school with Fred'],
+      'Scene IV, page 12, right after the children sing.','Scrooge asks, “Tiny Tim, will he live?” What does the spirit answer?','The spirit says he is very ill and even song can’t keep him well through a cold winter.'],
+    [4,'The Ghost of Christmas Present says, “decrease the surplus population.” Why?',['To make Scrooge face his own cruel words','Because he agrees with Scrooge','To tell a joke','Because he forgot what to say'],
+      'Scene IV, page 12. The stage direction says the spirit is “(Imitating Scrooge).”','Where did we hear “decrease the surplus population” first? Look back at page 4. Who said it then?','The spirit repeats Scrooge’s own words from page 4 so Scrooge hears how cruel they sound about a real child.'],
+    [4,'Who are <b>Hunger</b> and <b>Ignorance</b>?',['Two real, poor children the spirit shows Scrooge','Two more ghosts','Bob Cratchit’s children','The thieves in Scrooge’s house'],
+      'Scene IV, pages 12 and 13.','Scrooge asks, “Is this the last spirit?” What does the Ghost of Christmas Present answer?','The spirit says, “They are no spirits. They are real.” They stand for the poor that Scrooge ignores.'],
+    // Round 5: Scenes V and VI
+    [5,'How is the <b>Ghost of Christmas Yet to Come</b> different from the other spirits?',['It never speaks and only points','It is very cheerful','It looks like a doll','It sings to Scrooge'],
+      'Scene V, page 13.','Count how many times the stage directions say “(The spirit says nothing.)”','The third spirit is bent and cloaked and never speaks. It only points.'],
+    [5,'In the future scene, what are Sparsit, the cook and the charwoman doing?',['Taking Scrooge’s things after he has died','Throwing him a party','Cleaning his house for Christmas','Visiting Fred'],
+      'Scene V, page 13. Read what the cook snatches from Scrooge’s shirt.','The cook says, “Poor ol’ Scrooge ’as met ’is end.” Then what do they grab?','They take his gold cuff links, nightcap and coat. No one is sad he died.'],
+    [5,'What does Scrooge learn at the Cratchits’ house in the future?',['Tiny Tim has died','Bob has become rich','Fred moved away','Peter is in trouble'],
+      'Scene V, page 14. Read what Scrooge cries out at the end of the scene.','Mrs. Cratchit says Bob used to carry Tiny Tim on his shoulder. Why does she stop herself?','Scrooge cries, “He died! No, no!” Tiny Tim will die if Scrooge doesn’t change. Study guide question 5.'],
+    [5,'At the start of Scene VI, what does Scrooge promise?',['To honor Christmas in his heart and keep it all year','To never celebrate Christmas again','To sell his house','To leave London'],
+      'Scene VI, page 15, the long speech that begins “Spirit, hear me.”','Scrooge says, “I am not the man I was.” What does he say he will honor?','He promises, “I will honor Christmas in my heart and try to keep it all the year.” This is the moment he changes.'],
+    [5,'What does Scrooge send to the Cratchits on Christmas morning?',['The giant prize turkey, without saying who sent it','A new coat for Tiny Tim','A letter firing Bob','A bag of coal'],
+      'Scene VI, page 15, his talk with the boy in the street.','Scrooge asks the boy about something “as big as me” hanging at the poulterer’s. What is it?','He buys the big prize turkey and says, “He shan’t know who sent it.”'],
+    [5,'What does Scrooge give the <b>gentleman visitor</b>?',['A purse of money for the poor, with “back payments” included','A turkey','A job in his shop','Nothing at all'],
+      'Scene VI, page 16.','Back in Scene I he gave this man “Nothing.” On page 16, what does he throw to him?','He gives a purse and says, “not a penny less. A great many back payments are included.” Total change from page 4.'],
+    [5,'Where does the play <b>end</b>?',['At Fred’s house, with Tiny Tim on Scrooge’s shoulders','Alone in Scrooge’s office','At Marley’s grave','At Fezziwig’s party'],
+      'Scene VI, page 16, the last stage direction.','In Scene I, Scrooge said “I’ll dine alone.” Where does he go to dinner at the end?','He goes to Fred’s house, the Cratchits are there, and he puts Tiny Tim on his shoulders.'],
+    // Round 6: Test-style skills
+    [6,'Which detail is <b>MISSING</b> from this summary and should be added?',['Marley warns Scrooge that three spirits will visit him','Scrooge eats a big bowl of porridge with the cook','Fred comes to Scrooge’s house to say sorry','Scrooge gives Sparsit a Christmas coin'],
+      'Scene II, page 6. What is the most important thing Marley tells Scrooge?','A good summary keeps the events that cause what happens next. What sets up the rest of the play?','Marley’s warning about three spirits is the key event. Without it, the rest of the play doesn’t make sense.',
+      '<b>Summary of Scene II</b><p>Scrooge goes home on Christmas Eve and sees Jacob Marley’s face appear in the darkness at his door. Inside, he sends away Sparsit, the cook and the charwoman. Marley’s ghost appears wearing a heavy chain made of his greed.</p>'],
+    [6,'Which detail is <b>IRRELEVANT</b> and should NOT be in this summary?',['Scrooge asks where his China silk shirt is','Scrooge pays a boy to buy the prize turkey for the Cratchits','Scrooge gives a large gift to the gentleman visitor for the poor','Scrooge joins the Cratchits at Fred’s house'],
+      'Scene VI, pages 15 and 16.','Which detail could you remove and the story would still make sense? Which one doesn’t show Scrooge changing?','The shirt is a small detail. The turkey, the gift and the dinner all show his change, so they belong.',
+      '<b>Summary of Scene VI</b><p>Scrooge wakes up on Christmas morning and realizes he can still change. He pays a boy to buy the prize turkey for the Cratchits. Scrooge asks where his China silk shirt is. He gives a large gift to the gentleman visitor for the poor. He joins the Cratchits at Fred’s house.</p>'],
+    [6,'Mrs. Cratchit calls Scrooge “such an <b>odious</b>, stingy, hard, unfeeling man.” What does <i>odious</i> mean?',['Hateful or very unpleasant','Kind and generous','Rich and powerful','Tired and sleepy'],
+      'Scene IV, page 11. Use the context clues around the word.','Look at the other words in her list: stingy, hard, unfeeling. Are they nice or mean? Odious fits with them.','The words around it are all negative, so odious means hateful or very unpleasant.'],
+    [6,'“The <b>dejected</b> gentleman visitor exits.” Which word is a <b>synonym</b> for <i>dejected</i>?',['Discouraged','Excited','Confused','Proud'],
+      'Scene I, page 4. Look at what Scrooge just said to him.','Scrooge answered “Nothing” when he asked for money for the poor. How would you feel walking away?','He leaves sad and let down, so dejected means discouraged.'],
+    [6,'Scrooge says he is “merry as a boy again.” Which word is an <b>antonym</b> for <i>merry</i>?',['Gloomy','Jolly','Cheerful','Happy'],
+      'Scene VI, page 15.','An antonym means the opposite. Three of these choices mean almost the same as merry. Which one is the opposite?','Merry means happy, so the opposite is gloomy.'],
+    [6,'Scrooge says, “I’m as light as a feather.” What does this <b>simile</b> show?',['Scrooge feels free and happy','Scrooge has lost a lot of weight','Scrooge is flying like the spirits','Scrooge feels sick'],
+      'Scene VI, page 15.','A simile compares using like or as. It’s not literal. How do you feel when a heavy weight is lifted off you?','He’s not really light. He feels free and joyful, like his heavy chain is gone.'],
+    [6,'Bob toasts Scrooge as “the founder of the feast,” even though Mrs. Cratchit calls him odious. What can you <b>infer</b> about Bob?',['He is kind and forgiving, even to someone who treats him badly','He is angry at Scrooge','He is secretly rich','He is afraid of Mrs. Cratchit'],
+      'Scene IV, page 11. Read Bob’s lines after his wife complains.','Clue + what you know: Bob says, “one must be charitable.” What kind of person defends someone who is mean to him?','Bob is kind and forgiving. That’s an inference: a text clue plus what you know about people.'],
+    [6,'After Fezziwig’s party, Scrooge says, “I should like to be able to say a word or two to my clerk just now.” What can you <b>infer</b>?',['Scrooge is starting to feel bad about how he treats Bob','Scrooge wants to fire Bob','Scrooge wants Bob to come to the party','Scrooge forgot Bob’s name'],
+      'Scene III, page 9.','He just said a good master makes workers happy. Who is his worker? Does Scrooge make him happy?','Seeing Fezziwig makes Scrooge think about Bob. This is the first sign that he’s starting to change.']
   ];
   const ccBox=document.getElementById('ccBox');
-  if(ccBox){const go=runner(ccBox,document.getElementById('ccScore'),CQ);
-    document.querySelectorAll('#ccRound button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ccRound button').forEach(x=>x.setAttribute('aria-pressed',x===b));go(q=>q[0]===+b.dataset.r)}));
-    go(q=>q[0]===1)}
+  if(ccBox){const T=Tutor.mount({box:ccBox,items:CQ,coach:'carol',title:'A Christmas Carol practice quiz',short:'Christmas Carol practice',
+      roundPick:document.getElementById('ccRound'),voiceToggle:document.getElementById('ccVoice')});
+    T.start(q=>q[0]===1,'Round 1 · Play words')}
 
   // ---------- Evidence check ----------
   ['ccEv1','ccEv2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.value=S.get(id,'');el.addEventListener('input',()=>S.set(id,el.value))});
   const evBtn=document.getElementById('ccEvBtn'),evKeys=document.getElementById('ccEvKeys'),evMsg=document.getElementById('ccEvMsg');
   function evReady(){return ['ccEv1','ccEv2'].every(id=>document.getElementById(id).value.trim().length>=10)}
   if(evBtn){if(S.get('ccEvOpen',false)&&evReady()){evKeys.hidden=false;evMsg.textContent=''}
-    evBtn.addEventListener('click',()=>{if(!evReady()){evMsg.textContent='Type both quotes first (a before and an after).';return}evKeys.hidden=false;evMsg.textContent='';S.set('ccEvOpen',true)})}
+    evBtn.addEventListener('click',()=>{if(!evReady()){evMsg.textContent='Type both quotes first (a before and an after).';return}evKeys.hidden=false;evMsg.textContent='';S.set('ccEvOpen',true);
+      Tutor.say('Nice. Now check each quote. Is one from the start and one from the end? Are the words exact, in quotation marks, with Dickens and the page number? And does each quote show a trait, like greedy or generous?')})}
 
   // ---------- Model open/close ----------
   const mBox=document.getElementById('ccModelBox'),mClose=document.getElementById('ccModelClose');
@@ -3417,12 +3580,27 @@ box.appendChild(d)});})();
   CR.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.value=S.get(id,'');el.addEventListener('input',()=>S.set(id,el.value))});
   ['crc1','crc2','crc3','crc4','crc5','crc6'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.checked=S.get(id,false);el.addEventListener('change',()=>S.set(id,el.checked))});
   const crOut=document.getElementById('crOut'),crMsg=document.getElementById('crMsg');
+  // Coach nudges: checks the shape of each part (never the content), then speaks one next step.
+  function crNudge(parts){
+    const q=/[“"].{6,}[”"]/,cite=/\(\s*Dickens\s+\d+\s*\)/i;
+    if(!parts[0])return 'Start with the Restate. Turn the question into a sentence: name the play and say Scrooge is a dynamic character.';
+    if(!parts[1])return 'Next, the Answer. Name one trait Scrooge has at the start and one trait he has at the end.';
+    if(!parts[2])return 'Time for Cite number 1. Go to your highlights from Scene 1 and copy a before quote word for word.';
+    if(!q.test(parts[2]))return 'Cite number 1 needs quotation marks around the exact words from the packet.';
+    if(!cite.test(parts[2]))return 'Add the citation after your quote: Dickens and the page number in parentheses, like on your study guide.';
+    if(!parts[3])return 'Now Explain number 1. Say what trait that quote shows, and how you can tell.';
+    if(!parts[4])return 'Cite number 2 is your after quote. Look in Scene 6, pages 15 and 16.';
+    if(!q.test(parts[4]))return 'Cite number 2 needs quotation marks around the exact words.';
+    if(!cite.test(parts[4]))return 'Add Dickens and the page number in parentheses after your second quote.';
+    if(!parts[5])return 'Explain number 2. What trait does the after quote show? How is it different from before?';
+    if(!parts[6])return 'Last part, the Recap. Say the change again in new words: from what, to what.';
+    return 'All seven parts are in. Tap Read it to me and listen. Does every sentence make sense? Then run the checklist.';
+  }
   function crBuild(){const parts=CR.map(id=>document.getElementById(id).value.trim());
-    const miss=parts.map((t,i)=>t?null:CRN[i]).filter(Boolean);
-    crMsg.textContent=miss.length?'Still empty: '+miss.join(', ')+'.':'All seven parts are in. Now run the checklist.';
-    const txt=parts.filter(Boolean).join(' ');crOut.textContent=txt||'Your paragraph will show up here.';return txt}
-  if(crOut){document.getElementById('crBuild').addEventListener('click',crBuild);
-    document.getElementById('crRead').addEventListener('click',()=>{const t=crBuild();if(t)speak(t)})}
+    const n=crNudge(parts);crMsg.innerHTML='<b>Coach:</b> '+n;
+    const txt=parts.filter(Boolean).join(' ');crOut.textContent=txt||'Your paragraph will show up here.';return {txt,n}}
+  if(crOut){document.getElementById('crBuild').addEventListener('click',()=>{const r=crBuild();Tutor.say(r.n)});
+    document.getElementById('crRead').addEventListener('click',()=>{const r=crBuild();if(r.txt)speak(r.txt)})}
   (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,activeBtn=null;
     function stop(){if(rec){try{rec.stop()}catch(e){}}}
     CR.forEach((id,n)=>{const ta=document.getElementById(id);if(!ta)return;const lab=document.querySelector('label[for="'+id+'"]');
@@ -3431,13 +3609,13 @@ box.appendChild(d)});})();
       btn.addEventListener('click',()=>{
         if(!SR){crMsg.textContent='Talk-to-type isn’t available in this browser. Open the dashboard in Chrome, or tap the 🎤 on your keyboard.';ta.focus();return}
         if(activeBtn===btn){stop();return}
-        stop();rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
+        stop();Tutor.hush();rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
         const base=ta.value.trim();let finalTxt='';
         rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript}
           let said=(finalTxt+interim).trim();if(said)said=said.charAt(0).toUpperCase()+said.slice(1);ta.value=(base?base+' ':'')+said;S.set(id,ta.value)};
         rec.onerror=e=>{crMsg.textContent=e.error==='not-allowed'?'Allow the microphone (tap Allow when the browser asks), then try again.':'Didn’t catch that. Tap 🎤 Talk and try again.'};
         rec.onend=()=>{if(activeBtn===btn){btn.textContent='🎤 Talk';btn.classList.remove('on');activeBtn=null;
-          let v=ta.value.trim();if(v&&!/[.!?”"]$/.test(v)){v+='.';ta.value=v;S.set(id,v)}}};
+          let v=ta.value.trim();if(v&&!/[.!?”")]$/.test(v)){v+='.';ta.value=v;S.set(id,v)}}};
         activeBtn=btn;btn.textContent='⏹ Stop';btn.classList.add('on');crMsg.textContent='Listening… say your '+CRN[n]+' sentence.';
         try{rec.start()}catch(e){}
       })});
@@ -3451,21 +3629,22 @@ box.appendChild(d)});})();
   const PET='Many families have a pet. Some people think pets are too much work. However, pets teach responsibility and make people happier. Therefore, every family should think about getting a pet.';
   const P=(label,t)=>`<b>${label}</b><p>${t}</p>`;
   const FA=[
-    [0,'Which sentence is the LEAD?',['Have you ever felt too tired to focus by the end of the school day?','A longer recess would help students focus better in class and keep them healthier.','Therefore, middle schools should give students a longer recess.'],'The lead is the very first sentence. Here it is a question that hooks the reader.',P('Introduction',INTRO)],
-    [0,'Which sentence gives the PREVIEW REASONS?',['A longer recess would help students focus better in class and keep them healthier.','Have you ever felt too tired to focus by the end of the school day?','Therefore, middle schools should give students a longer recess.'],'It lists the two reasons (focus + health), right before the claim.',P('Introduction',INTRO)],
-    [0,'Which sentence is the CLAIM?',['Therefore, middle schools should give students a longer recess.','Students need time to move and rest.','A longer recess would help students focus better in class and keep them healthier.'],'Clue words: Therefore + should. It is the last sentence of the intro.',P('Introduction',INTRO)],
-    [0,'Which sentence is the REASON?',['First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'The reason is the first sentence of the body paragraph.',P('Body paragraph',BODY1)],
-    [0,'Which sentence is the EVIDENCE?',['In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).','First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.'],'Evidence has “quotation marks” and a (source).',P('Body paragraph',BODY1)],
-    [0,'Which sentence is the EXPLANATION of the evidence?',['This means that time outside can make students sharper when they come back to class.','First, a longer recess helps students focus in class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'Clue words: This means. It comes right after the evidence.',P('Body paragraph',BODY1)],
-    [0,'Which sentence has a STATISTIC?',['Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','In addition, a longer recess keeps students healthy.','Recess is a simple way to add more movement to the day.'],'Look for the numbers: 60 minutes and 1 in 4.',P('Body paragraph',BODY2)],
-    [0,'Which sentence is the REASON?',['In addition, a longer recess keeps students healthy.','Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','Recess is a simple way to add more movement to the day.'],'First sentence of the body paragraph = the reason.',P('Body paragraph',BODY2)],
-    [0,'Which sentence is the CALL TO ACTION?',['Ask your principal to add ten more minutes of recess.','Clearly, a longer recess is good for students’ minds and bodies.','When students get to play, everyone wins.'],'It tells the reader to DO something: ask your principal.',P('Conclusion',CONC)],
-    [0,'Which sentence is the CLINCHER?',['When students get to play, everyone wins.','Ask your principal to add ten more minutes of recess.','It helps them focus and stay healthy.'],'The clincher is the very last sentence.',P('Conclusion',CONC)],
-    [0,'Which sentence is the CLAIM?',['Therefore, every family should think about getting a pet.','Many families have a pet.','However, pets teach responsibility and make people happier.'],'Therefore + should, at the end of the intro. New topic, same clue.',P('Introduction',PET)],
-    [0,'Which sentence gives the PREVIEW REASONS?',['However, pets teach responsibility and make people happier.','Many families have a pet.','Therefore, every family should think about getting a pet.'],'It lists the reasons (responsibility + happier) just before the claim.',P('Introduction',PET)]
+    [0,'Which sentence is the <b>LEAD</b>?',['Have you ever felt too tired to focus by the end of the school day?','A longer recess would help students focus better in class and keep them healthier.','Therefore, middle schools should give students a longer recess.'],'the very first sentence of the introduction.','The lead hooks the reader. It’s often a question. Which choice ends with a question mark?','The lead is the first sentence. Here it’s a question that hooks the reader.',P('Introduction',INTRO)],
+    [0,'Which sentence gives the <b>PREVIEW REASONS</b>?',['A longer recess would help students focus better in class and keep them healthier.','Have you ever felt too tired to focus by the end of the school day?','Therefore, middle schools should give students a longer recess.'],'the sentence right before the claim.','Preview reasons list the reasons. Which sentence names two reasons, focus and health?','It lists the two reasons, focus and health, right before the claim.',P('Introduction',INTRO)],
+    [0,'Which sentence is the <b>CLAIM</b>?',['Therefore, middle schools should give students a longer recess.','Students need time to move and rest.','A longer recess would help students focus better in class and keep them healthier.'],'the last sentence of the introduction.','Hunt for the clue words: Therefore and should.','Clue words: Therefore and should. It’s the last sentence of the intro.',P('Introduction',INTRO)],
+    [0,'Which sentence is the <b>REASON</b>?',['First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'the first sentence of the body paragraph.','Mrs. Heffernan’s rule: the reason is the first sentence in the body paragraph. Put your finger on sentence one.','The reason is the first sentence of the body paragraph.',P('Body paragraph',BODY1)],
+    [0,'Which sentence is the <b>EVIDENCE</b>?',['In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).','First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.'],'the sentence with quotation marks.','Mrs. Heffernan’s rule: evidence is the quoted text with the citation. Which one has quote marks AND a name in parentheses?','Evidence has quotation marks and a source in parentheses.',P('Body paragraph',BODY1)],
+    [0,'Which sentence is the <b>EXPLANATION</b> of the evidence?',['This means that time outside can make students sharper when they come back to class.','First, a longer recess helps students focus in class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'the sentence right after the evidence.','Hunt for the clue words: This means, This shows, or In other words.','Clue words: This means. It comes right after the evidence.',P('Body paragraph',BODY1)],
+    [0,'Which sentence has a <b>STATISTIC</b>?',['Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','In addition, a longer recess keeps students healthy.','Recess is a simple way to add more movement to the day.'],'the sentence with numbers.','Mrs. Heffernan’s rule: the statistic is the number. Which sentence has numbers in it?','The numbers, 60 minutes and 1 in 4, make it a statistic.',P('Body paragraph',BODY2)],
+    [0,'Which sentence is the <b>REASON</b>?',['In addition, a longer recess keeps students healthy.','Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','Recess is a simple way to add more movement to the day.'],'the first sentence of the body paragraph.','Same rule as before: the reason is always sentence one of the body paragraph.','First sentence of the body paragraph is the reason.',P('Body paragraph',BODY2)],
+    [0,'Which sentence is the <b>CALL TO ACTION</b>?',['Ask your principal to add ten more minutes of recess.','Clearly, a longer recess is good for students’ minds and bodies.','When students get to play, everyone wins.'],'the conclusion. Find the sentence that tells the reader to DO something.','A call to action is like a coach calling a play: it tells you to do something. Which sentence starts with an action word?','It tells the reader to DO something: ask your principal.',P('Conclusion',CONC)],
+    [0,'Which sentence is the <b>CLINCHER</b>?',['When students get to play, everyone wins.','Ask your principal to add ten more minutes of recess.','It helps them focus and stay healthy.'],'the very last sentence.','The clincher is the final shot. Which sentence is last?','The clincher is the very last sentence of the essay.',P('Conclusion',CONC)],
+    [0,'Which sentence is the <b>CLAIM</b>?',['Therefore, every family should think about getting a pet.','Many families have a pet.','However, pets teach responsibility and make people happier.'],'the last sentence of the introduction.','New topic, same clue: Therefore plus should.','Therefore plus should, at the end of the intro. Same clue works on any topic.',P('Introduction',PET)],
+    [0,'Which sentence gives the <b>PREVIEW REASONS</b>?',['However, pets teach responsibility and make people happier.','Many families have a pet.','Therefore, every family should think about getting a pet.'],'the sentence right before the claim.','Which sentence names the reasons, responsibility and happiness?','It lists the reasons just before the claim.',P('Introduction',PET)]
   ];
   const faBox=document.getElementById('faBox');
-  if(faBox){const go=runner(faBox,document.getElementById('faScore'),FA);document.getElementById('faAgain').addEventListener('click',()=>go(()=>true));go(()=>true)}
+  if(faBox){const T=Tutor.mount({box:faBox,items:FA,coach:'ela-retake',title:'Argumentative terms: Find the part',short:'ELA find-the-part reps',voiceToggle:document.getElementById('faVoice')});
+    document.getElementById('faAgain').addEventListener('click',()=>T.start(()=>true,'All 12'));T.start(()=>true,'All 12')}
 })();
 </script>
 </body>

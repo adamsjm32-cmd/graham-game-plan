@@ -1,6 +1,6 @@
 # Graham's Game Plan
 
-Graham's two-week school game plan: calendar plus a coaching library (Percy Jackson test coach, Currents & Air flashcards, and every past coach).
+Graham's two-week school game plan: calendar plus a coaching library (active coaches as cards; every finished coach in the Completed dropdown).
 
 Live page: https://adamsjm32-cmd.github.io/graham-game-plan/
 

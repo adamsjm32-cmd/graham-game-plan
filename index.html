@@ -7,7 +7,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}/* Christmas Carol week coach (Dec 19) */
+.cc-path{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.cc-path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cc-path{grid-template-columns:1fr}}
+.cc-clue{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.cc-clue div{background:var(--ela-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.cc-clue b{font-family:var(--display);font-size:17px;color:var(--ela)}
+#carol textarea{width:100%;box-sizing:border-box}
+#carol .qbox .pj-story{background:var(--card)}
+</style>
 </head>
 <body>
 <style>
@@ -432,7 +441,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 
 <div class="wrap">
   <header>
-    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED MON, DEC 14</span>
+    <span class="sub" style="font-family:var(--display);font-weight:600;letter-spacing:.06em">MADISON MIDDLE · GRADE 6 · UPDATED SAT, DEC 19</span>
     <h1>Graham's Two-Week Game Plan</h1>
     <p class="sub">A running plan, refreshed every Sunday or Monday: this week, next week, and every past week saved. Each assignment from Google Classroom is placed on the night you'll work on it. Check boxes as you go.</p>
     <p class="sub"><a href="spelling/" target="_blank" rel="noopener" style="font-weight:700">Open Reps: spelling and math facts</a></p>
@@ -491,11 +500,14 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
   <section class="panel" id="coaching" role="tabpanel" aria-labelledby="t-coaching" hidden>
     <div class="card">
       <div class="coachtop"><h2>Coaching library</h2></div>
-      <p class="sub">Every coach we've built is saved here. Pick one to open it.</p>
+      <p class="sub">Active coaches are the cards below. Every finished coach is saved in the dropdown under <b>Completed</b>.</p>
       <div class="coachpick">
         <label class="lbl" for="coachPick">Choose a coach</label>
         <select id="coachPick">
           <option value="">Pick a coach…</option>
+          <optgroup label="Active">
+            <option value="carol">A Christmas Carol + ELA retake week</option>
+          </optgroup>
           <optgroup label="Completed">
             <option value="math4">Unit 4 math practice test</option>
             <option value="oac">Oceans, Atmosphere &amp; Climate test coach</option>
@@ -514,6 +526,235 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       <div class="coachgrid" id="coachGrid"></div>
     </div>
 
+
+  <!-- A CHRISTMAS CAROL + ELA RETAKE WEEK COACH (added Dec 19) -->
+  <section class="panel coach" id="carol" hidden>
+    <div class="card">
+      <span class="tag">READING · MRS. PACELLI + ELA · MRS. HEFFERNAN · WEEK OF DEC 21</span>
+      <h2>Christmas Carol + retake week coach</h2>
+      <p>Big week, short week. Four plays, one at a time. Do them in this order and you’ll walk in ready every day.</p>
+      <div class="pj-path cc-path">
+        <div><b>MON 12/21</b><span>Christmas Carol test</span><span class="sub">Google Form · Mrs. Pacelli</span></div>
+        <div><b>TUE 12/22</b><span>RACER: Scrooge changes</span><span class="sub">In class · answer frame · full packet</span></div>
+        <div><b>TUE 12/22</b><span>Argument terms retake</span><span class="sub">New, shorter format · Mrs. Heffernan</span></div>
+        <div><b>TUE 12/22</b><span>Essay Frame + Scene 6 summary</span><span class="sub">Frame by 11:59 PM · packet in class</span></div>
+      </div>
+      <div class="row pj-jump">
+        <a class="gbtn ghost" href="#cc-test" data-jump="cc-test">1 · Test review</a>
+        <a class="gbtn ghost" href="#cc-racer" data-jump="cc-racer">2 · RACER</a>
+        <a class="gbtn ghost" href="#cc-ela" data-jump="cc-ela">3 · Retake reps</a>
+        <a class="gbtn ghost" href="#cc-frame" data-jump="cc-frame">4 · Frame + summary</a>
+      </div>
+    </div>
+
+    <!-- 1. TEST REVIEW -->
+    <div class="card" id="cc-test">
+      <span class="lbl">Play 1 · A Christmas Carol test · Mon 12/21 · Google Form</span>
+      <h3>Film review: your study guide</h3>
+      <p>You already did the hard part: the study guide. Mrs. Pacelli posted the <b>ANSWER KEY</b> in Classroom. Now you use it like game film.</p>
+      <ol class="sk-steps">
+        <li><span><b>Open your study guide and the Answer Key</b> side by side.</span></li>
+        <li><span><b>Check one question at a time.</b> Same idea? Check mark. Different? Put a star.</span></li>
+        <li><span><b>For each star,</b> say the right answer out loud and tell Mom or Dad <b>why</b> it’s right.</span></li>
+        <li><span><b>Play one Blooket round</b> (Mrs. Pacelli’s link in the Reading stream).</span></li>
+        <li><span><b>Sunday:</b> one round of the practice quiz below. Redo every miss.</span></li>
+      </ol>
+      <p class="sub"><b>Done when:</b> every star has been said out loud, and you’ve finished one Blooket round.</p>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Practice quiz · 3 rounds · misses come back at the end</span>
+      <h3>Christmas Carol practice quiz</h3>
+      <p class="sub">This quiz covers the big story events. <b>Your packet and the Answer Key are the real source.</b> If your class version says something different, go with your packet.</p>
+      <div class="row"><div class="seg" id="ccRound"><button type="button" data-r="1" aria-pressed="true">Round 1 · Scrooge + Marley</button><button type="button" data-r="2" aria-pressed="false">Round 2 · Past + Present</button><button type="button" data-r="3" aria-pressed="false">Round 3 · Future + Christmas morning</button></div></div>
+      <div class="qbox" id="ccBox" aria-live="polite"></div>
+      <div class="row"><span id="ccScore" style="font-family:var(--display);font-weight:700"></span></div>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Monday · test-day plays</span>
+      <ol class="sk-steps">
+        <li><span><b>Read the question twice.</b> Watch for NOT, BEST and FIRST.</span></li>
+        <li><span><b>Read ALL the choices</b> before you pick.</span></li>
+        <li><span><b>Cross out two</b> that are clearly wrong.</span></li>
+        <li><span><b>Ask: which ghost was this?</b> Wrong choices often mix up Past, Present and Future.</span></li>
+        <li><span><b>Don’t get stuck.</b> Skip, keep going, come back.</span></li>
+      </ol>
+    </div>
+
+    <!-- 2. RACER -->
+    <div class="card" id="cc-racer">
+      <span class="lbl">Play 2 · RACER · Tue 12/22 · in class</span>
+      <h3>Prove Scrooge is a dynamic character</h3>
+      <div class="look"><b>From Mrs. Pacelli:</b> A <b>dynamic character</b> changes over the story. You get an <b>answer frame</b> and your <b>full packet</b> during the test. You need <b>2 direct quotes</b>. They can come from <b>dialogue</b> (what characters say) or <b>stage directions</b> (the words in parentheses or italics that tell actors how to move or speak).</div>
+      <div class="pj-vs">
+        <div><b>Before</b><span>One quote that shows what Scrooge is like at the <b>start</b>.</span></div>
+        <div><b>After</b><span>One quote that shows what he is like at the <b>end</b>.</span></div>
+      </div>
+      <p class="sub">Two quotes, one from each side. That’s how you prove a change.</p>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Sunday · Step 1 · talk it through · 10 min</span>
+      <h3>Say it before you write it</h3>
+      <p class="sub">Mom or Dad asks. You answer out loud. No writing yet.</p>
+      <ol class="sk-steps">
+        <li><span>What does <b>dynamic</b> mean? Say it in your own words.</span></li>
+        <li><span>What is Scrooge like at the <b>start</b>? Name 2 traits.</span></li>
+        <li><span>What is he like at the <b>end</b>? Name 2 traits.</span></li>
+        <li><span>What <b>causes</b> the change?</span></li>
+        <li><span>If you could only use 2 quotes, what would each one need to show?</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Sunday · Step 2 · evidence hunt · 10 min</span>
+      <h3>Highlight 3–4 possible quotes</h3>
+      <p>Open your packet. Highlight <b>at least 2 “before”</b> and <b>at least 2 “after”</b> lines. Backups help if one doesn’t fit the frame.</p>
+      <div class="cols">
+        <div class="look"><b>Where to look for “before”</b><br>The early scenes. Watch how Scrooge talks to Bob, to his nephew, and to the people who ask him to help the poor.</div>
+        <div class="look"><b>Where to look for “after”</b><br>The last scene, Christmas morning. Watch what he says and does now, and how the stage directions say he moves and sounds.</div>
+      </div>
+      <p class="sub"><b>Stage direction tip:</b> words like how he <i>shouts, laughs, slams, dances</i> or <i>whispers</i> are proof too. They show a trait without anyone saying it.</p>
+      <label class="lbl" for="ccEv1">My best “before” quote (copy it exactly + scene)</label>
+      <textarea id="ccEv1" placeholder="“ … ” (Scene __)"></textarea>
+      <label class="lbl" for="ccEv2">My best “after” quote (copy it exactly + scene)</label>
+      <textarea id="ccEv2" placeholder="“ … ” (Scene __)"></textarea>
+      <div class="pj-sc" id="ccEvCheck">
+        <span class="lbl">✔ Check my evidence</span>
+        <div class="row"><button type="button" class="gbtn" id="ccEvBtn">Check it</button><span class="sub" id="ccEvMsg">Type both quotes first. The checklist unlocks after.</span></div>
+        <div class="keys" id="ccEvKeys" hidden><b>Strong evidence has:</b><ul>
+          <li>One quote from the <b>start</b> and one from the <b>end</b>.</li>
+          <li>The <b>exact words</b> from the packet, inside “quotation marks.”</li>
+          <li>The <b>scene number</b> after it.</li>
+          <li>A quote that shows a <b>trait</b> (greedy, cold, generous, joyful…), not just an event.</li>
+          <li>Ask Mom or Dad to check your words against the packet.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Film study · a model on a different play</span>
+      <details class="pj-modelbox" id="ccModelBox">
+      <summary><span class="gbtn ghost">🎬 Show the model RACER</span> <span class="sub">Watch how the play works, then close it.</span></summary>
+      <h3>Watch how it works first</h3>
+      <div class="pj-story">
+        <b>“The Bench” (a short play)</b>
+        <p><b>Scene 1.</b> <i>(Jordan sits alone at the end of the bench, arms crossed, not looking at the new player.)</i><br>JORDAN: Starters only on this end. Go find your own spot.</p>
+        <p><b>Scene 2.</b> <i>(After the game, Coach Lee pulls Jordan aside.)</i><br>COACH LEE: Remember your first day? Nobody talked to you either.</p>
+        <p><b>Scene 3.</b> <i>(Jordan slides over and pats the empty spot next to him.)</i><br>JORDAN: Sit here. I’ll show you the drills before Coach starts.</p>
+      </div>
+      <p><b>Question:</b> How is Jordan a dynamic character? Use 2 quotes.</p>
+      <div class="pj-model">
+        <div><b>R</b><span>In the play “The Bench,” Jordan is a dynamic character because he changes from the start to the end.</span></div>
+        <div><b>A</b><span>At first Jordan is unwelcoming, but by the end he is kind and helpful to the new player.</span></div>
+        <div><b>C</b><span>At the start, Jordan sits “arms crossed, not looking at the new player” and says, “Go find your own spot” (Scene 1).</span></div>
+        <div><b>E</b><span>This shows he is cold and shuts people out. His body and his words both push the new player away.</span></div>
+        <div><b>C</b><span>By the end, Jordan “slides over and pats the empty spot next to him” and says, “I’ll show you the drills” (Scene 3).</span></div>
+        <div><b>E</b><span>This shows he has become welcoming. He makes room and offers help, which is the opposite of how he acted before.</span></div>
+        <div><b>R</b><span>Clearly, Jordan changes from unwelcoming to kind after he remembers how it felt to be new.</span></div>
+      </div>
+      <p class="sub">See it? Quote 1 = <b>before</b>. Quote 2 = <b>after</b>. Each Explain says what <b>trait</b> the quote shows. One quote is a stage direction, and it still counts.</p>
+      <button type="button" class="gbtn" id="ccModelClose">✕ Close the model</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Monday · Step 3 · practice RACER · 15 min</span>
+      <h3>Say it, then build it</h3>
+      <p class="sub">Your words, your quotes. It saves on this device. <b>Tap 🎤 Talk</b> next to a part, say it, then tap Stop. Fix any words it heard wrong. Mrs. Pacelli’s answer frame on Tuesday may word things a little differently. That’s fine. The parts are the same.</p>
+      <label class="lbl" for="cr1">R · Restate</label><textarea id="cr1" placeholder="In A Christmas Carol, Scrooge is a dynamic character because …"></textarea>
+      <label class="lbl" for="cr2">A · Answer</label><textarea id="cr2" placeholder="At first Scrooge is …, but by the end he is …"></textarea>
+      <label class="lbl" for="cr3">C · Cite #1 (before)</label><textarea id="cr3" placeholder="At the start, … “ … ” (Scene __)."></textarea>
+      <label class="lbl" for="cr4">E · Explain #1</label><textarea id="cr4" placeholder="This shows that Scrooge is … because …"></textarea>
+      <label class="lbl" for="cr5">C · Cite #2 (after)</label><textarea id="cr5" placeholder="By the end, … “ … ” (Scene __)."></textarea>
+      <label class="lbl" for="cr6">E · Explain #2</label><textarea id="cr6" placeholder="This shows that Scrooge has become … because …"></textarea>
+      <label class="lbl" for="cr7">R · Recap</label><textarea id="cr7" placeholder="Clearly, Scrooge changes from … to …"></textarea>
+      <div class="row">
+        <button class="gbtn" id="crBuild" type="button">Put it together</button>
+        <button class="gbtn ghost" id="crRead" type="button">Read it to me</button>
+      </div>
+      <div class="sk-out" id="crOut" aria-live="polite">Your paragraph will show up here.</div>
+      <p class="sub" id="crMsg" aria-live="polite"></p>
+      <div class="pj-checks">
+        <label><input type="checkbox" id="crc1"><span>My first sentence names <i>A Christmas Carol</i> and says Scrooge is dynamic.</span></label>
+        <label><input type="checkbox" id="crc2"><span>My Answer names a <b>before</b> trait AND an <b>after</b> trait.</span></label>
+        <label><input type="checkbox" id="crc3"><span>I have <b>2 quotes</b>, each in “quotation marks” with the scene.</span></label>
+        <label><input type="checkbox" id="crc4"><span>Each Explain says what <b>trait</b> the quote shows. No retelling.</span></label>
+        <label><input type="checkbox" id="crc5"><span>My Recap says the change again in new words.</span></label>
+        <label><input type="checkbox" id="crc6"><span>I read it out loud and fixed capitals and periods.</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Tuesday · game-day plays</span>
+      <ol class="sk-steps">
+        <li><span><b>Read the prompt and the answer frame twice.</b> Circle what it asks for.</span></li>
+        <li><span><b>Go to your highlights.</b> Pick your best before and after quotes.</span></li>
+        <li><span><b>Fill the frame one part at a time.</b> Copy quotes word for word.</span></li>
+        <li><span><b>Explain is the money part.</b> Name the trait each quote shows.</span></li>
+        <li><span><b>Last 3 minutes:</b> read it once. Fix capitals, periods and quote marks.</span></li>
+      </ol>
+      <p class="sub">You can ask for extra time, a break, or for the directions to be read aloud. Those are yours to use.</p>
+    </div>
+
+    <!-- 3. ELA RETAKE -->
+    <div class="card" id="cc-ela">
+      <span class="lbl">Play 3 · Argumentative Terms Quiz retake · Tue 12/22 · Mrs. Heffernan</span>
+      <h3>Find the part: clue card</h3>
+      <p>You already know the definitions. You matched all of them. This retake is about <b>finding</b> each part in a paragraph. Every part has a clue.</p>
+      <div class="cc-clue">
+        <div><b>Lead</b><span>The very first sentence. Often a question or a surprising fact.</span></div>
+        <div><b>Preview reasons</b><span>In the intro, the sentence that <b>lists the reasons</b>, right before the claim.</span></div>
+        <div><b>Claim</b><span>Your side. Often the <b>last</b> sentence of the intro. Clue words: <i>Therefore, should</i>.</span></div>
+        <div><b>Reason</b><span>The <b>first sentence of a body paragraph</b>. It says why the claim is true.</span></div>
+        <div><b>Evidence</b><span>The sentence with <b>“quotation marks” and a (source)</b>.</span></div>
+        <div><b>Statistic</b><span>The sentence with the <b>number</b>.</span></div>
+        <div><b>Explanation</b><span>Right after the evidence. Clue words: <i>This shows, This means, In other words</i>.</span></div>
+        <div><b>Call to action</b><span>In the conclusion, the sentence that tells the reader to <b>DO</b> something.</span></div>
+        <div><b>Clincher</b><span>The very <b>last</b> sentence of the essay.</span></div>
+      </div>
+      <p class="sub">Long paragraph? Don’t read every word first. <b>Read the question, then hunt for the clue.</b></p>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Monday · “Find the part” reps · 10 min</span>
+      <h3>Short paragraphs, one part at a time</h3>
+      <p class="sub">3 choices each, just like the new retake. Misses come back at the end.</p>
+      <div class="qbox" id="faBox" aria-live="polite"></div>
+      <div class="row"><span id="faScore" style="font-family:var(--display);font-weight:700"></span><button type="button" class="gbtn ghost" id="faAgain">Start over</button></div>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Tuesday · retake plays</span>
+      <ol class="sk-steps">
+        <li><span><b>Read the question first.</b> Which part are you hunting?</span></li>
+        <li><span><b>Think of the clue</b> from the clue card.</span></li>
+        <li><span><b>Find it in the paragraph.</b> Put your finger on it.</span></li>
+        <li><span><b>Match it</b> to a choice.</span></li>
+      </ol>
+    </div>
+
+    <!-- 4. ESSAY FRAME + SCENE 6 -->
+    <div class="card" id="cc-frame">
+      <span class="lbl">Play 4 · Argumentative Essay Frame · due Tue 12/22 by 11:59 PM · 20 pts</span>
+      <h3>One section at a time</h3>
+      <ol class="sk-steps">
+        <li><span><b>Open the Essay Frame</b> in Classroom. Next to it, open <b>Argumentative Essay Sentence Starters</b> and your <b>Essay Planner</b>.</span></li>
+        <li><span><b>Sunday: first part only.</b> Stop at 15 minutes.</span></li>
+        <li><span><b>Tuesday night: one section at a time.</b> Say each sentence out loud first, then type or use voice typing.</span></li>
+        <li><span><b>Read it aloud.</b> Fix anything that sounds wrong.</span></li>
+      </ol>
+      <p class="sub"><b>Done when:</b> it says Turned in in Classroom. Not sure what a box wants? Check Classroom for the directions, or ask Mrs. Heffernan Tuesday morning.</p>
+    </div>
+
+    <div class="card">
+      <span class="lbl">Monday night · Scene 6 summary · 15 min · hand in Tue</span>
+      <h3>Summary in 5 words</h3>
+      <div class="words"><span><b>Somebody</b> who?</span><span><b>Wanted</b> what?</span><span><b>But</b> what got in the way?</span><span><b>So</b> what happened?</span><span><b>Then</b> how did it end?</span></div>
+      <p class="sub">Answer each one in your head, then write 3–5 sentences in your packet. Read it aloud. Fix anything that sounds wrong.</p>
+    </div>
+  </section>
 
   <!-- UNIT 4 MATH TEST COACH (added Dec 9) -->
   <section class="panel coach" id="math4" hidden>
@@ -1701,15 +1942,41 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
       ['2026-12-18','Fri 12/18',[['f18a','math','December Extra Credit (DeNuzzo) ✓ turned in',0,1],['f18c','math','Weekly Review #16 (DeNuzzo) ✓ turned in',0,1]],[['f18b','skill','Weekly film review',5,0]]]
      ]},
 
-    {id:'dec21',label:'Dec 21 – 25',theme:'Nothing posted yet. Check the Daily Report each day.',
-     bigs:[],
+    {id:'dec21',label:'Dec 21 – 25',theme:'Short, big week: Christmas Carol test Mon · RACER + ELA retake Tue · essay frame due Tue night',
+     pre:{label:'Weekend game plan · Sat 12/19 – Sun 12/20 · get ready for Monday and Tuesday',items:[
+      ['h19a','read','Sat · Christmas Carol test review: open the ANSWER KEY Mrs. Pacelli posted. Check your study guide one question at a time. Star any you missed.',15,0,'#carol'],
+      ['h19b','read','Sat · Blooket review: one round (link in Mrs. Pacelli’s Classroom stream)',10,0,'#carol'],
+      ['h20a','read','Sun · RACER talk-through: tell Mom or Dad how you would prove Scrooge changes. Then highlight 3–4 possible quotes in your packet.',20,0,'#carol'],
+      ['h20b','read','Sun · Christmas Carol practice quiz, one round. Redo every miss.',10,0,'#carol'],
+      ['h20c','ela','Sun · Argumentative Essay Frame (due Tue): open it next to the Sentence Starters. Do the first part only. Stop at 15 minutes.',15,0,'#carol']]},
+     bigs:[['MON 12/21','Reading: A Christmas Carol test (Google Form)','Mrs. Pacelli · study guide + answer key','#carol'],
+       ['TUE 12/22','Reading: RACER · prove Scrooge is a dynamic character','Mrs. Pacelli · answer frame + full packet · 2 quotes','#carol'],
+       ['TUE 12/22','ELA: Argumentative Terms Quiz retake (new, shorter format)','Mrs. Heffernan · ask her what time','#carol'],
+       ['TUE 12/22','Reading: Scene 6 Summary + ELA: Argumentative Essay Frame by 11:59 PM','Mrs. Pacelli · Mrs. Heffernan (20 pts)'],
+       ['THU 12/24 – FRI 12/25','No school','Winter break']],
      days:[
-      ['2026-12-21','Mon 12/21',[],[['g21a',...CHECK]]],
-      ['2026-12-22','Tue 12/22',[],[['g22a',...CHECK]]],
-      ['2026-12-23','Wed 12/23',[],[['g23a',...CHECK]]],
+      ['2026-12-21','Mon 12/21',[['g21t','read','A CHRISTMAS CAROL TEST, Google Form (Pacelli)',0,1,'#carol'],['g21s','read','Study guide: Mrs. Pacelli posted “LATE Study Guide??” Friday. Make sure yours is handed in.',0,1]],
+        [['g21b','read','A Christmas Carol Scene 6 Summary in your packet (due tomorrow). Read it aloud when you finish.',15,0],
+         ['g21c','read','RACER practice: pick your best 2 quotes (one before, one after), then say your RACER out loud once',15,0,'#carol'],
+         ['g21d','ela','ELA retake reps: “Find the part” round. Redo every miss.',10,0,'#carol'],['g21a',...CHECK]]],
+      ['2026-12-22','Tue 12/22',[['g22t','read','RACER: Scrooge is a dynamic character, in class (Pacelli)',0,1,'#carol'],['g22s','read','A Christmas Carol Scene 6 Summary: hand in the packet (Pacelli)',0,1],
+        ['g22r','ela','ARGUMENTATIVE TERMS QUIZ RETAKE, new format (Heffernan)',0,1,'#carol'],['g22e','ela','Argumentative Essay Frame, by 11:59 PM (Heffernan, 20 pts)',0,1,'#carol']],
+        [['g22b','ela','Finish the Argumentative Essay Frame. One section at a time, then read it aloud and fix anything that sounds wrong. Turn it in.',25,0,'#carol'],['g22a',...CHECK]]],
+      ['2026-12-23','Wed 12/23',[],[['g23b','skill','Weekly film review: what worked this week, what’s next? Then enjoy the break.',5,0],['g23a',...CHECK]]],
       ['2026-12-24','Thu 12/24',[],[]],
       ['2026-12-25','Fri 12/25',[],[]]
-     ]}
+     ]},
+
+    {id:'dec28',label:'Dec 28 – Jan 1',theme:'Winter break. Rest up.',
+     bigs:[],
+     days:[
+      ['2026-12-28','Mon 12/28',[],[]],
+      ['2026-12-29','Tue 12/29',[],[]],
+      ['2026-12-30','Wed 12/30',[],[]],
+      ['2026-12-31','Thu 12/31',[],[]],
+      ['2027-01-01','Fri 1/1',[],[]]
+     ],
+     weekend:{label:'The day before school starts again',items:[['k03a','skill','10-minute look ahead: open the Daily Report and this plan. When your RACER and test come back, circle 2 misses and say why.',10,0]]}}
   ];
   // The week whose last school day is today or later is "this week". On weekends that's the coming week.
   // Finished weeks roll into the Archive on their own.
@@ -1830,6 +2097,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
 
   // coaching library
   const COACHES=[
+    ['carol','A Christmas Carol + ELA retake week','Mrs. Pacelli · Mrs. Heffernan','active','Active · test Mon 12/21 · RACER + retake Tue 12/22'],
     ['math4','Unit 4 math practice test','Mr. DeNuzzo · Math','done','Completed · test Dec 10'],
     ['oac','Oceans, Atmosphere & Climate test coach','Miss Moriello · Science','done','Completed · test Dec 8 · use it for film review'],
     ['pjtest','Percy Jackson test coach','Mrs. Pacelli · Reading','done','Completed · test Nov 20'],
@@ -1843,7 +2111,7 @@ textarea{font:inherit;width:100%;min-height:70px;padding:10px 12px;border-radius
     ['science','Thermal Energy study packet','Miss Moriello · Science','done','Completed · test Oct 21']
   ];
   const grid=document.getElementById('coachGrid'),pick=document.getElementById('coachPick');
-  COACHES.forEach(([id,name,cls,st,note])=>{const b=document.createElement('button');b.type='button';b.className='coachcard';b.dataset.coach=id;
+  COACHES.filter(c=>c[3]==='active').forEach(([id,name,cls,st,note])=>{const b=document.createElement('button');b.type='button';b.className='coachcard';b.dataset.coach=id;
     b.innerHTML=`<span class="st ${st==='active'?'active':'doneit'}">${note}</span><b>${name}</b><span class="sub">${cls}</span>`;
     b.addEventListener('click',()=>openCoach(id,true));grid.appendChild(b)});
   function openCoach(id,scroll){
@@ -3071,6 +3339,134 @@ OP.forEach(([q,a,why],k)=>{const d=document.createElement('div');d.className='m4
 const o=d.querySelector('.opts'),fb=d.querySelector('.m4fb');let done=false;
 [['× Multiply','×'],['÷ Divide','÷']].forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{if(done)return;if(v===a){done=true;b.classList.add('right');d.classList.add('ok');fb.innerHTML='<b>✔ Yes!</b> '+why}else{b.classList.add('wrong');fb.innerHTML='<b>Not this one.</b> Will the answer be bigger or smaller than the number you start with?'}});o.appendChild(b)});
 box.appendChild(d)});})();
+</script>
+<script>
+// Christmas Carol + ELA retake week coach (added Dec 19)
+(function(){
+  if(!document.getElementById('carol'))return;
+  const S={get(k,d){try{const v=localStorage.getItem('ggp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ggp:'+k,JSON.stringify(v))}catch(e){}}};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+
+  // Multiple-choice runner: items are [group, stem, [correct, ...wrong], why, passage?]
+  function runner(box,scoreEl,items){
+    let list=[],qi=0,first=0,missed=[],total=0;
+    function start(filter){list=shuffle(items.map((q,i)=>filter(q)?i:-1).filter(i=>i>=0));total=list.length;qi=0;first=0;missed=[];scoreEl.textContent='';ask()}
+    function ask(){
+      if(qi>=list.length){
+        if(missed.length){scoreEl.textContent=`${first} of ${total} on the first try. Your misses are next.`;list=missed;missed=[];qi=0;setTimeout(ask,900);return}
+        box.innerHTML='<span class="prompt">Round done. Nice reps.</span><span class="sub">Pick another round, or start over.</span>';
+        if(!scoreEl.textContent)scoreEl.textContent=`${first} of ${total} on the first try.`;return}
+      const k=list[qi],[,stem,opts,why,passage]=items[k];const order=shuffle(opts.map((_,i)=>i));
+      box.innerHTML=(passage?`<div class="pj-story">${passage}</div>`:'')+`<span class="prompt">${esc(stem)}</span><div class="row"><button type="button" class="speak gbtn ghost">Read to me</button><span class="sub">${qi+1} of ${list.length}</span></div><div class="opts"></div><p class="sub fq-why" hidden></p>`;
+      box.querySelector('.speak').addEventListener('click',()=>speak((passage?passage.replace(/<[^>]+>/g,' ')+'. ':'')+stem+'. '+order.map((o,i)=>'Choice '+(i+1)+': '+opts[o]).join('. ')));
+      let wrong=false;const el=box.querySelector('.opts');
+      order.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=opts[o];
+        b.addEventListener('click',()=>{if(!box.querySelector('.fq-why').hidden)return;
+          if(o===0){b.classList.add('right');if(!wrong)first++;else missed.push(k);const w=box.querySelector('.fq-why');w.hidden=false;w.innerHTML='<b>Why:</b> '+esc(why);
+            const nx=document.createElement('button');nx.type='button';nx.className='gbtn';nx.textContent=qi+1<list.length||missed.length?'Next':'Finish';nx.addEventListener('click',()=>{qi++;ask()});box.appendChild(nx);nx.focus()}
+          else{b.classList.add('wrong');wrong=true}});
+        el.appendChild(b)});
+    }
+    return start;
+  }
+
+  // ---------- Christmas Carol practice quiz (big story events only) ----------
+  const CQ=[
+    [1,'At the start of the story, how does Scrooge feel about Christmas?',['He thinks it is humbug, a waste of time and money','He loves it and decorates his office','He has never heard of it','He only likes the presents'],'Scrooge calls Christmas “humbug.” That is your clue to what he is like at the start.'],
+    [1,'Who is Bob Cratchit?',['Scrooge’s clerk, who works for him','Scrooge’s nephew','Scrooge’s old boss','The first ghost'],'Bob works in Scrooge’s cold counting-house for very little pay.'],
+    [1,'What does Scrooge’s nephew Fred invite him to do?',['Come to Christmas dinner','Lend him money','Visit Marley’s grave','Go on a trip'],'Fred invites Scrooge to Christmas dinner, and Scrooge turns him down.'],
+    [1,'Two gentlemen visit Scrooge’s office. What do they ask for?',['Money to help the poor','A job','Directions to Fred’s house','A loan for their business'],'They are collecting for the poor. Scrooge refuses to give anything.'],
+    [1,'Who was Jacob Marley?',['Scrooge’s business partner, who died seven years ago','Scrooge’s brother','Bob Cratchit’s father','The Ghost of Christmas Present'],'Marley was Scrooge’s partner. His ghost comes to warn Scrooge.'],
+    [1,'Why is Marley’s ghost wrapped in chains?',['He made them in life by caring only about money and not about people','He was in jail','Scrooge locked him up','The chains keep him warm'],'Marley’s chains show what greed did to him. He warns Scrooge that his own chain is even longer.'],
+    [1,'What does Marley tell Scrooge will happen next?',['Three spirits will visit him','He will lose all his money','Bob will quit','Fred will move away'],'Marley warns that three spirits are coming. It is Scrooge’s one chance to change.'],
+    [2,'What does the Ghost of Christmas Past show Scrooge first?',['Himself as a lonely boy at school','His own grave','The Cratchit family’s dinner','Fred’s party'],'Scrooge sees himself alone at school at Christmas, and he starts to feel sad for the boy he was.'],
+    [2,'Who is Fezziwig?',['Scrooge’s kind old boss who threw a joyful Christmas party','A ghost','Bob’s son','Scrooge’s banker'],'Fezziwig made his workers happy without spending much. It shows Scrooge a different way to be a boss.'],
+    [2,'Why does Belle end her engagement to young Scrooge?',['He has come to love money more than her','She moves away to London','Fezziwig tells her to','Scrooge is too poor'],'Belle sees that money has taken her place in Scrooge’s heart.'],
+    [2,'Where does the Ghost of Christmas Present take Scrooge?',['To the Cratchits’ home on Christmas','To his old school','To a graveyard','To Marley’s house'],'Scrooge sees the Cratchits enjoy a small Christmas dinner together, even though they are poor.'],
+    [2,'Who is Tiny Tim?',['Bob Cratchit’s young son, who is very sick','Fred’s dog','A ghost','Scrooge as a boy'],'Tiny Tim is ill but cheerful. He says, “God bless us, every one!”'],
+    [2,'What does the Ghost of Christmas Present warn about Tiny Tim?',['If nothing changes, Tiny Tim may die','He will become rich','He will move to America','He will become Scrooge’s clerk'],'This warning is a big turning point. Scrooge starts to care what happens to Tim.'],
+    [3,'How is the Ghost of Christmas Yet to Come different from the other ghosts?',['It never speaks and only points','It is very cheerful','It wears a crown of holly','It is Marley’s brother'],'The silent, dark spirit makes the future feel scary and serious.'],
+    [3,'In the future, people talk about a man who died that nobody misses. Who is it?',['Scrooge','Bob Cratchit','Fred','Fezziwig'],'Scrooge finally sees that the lonely man is him, and it shakes him.'],
+    [3,'What does Scrooge see at the end of his visit to the future?',['His own name on a gravestone','A pile of gold','Belle’s wedding','A new office'],'Seeing his name on the grave is the moment he begs for a chance to change.'],
+    [3,'What does Scrooge send to the Cratchits on Christmas morning?',['A huge prize turkey','A bill','A letter firing Bob','Nothing'],'He buys the biggest turkey and sends it to the Cratchit family.'],
+    [3,'What does Scrooge do for Bob Cratchit after Christmas?',['Raises his salary and helps his family','Fires him','Moves him to a colder room','Makes him work on Christmas'],'Scrooge becomes a generous boss, the opposite of how he started.'],
+    [3,'What does Scrooge do on Christmas Day that he refused to do at the start?',['Goes to Fred’s house for Christmas dinner','Counts his money','Visits Marley’s grave','Closes his office forever'],'Saying yes to Fred shows Scrooge has changed. That is a dynamic character.'],
+    [3,'What happens to Tiny Tim in the end?',['He does not die, and Scrooge becomes like a second father to him','He moves away','He becomes a ghost','The story never says'],'Because Scrooge changed, Tiny Tim’s future changed too.']
+  ];
+  const ccBox=document.getElementById('ccBox');
+  if(ccBox){const go=runner(ccBox,document.getElementById('ccScore'),CQ);
+    document.querySelectorAll('#ccRound button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ccRound button').forEach(x=>x.setAttribute('aria-pressed',x===b));go(q=>q[0]===+b.dataset.r)}));
+    go(q=>q[0]===1)}
+
+  // ---------- Evidence check ----------
+  ['ccEv1','ccEv2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.value=S.get(id,'');el.addEventListener('input',()=>S.set(id,el.value))});
+  const evBtn=document.getElementById('ccEvBtn'),evKeys=document.getElementById('ccEvKeys'),evMsg=document.getElementById('ccEvMsg');
+  function evReady(){return ['ccEv1','ccEv2'].every(id=>document.getElementById(id).value.trim().length>=10)}
+  if(evBtn){if(S.get('ccEvOpen',false)&&evReady()){evKeys.hidden=false;evMsg.textContent=''}
+    evBtn.addEventListener('click',()=>{if(!evReady()){evMsg.textContent='Type both quotes first (a before and an after).';return}evKeys.hidden=false;evMsg.textContent='';S.set('ccEvOpen',true)})}
+
+  // ---------- Model open/close ----------
+  const mBox=document.getElementById('ccModelBox'),mClose=document.getElementById('ccModelClose');
+  if(mBox&&mClose){mClose.addEventListener('click',()=>{mBox.open=false;mBox.scrollIntoView({behavior:'smooth',block:'center'})});
+    mBox.addEventListener('toggle',()=>{mBox.querySelector('summary .gbtn').textContent=mBox.open?'🎬 Hide the model RACER':'🎬 Show the model RACER'})}
+
+  // ---------- RACER builder ----------
+  const CR=['cr1','cr2','cr3','cr4','cr5','cr6','cr7'],CRN=['Restate','Answer','Cite #1','Explain #1','Cite #2','Explain #2','Recap'];
+  CR.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.value=S.get(id,'');el.addEventListener('input',()=>S.set(id,el.value))});
+  ['crc1','crc2','crc3','crc4','crc5','crc6'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.checked=S.get(id,false);el.addEventListener('change',()=>S.set(id,el.checked))});
+  const crOut=document.getElementById('crOut'),crMsg=document.getElementById('crMsg');
+  function crBuild(){const parts=CR.map(id=>document.getElementById(id).value.trim());
+    const miss=parts.map((t,i)=>t?null:CRN[i]).filter(Boolean);
+    crMsg.textContent=miss.length?'Still empty: '+miss.join(', ')+'.':'All seven parts are in. Now run the checklist.';
+    const txt=parts.filter(Boolean).join(' ');crOut.textContent=txt||'Your paragraph will show up here.';return txt}
+  if(crOut){document.getElementById('crBuild').addEventListener('click',crBuild);
+    document.getElementById('crRead').addEventListener('click',()=>{const t=crBuild();if(t)speak(t)})}
+  (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,activeBtn=null;
+    function stop(){if(rec){try{rec.stop()}catch(e){}}}
+    CR.forEach((id,n)=>{const ta=document.getElementById(id);if(!ta)return;const lab=document.querySelector('label[for="'+id+'"]');
+      const wrap=document.createElement('div');wrap.className='pr-head';lab.parentNode.insertBefore(wrap,lab);wrap.appendChild(lab);
+      const btn=document.createElement('button');btn.type='button';btn.className='gbtn ghost pr-mic';btn.textContent='🎤 Talk';wrap.appendChild(btn);
+      btn.addEventListener('click',()=>{
+        if(!SR){crMsg.textContent='Talk-to-type isn’t available in this browser. Open the dashboard in Chrome, or tap the 🎤 on your keyboard.';ta.focus();return}
+        if(activeBtn===btn){stop();return}
+        stop();rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
+        const base=ta.value.trim();let finalTxt='';
+        rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript}
+          let said=(finalTxt+interim).trim();if(said)said=said.charAt(0).toUpperCase()+said.slice(1);ta.value=(base?base+' ':'')+said;S.set(id,ta.value)};
+        rec.onerror=e=>{crMsg.textContent=e.error==='not-allowed'?'Allow the microphone (tap Allow when the browser asks), then try again.':'Didn’t catch that. Tap 🎤 Talk and try again.'};
+        rec.onend=()=>{if(activeBtn===btn){btn.textContent='🎤 Talk';btn.classList.remove('on');activeBtn=null;
+          let v=ta.value.trim();if(v&&!/[.!?”"]$/.test(v)){v+='.';ta.value=v;S.set(id,v)}}};
+        activeBtn=btn;btn.textContent='⏹ Stop';btn.classList.add('on');crMsg.textContent='Listening… say your '+CRN[n]+' sentence.';
+        try{rec.start()}catch(e){}
+      })});
+  })();
+
+  // ---------- Find the part (ELA retake reps) ----------
+  const INTRO='Have you ever felt too tired to focus by the end of the school day? Students need time to move and rest. A longer recess would help students focus better in class and keep them healthier. Therefore, middle schools should give students a longer recess.';
+  const BODY1='First, a longer recess helps students focus in class. In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera). This means that time outside can make students sharper when they come back to class.';
+  const BODY2='In addition, a longer recess keeps students healthy. Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report). Recess is a simple way to add more movement to the day.';
+  const CONC='Clearly, a longer recess is good for students’ minds and bodies. It helps them focus and stay healthy. Ask your principal to add ten more minutes of recess. When students get to play, everyone wins.';
+  const PET='Many families have a pet. Some people think pets are too much work. However, pets teach responsibility and make people happier. Therefore, every family should think about getting a pet.';
+  const P=(label,t)=>`<b>${label}</b><p>${t}</p>`;
+  const FA=[
+    [0,'Which sentence is the LEAD?',['Have you ever felt too tired to focus by the end of the school day?','A longer recess would help students focus better in class and keep them healthier.','Therefore, middle schools should give students a longer recess.'],'The lead is the very first sentence. Here it is a question that hooks the reader.',P('Introduction',INTRO)],
+    [0,'Which sentence gives the PREVIEW REASONS?',['A longer recess would help students focus better in class and keep them healthier.','Have you ever felt too tired to focus by the end of the school day?','Therefore, middle schools should give students a longer recess.'],'It lists the two reasons (focus + health), right before the claim.',P('Introduction',INTRO)],
+    [0,'Which sentence is the CLAIM?',['Therefore, middle schools should give students a longer recess.','Students need time to move and rest.','A longer recess would help students focus better in class and keep them healthier.'],'Clue words: Therefore + should. It is the last sentence of the intro.',P('Introduction',INTRO)],
+    [0,'Which sentence is the REASON?',['First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'The reason is the first sentence of the body paragraph.',P('Body paragraph',BODY1)],
+    [0,'Which sentence is the EVIDENCE?',['In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).','First, a longer recess helps students focus in class.','This means that time outside can make students sharper when they come back to class.'],'Evidence has “quotation marks” and a (source).',P('Body paragraph',BODY1)],
+    [0,'Which sentence is the EXPLANATION of the evidence?',['This means that time outside can make students sharper when they come back to class.','First, a longer recess helps students focus in class.','In the article “Play to Learn,” the author writes that “short breaks help the brain get ready to learn again” (Rivera).'],'Clue words: This means. It comes right after the evidence.',P('Body paragraph',BODY1)],
+    [0,'Which sentence has a STATISTIC?',['Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','In addition, a longer recess keeps students healthy.','Recess is a simple way to add more movement to the day.'],'Look for the numbers: 60 minutes and 1 in 4.',P('Body paragraph',BODY2)],
+    [0,'Which sentence is the REASON?',['In addition, a longer recess keeps students healthy.','Kids should get 60 minutes of activity every day, but only about 1 in 4 kids do (Healthy Kids Report).','Recess is a simple way to add more movement to the day.'],'First sentence of the body paragraph = the reason.',P('Body paragraph',BODY2)],
+    [0,'Which sentence is the CALL TO ACTION?',['Ask your principal to add ten more minutes of recess.','Clearly, a longer recess is good for students’ minds and bodies.','When students get to play, everyone wins.'],'It tells the reader to DO something: ask your principal.',P('Conclusion',CONC)],
+    [0,'Which sentence is the CLINCHER?',['When students get to play, everyone wins.','Ask your principal to add ten more minutes of recess.','It helps them focus and stay healthy.'],'The clincher is the very last sentence.',P('Conclusion',CONC)],
+    [0,'Which sentence is the CLAIM?',['Therefore, every family should think about getting a pet.','Many families have a pet.','However, pets teach responsibility and make people happier.'],'Therefore + should, at the end of the intro. New topic, same clue.',P('Introduction',PET)],
+    [0,'Which sentence gives the PREVIEW REASONS?',['However, pets teach responsibility and make people happier.','Many families have a pet.','Therefore, every family should think about getting a pet.'],'It lists the reasons (responsibility + happier) just before the claim.',P('Introduction',PET)]
+  ];
+  const faBox=document.getElementById('faBox');
+  if(faBox){const go=runner(faBox,document.getElementById('faScore'),FA);document.getElementById('faAgain').addEventListener('click',()=>go(()=>true));go(()=>true)}
+})();
 </script>
 </body>
 </html>

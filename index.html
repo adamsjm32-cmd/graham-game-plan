@@ -3365,7 +3365,7 @@ box.appendChild(d)});})();
 // misses come back at the end, every pick is logged, results auto-send to Mom and Dad.
 // TUTOR_ENDPOINT: the Google Apps Script web-app URL (see coach-results-email.gs in this repo).
 // While it is blank, results go through the Gmail compose button instead.
-window.TUTOR_ENDPOINT = '';
+window.TUTOR_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNnqX2OjzEHj21FlPBTwaUOyCLQF7eZCtLZQLUzEt5RuTIIQ-VIchIWK7GZ87Ij829/exec';
 window.TUTOR_TOKEN = 'graham-coach-2026';
 window.Tutor = (function(){
   const S={get(k,d){try{const v=localStorage.getItem('ggp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ggp:'+k,JSON.stringify(v))}catch(e){}}};

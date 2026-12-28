@@ -13,7 +13,9 @@ let isTouch = matchMedia('(pointer: coarse)').matches;
 const T = buildTrack(), ride = new Ride(T), snd = makeSound(); snd.setOn(soundOn);
 
 /* ---------- drawing setup ---------- */
-const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { $('#go').textContent = 'This browser can\u2019t show 3D. Try Safari or Chrome.'; $('#go').disabled = true; throw e; }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(C.fog, 90, 430);
 const cam = new THREE.PerspectiveCamera(62, 1, 0.1, 1200);

@@ -1,0 +1,316 @@
+/* Ride physics. No drawing in here, so it can be tested on its own.
+   The bike follows a road: s = distance along it, x = left/right of center, y = height in the world. */
+
+export const HALF = 5;          // half the road width, meters
+export const EDGE = 8.2;        // the bike never goes past this
+export const GRAV = 14;
+export const TOP = 18, EASY = 9, TURBO = 27.5;
+export const SWEET = 0.62;      // best wheelie angle, radians
+export const FLIP_T = 0.72;     // seconds for one full flip or spin
+
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* ---------- the test track ---------- */
+/* length, curve (1/radius, + is right), slope, surface (0 dirt, 1 pavement) */
+const SEGS = [
+  [90, 0, 0, 1], [55, 1 / 170, 0, 1], [45, -1 / 150, 0, 1],      // easy start
+  [150, 0, 0, 0],                                               // easy ramp lives here
+  [115, 1 / 68, 0.012, 0], [30, 0, 0, 0], [120, -1 / 66, 0.012, 0], // two big curves
+  [40, 0, 0, 1], [270, 0, 0, 1],                                // long straight
+  [70, 1 / 130, -0.13, 0], [80, -1 / 120, -0.15, 0], [50, 0, -0.10, 0], // downhill
+  [235, 0, 0, 0],                                               // big ramp lives here
+  [60, 0, 0, 1], [160, 0, 0, 1]                                 // finish and room to roll out
+];
+export const SECTIONS = { start: 0, ramp1: 262, curves: 340, straight: 645, down: 915, ramp2: 1200, finish: 1355 };
+
+export function buildTrack() {
+  const n = SEGS.reduce((a, g) => a + g[0], 0);
+  let k = new Float64Array(n + 1), g = new Float64Array(n + 1);
+  const surf = new Uint8Array(n + 1);
+  let i = 0;
+  for (const [len, kk, sl, sf] of SEGS) for (let j = 0; j < len; j++, i++) { k[i] = kk; g[i] = sl; surf[i] = sf; }
+  k[n] = k[n - 1]; g[n] = g[n - 1]; surf[n] = surf[n - 1];
+  const blur = (a, r) => {
+    const o = new Float64Array(a.length);
+    for (let q = 0; q < a.length; q++) { let t = 0, c = 0; for (let d = -r; d <= r; d++) { const z = clamp(q + d, 0, a.length - 1); t += a[z]; c++; } o[q] = t / c; }
+    return o;
+  };
+  k = blur(blur(k, 12), 10); g = blur(blur(g, 10), 10);
+  const px = new Float64Array(n + 1), py = new Float64Array(n + 1), pz = new Float64Array(n + 1), th = new Float64Array(n + 1);
+  for (let q = 1; q <= n; q++) {
+    th[q] = th[q - 1] + k[q - 1];
+    const m = (th[q] + th[q - 1]) / 2;
+    px[q] = px[q - 1] + Math.sin(m); pz[q] = pz[q - 1] - Math.cos(m); py[q] = py[q - 1] + g[q - 1];
+  }
+  const ramps = [
+    { s0: 262, len: 12, h: 1.9, vy: 7.2, name: 'easy' },
+    { s0: 1200, len: 18, h: 3.6, vy: 11.2, name: 'big' }
+  ];
+  const at = (a, s) => { s = clamp(s, 0, n - 0.001); const q = s | 0, f = s - q; return a[q] + (a[q + 1] - a[q]) * f; };
+  const rampAt = s => { for (const r of ramps) if (s >= r.s0 && s <= r.s0 + r.len) return r; return null; };
+  const rampH = s => { const r = rampAt(s); return r ? r.h * Math.pow((s - r.s0) / r.len, 1.7) : 0; };
+  const rampSlope = s => { const r = rampAt(s); return r ? r.h * 1.7 / r.len * Math.pow((s - r.s0) / r.len, 0.7) : 0; };
+  // curve sections, for clean-line bonuses and the chevron signs
+  const curves = []; let cur = null;
+  for (let q = 0; q <= n; q++) {
+    if (Math.abs(k[q]) > 1 / 115) { if (!cur) cur = { a: q, dir: Math.sign(k[q]) }; cur.b = q; }
+    else if (cur) { curves.push(cur); cur = null; }
+  }
+  return {
+    n, ramps, curves, finish: SECTIONS.finish, surf, rampAt, rampH, rampSlope,
+    k: s => at(k, s), slope: s => at(g, s), elev: s => at(py, s), theta: s => at(th, s),
+    x: s => at(px, s), z: s => at(pz, s),
+    ground: s => at(py, s) + rampH(s),
+    paved: s => surf[clamp(Math.round(s), 0, n)] === 1
+  };
+}
+
+/* ---------- tricks ---------- */
+export const TRICKS = {
+  front: { name: 'Front flip', pts: 300, rot: 'pitch', dir: -1 },
+  back:  { name: 'Backflip',   pts: 300, rot: 'pitch', dir: 1 },
+  spinL: { name: '360',        pts: 250, rot: 'yaw',   dir: 1 },
+  spinR: { name: '360',        pts: 250, rot: 'yaw',   dir: -1 },
+  hands: { name: 'No-hander',  pts: 150, dur: 0.5 },
+  whip:  { name: 'Tail whip',  pts: 350, dur: 0.62 }
+};
+const FAMILY = { spinL: 'spin', spinR: 'spin' };
+const COUNT = ['', '', 'Double ', 'Triple ', 'Quad '];
+
+export class Ride {
+  constructor(track) { this.T = track; this.events = []; this.reset(); }
+  reset() {
+    Object.assign(this, {
+      s: 6, x: 0, v: 0, y: this.T.ground(6), vy: 0, psi: 0, steer: 0, time: 0,
+      air: false, airT: 0, onRamp: null, pop: 0, jumpBuf: 0, jumpHold: 0,
+      rot: null, grab: null, done: [], used: {}, turns: 0,
+      drift: 0, driftT: 0, slide: 0,
+      wh: false, wa: 0, wv: 0, wt: 0, wpts: 0, whLock: false, whIgnUp: false, whIgnDn: false,
+      turbo: false, bat: 1, wobble: 0, off: false,
+      style: 0, landed: [], best: null, wheelieBest: 0, finished: false, curve: null
+    });
+    this.events.length = 0;
+  }
+  ev(type, data) { this.events.push(Object.assign({ type }, data)); }
+
+  pressJump() { this.jumpBuf = 0.16; }
+
+  /* seconds until the wheels touch down */
+  toLand() {
+    let s = this.s, y = this.y, vy = this.vy, t = 0;
+    while (t < 4) { t += 0.02; vy -= GRAV * 0.02; y += vy * 0.02; s += this.v * 0.02; if (vy < 0 && y <= this.T.ground(s)) break; }
+    return t;
+  }
+
+  trick(id) {
+    if (!this.air || this.finished) return false;
+    const d = TRICKS[id], left = this.toLand();
+    if (d.rot) {
+      if (this.rot || left < 0.34) return false;
+      this.rot = { id, axis: d.rot, dir: d.dir, a: 0, rate: Math.PI * 2 / FLIP_T };
+    } else {
+      if (this.grab || left < 0.3) return false;
+      this.grab = { id, t: 0, dur: d.dur };
+    }
+    this.ev('trick', { id });
+    return true;
+  }
+
+  launch(vy, info) {
+    this.air = true; this.airT = 0; this.vy = vy; this.done = []; this.rot = null; this.grab = null; this.onRamp = null;
+    if (this.wh) this.endWheelie(false);
+    this.drift = 0; this.driftT = 0;
+    this.ev('launch', info);
+  }
+
+  endWheelie(over) {
+    const p = Math.round(this.wpts / 10) * 10;
+    this.wh = false; this.whLock = true; this.wv = 0;
+    if (this.wt > 0.7) {
+      this.wheelieBest = Math.max(this.wheelieBest, this.wt);
+      this.style += p; this.ev('wheelie', { t: this.wt, pts: p, over });
+    }
+    if (over) { this.v *= 0.94; this.ev('bonk', {}); }
+  }
+
+  /* inp: steer -1..1, pedal, brake, jump (held), wheelie, drift, turbo, up, down, lean -1..1 (touch), hold:{trick:bool} */
+  step(inp, dt) {
+    const T = this.T; this.time += dt;
+    if (this.finished) inp = { steer: clamp(-this.x * 0.3, -1, 1), pedal: false, brake: this.v > 8, hold: {} };
+    this.steer += (clamp(inp.steer || 0, -1, 1) - this.steer) * Math.min(1, dt * 10);
+    this.jumpBuf = Math.max(0, this.jumpBuf - dt);
+    this.wobble = Math.max(0, this.wobble - dt * 1.5);
+    const k = T.k(this.s), slope = T.slope(this.s);
+    const wasTurbo = this.turbo;
+    this.turbo = !!inp.turbo && this.bat > 0.1 && !this.finished;
+    if (this.turbo && !wasTurbo) this.ev('turbo', {});
+
+    if (!this.air) this.groundStep(inp, dt, k, slope); else this.airStep(inp, dt);
+
+    // move along the road
+    const s0 = this.s;
+    this.s = Math.min(this.s + this.v * Math.cos(this.psi) * dt, T.n - 3);
+    if (Math.abs(this.x) > EDGE) { this.x = EDGE * Math.sign(this.x); this.psi *= 0.5; }
+
+    if (!this.air) {
+      const r0 = T.rampAt(s0);
+      if (r0 && this.s > r0.s0 + r0.len) {             // off the lip
+        const pop = this.pop > 0;
+        this.y = T.elev(s0) + r0.h;
+        const v = Math.max(r0.vy, this.v * T.rampSlope(r0.s0 + r0.len) * 0.62) * (pop ? 1.17 : 1) * (this.turbo ? 1.14 : 1);
+        this.pop = 0; this.jumpHold = 0;
+        this.launch(v, { ramp: r0.name, pop });
+      } else this.y = T.ground(this.s);
+    } else {
+      this.y += this.vy * dt;
+      if (this.vy < 0 && this.y <= T.ground(this.s)) this.land();
+    }
+    this.trackCurve();
+    if (!this.finished && this.s >= T.finish) { this.finished = true; if (this.wh) this.endWheelie(false); this.ev('finish', { time: this.time }); }
+  }
+
+  groundStep(inp, dt, k, slope) {
+    const T = this.T;
+    // speed
+    const pedal = inp.pedal || this.wh;
+    const top = this.turbo ? TURBO : pedal ? TOP : EASY;
+    let a = (top - this.v) * (this.turbo ? 1.7 : this.v < top ? 1.05 : 0.38);
+    if (inp.brake && !this.wh) a = this.v > 4.5 ? -13 : (4.2 - this.v) * 3;
+    if (!(inp.brake && !this.wh && this.v <= 4.5)) a -= 9.8 * slope * 1.6;
+    this.off = Math.abs(this.x) > HALF + 0.4;
+    if (this.off && this.v > 11) a -= 9;
+    if (!this.drift && !this.wh) a -= Math.abs(this.steer) * this.v * 0.06;
+    this.v = clamp(this.v + a * dt, 0, 34);
+
+    // drift
+    const want = inp.drift && this.v > 8 && !this.wh && (this.drift || Math.abs(this.steer) > 0.3);
+    if (want && !this.drift) { this.drift = Math.sign(this.steer); this.driftT = 0; this.ev('drift', {}); }
+    if (this.drift) {
+      if (want) { if (Math.abs(k) > 1 / 220) this.driftT += dt; }
+      else {
+        if (this.driftT > 0.45) {
+          const pts = Math.round(this.driftT * 9) * 10; this.style += pts;
+          this.v = Math.min(this.v + Math.min(6, 2.5 + this.driftT * 2), 31);
+          this.ev('snap', { t: this.driftT, pts });
+        }
+        this.drift = 0; this.driftT = 0;
+      }
+    }
+    this.slide += ((this.drift ? this.drift * (0.42 + 0.22 * Math.abs(this.steer)) : 0) - this.slide) * Math.min(1, dt * (this.drift ? 7 : 11));
+
+    // steering: the road helps, but curves still push him wide
+    const lim = this.drift ? 0.5 : 0.46;
+    this.psi += (this.steer * lim * Math.min(1, this.v / 6) - this.psi) * Math.min(1, dt * 7);
+    const push = -k * this.v * this.v * (this.drift ? 0.7 : 0.8);
+    this.x += (this.v * Math.sin(this.psi) + push) * dt;
+
+    this.wheelieStep(inp, dt);
+
+    // jumping
+    this.onRamp = T.rampAt(this.s);
+    if (this.jumpBuf > 0) {
+      const near = T.rampAt(this.s + this.v * 0.32);
+      if (this.onRamp || near) { this.pop = 1; this.jumpBuf = 0; this.ev('load', {}); }
+      else {
+        this.jumpBuf = 0; this.jumpHold = 0.24;
+        this.launch(5.4, { hop: true });
+      }
+    }
+  }
+
+  wheelieStep(inp, dt) {
+    if (!inp.wheelie) this.whLock = false;
+    if (inp.wheelie && !this.wh && !this.whLock && !this.drift && this.v > 4) {
+      this.wh = true; this.wt = 0; this.wv = 1.6; this.wpts = 0; this.whIgnUp = !!inp.up; this.whIgnDn = !!inp.down; this.wseed = Math.random() * 9;
+      this.ev('wheelieStart', {});
+    }
+    if (!this.wh) { this.wa += (0 - this.wa) * Math.min(1, dt * 9); return; }
+    if (!inp.wheelie) { this.endWheelie(false); return; }
+    if (!inp.up) this.whIgnUp = false;
+    if (!inp.down) this.whIgnDn = false;
+    const ctl = (inp.up && !this.whIgnUp ? 1 : 0) - (inp.down && !this.whIgnDn ? 1 : 0) + (inp.lean || 0);
+    this.wt += dt;
+    const e = this.wa - SWEET;
+    let acc;
+    if (this.wt < 0.7) acc = -e * 34 - this.wv * 9;                 // springs up to the sweet spot by itself
+    else {
+      const grow = Math.min(1, (this.wt - 0.7) / 4);
+      acc = e * 1.25 - this.wv * 1.7 + (Math.sin(this.wt * 1.25 + this.wseed) * 0.26 + Math.sin(this.wt * 0.53 + this.wseed * 2) * 0.16) * grow + ctl * 2.7;
+    }
+    this.wv += acc * dt; this.wa += this.wv * dt;
+    this.wpts += dt * (Math.abs(e) < 0.2 ? 110 : 55);
+    if (this.wa > 1.12) this.endWheelie(true);
+    else if (this.wt > 0.7 && this.wa < 0.14) this.endWheelie(false);
+  }
+
+  airStep(inp, dt) {
+    this.airT += dt;
+    if (this.jumpHold > 0) { if (inp.jump) { this.vy += 6 * dt + GRAV * dt; this.jumpHold -= dt; } else this.jumpHold = 0; }
+    this.vy -= GRAV * dt;
+    this.psi += (0 - this.psi) * Math.min(1, dt * 3);
+    this.slide += (0 - this.slide) * Math.min(1, dt * 6);
+    this.wa += (0 - this.wa) * Math.min(1, dt * 6);
+    this.x += (this.v * Math.sin(this.psi) + this.steer * 1.6) * dt;
+    if (this.turbo) this.v = Math.min(TURBO, this.v + 5 * dt);
+
+    const left = (this.rot || this.grab) ? this.toLand() : 9;
+    if (this.rot) {
+      const r = this.rot, rem = Math.PI * 2 - r.a;
+      let rate = r.rate;
+      if (rem / rate > left - 0.04) rate = Math.min(r.rate * 1.75, rem / Math.max(0.02, left - 0.04));  // helps him bring it around
+      r.a += rate * dt;
+      if (r.a >= Math.PI * 2) {
+        this.done.push(r.id); this.rot = null; this.ev('around', { id: r.id });
+        if (inp.hold && inp.hold[r.id] && left > 0.5) this.trick(r.id);                                  // keep holding for a double
+      }
+    }
+    if (this.grab) {
+      const g = this.grab; g.t += dt;
+      if (g.t >= g.dur) { this.done.push(g.id); this.grab = null; this.ev('around', { id: g.id }); }
+    }
+  }
+
+  land() {
+    const T = this.T; this.air = false; this.y = T.ground(this.s); this.vy = 0; this.jumpHold = 0;
+    let miss = false;
+    if (this.rot) { if (Math.PI * 2 - this.rot.a > 0.95) miss = true; else this.done.push(this.rot.id); }
+    if (this.grab && this.grab.t > this.grab.dur * 0.55) this.done.push(this.grab.id);
+    this.rot = null; this.grab = null;
+    if (miss) {
+      this.v *= 0.82; this.wobble = 1; this.ev('wobble', { airT: this.airT }); this.done = []; return;
+    }
+    // count what he did, longest run of the same flip first
+    const groups = [];
+    for (const id of this.done) {
+      const f = FAMILY[id] || id, last = groups.find(g => g.f === f);
+      if (last) last.n++; else groups.push({ f, id, n: 1 });
+    }
+    let pts = 0; const names = [];
+    for (const g of groups) {
+      const d = TRICKS[g.id], times = this.used[g.f] || 0;
+      const fresh = Math.max(0.3, Math.pow(0.75, times));
+      pts += d.pts * (g.n + 0.35 * (g.n - 1)) * fresh;
+      this.used[g.f] = times + 1;
+      names.push(g.f === 'spin' ? String(360 * g.n) : (g.n < COUNT.length ? COUNT[g.n] : g.n + 'x ') + (g.n > 1 ? d.name.toLowerCase() : d.name));
+    }
+    const mult = Math.max(1, groups.length);
+    pts = Math.round(pts * mult / 10) * 10;
+    if (names.length) {
+      this.v = Math.min(31, this.v + 2 + 1.1 * this.done.length); this.style += pts;
+      const rec = { names, mult, pts };
+      this.landed.push(rec); if (!this.best || pts > this.best.pts) this.best = rec;
+    } else if (this.airT > 0.6) this.v = Math.min(31, this.v + 0.8);
+    this.ev('land', { names, mult, pts, airT: this.airT, count: this.done.length });
+    this.done = [];
+  }
+
+  trackCurve() {
+    const c = this.T.curves.find(q => this.s >= q.a && this.s <= q.b);
+    if (c && this.curve && this.curve.c === c) { if (Math.abs(this.x) > HALF - 0.3 || this.air) this.curve.ok = false; }
+    else if (c) this.curve = { c, ok: true };
+    else if (this.curve) {
+      if (this.curve.ok && this.v > 12) { this.style += 100; this.v = Math.min(31, this.v + 1.5); this.ev('carve', { pts: 100 }); }
+      this.curve = null;
+    }
+  }
+}

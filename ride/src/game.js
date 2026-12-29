@@ -60,7 +60,7 @@ try { renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: false,
 catch (e) { $('#title').innerHTML = '<div></div><div class="mid"><h1>Ride</h1><div class="dark">This browser can\u2019t show 3D. Try Safari or Chrome.</div></div>'; throw e; }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false; const pipe = new Pipeline(renderer);
 const snd = makeSound(); snd.setOn(me.sound); const cam = new THREE.PerspectiveCamera(62, 1, 0.35, 1400);
-const bike = buildRides(), doorsA = makeDoors(), doorsB = makeDoors(), ownG = new THREE.Group(); ownG.add(bike.root, doorsA.G, doorsB.G);
+const bike = buildRides(), doorsA = makeDoors(), doorsB = makeDoors(), ownG = new THREE.Group(); ownG.add(bike.root, doorsA.G, doorsB.G); pipe.over.add(doorsA.S, doorsB.S);
 const keep = m => { m.userData.keep = true; ownG.add(m); return m; };
 const blob = keep(new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ color: 0x120f1f, transparent: true, opacity: 0.4, depthWrite: false }))); blob.rotation.order = 'YXZ';
 const PUFFS = 80, puffs = keep(new THREE.InstancedMesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: common().puff, transparent: true, opacity: 0.62, depthWrite: false }), PUFFS)); puffs.frustumCulled = false;
@@ -112,10 +112,21 @@ function warm() {
 }
 const time1 = n => { const t = performance.now(); for (let i = 0; i < n; i++) { pipe.render(world.scene, cam); pipe.finish(); } return (performance.now() - t) / n; };
 let ms = 0;
+/* the least sharp picture that still looks clear, in dots drawn for each dot of the page */
+const clear = () => (window.devicePixelRatio || 1) > 1.4 ? 1.4 : 0.9;
+/* the best of three short timings. Anything else the computer is doing can only make a timing longer. */
+const best = () => { let b = 1e9; for (let i = 0; i < 3; i++) b = Math.min(b, time1(2)); return b; };
 function pick(all) {
+  pipe.lite = false; pipe.liteK = 0; const LIMIT = 11.5;
   if (TEST && !FULL) { quality = FORCE < 0 ? 3 : FORCE; scale = 1; fit(); aim(); warm(); all.visible = false; return; }
-  for (quality = Math.max(0, FORCE); ; quality++) { scale = 1; fit(); aim(); all.visible = true; warm(); all.visible = false; time1(3); ms = time1(6); if (FORCE >= 0 || quality >= 3 || ms < 10.5) break; }
-  if (FORCE < 0 && ms > 12) { scale = 0.8; fit(); warm(); }
+  for (quality = Math.max(0, FORCE); ; quality++) {
+    scale = 1; fit(); aim(); all.visible = true; warm(); all.visible = false; for (const t = performance.now(); performance.now() - t < 260;) time1(1);      // the graphics chip needs a moment to speed up
+    ms = best(); if (FORCE >= 0 || ms < LIMIT) break;
+    /* a slightly smaller picture that is still clear comes first. Only then drop to simpler light and shadow. */
+    const low = clear(); if (ms * Math.pow(low / pipe.k, 2) < LIMIT) while (ms >= LIMIT && pipe.k * 0.9 >= low) { scale *= 0.9; fit(); ms = best(); }
+    if (ms < LIMIT || quality >= 3) break; if (ms > LIMIT * 4 && quality < 2) quality++;
+  }
+  if (FORCE < 0) for (let i = 0; i < 4 && ms > 14; i++) { scale *= 0.88; fit(); ms = best(); }
 }
 /* a busy view down the road, for the timing */
 function aim() { const s = 60; P(s, 0, 2, cam.position); P(s + 30, 0, 1.5, camL); cam.up.set(0, 1, 0); cam.lookAt(camL); cam.updateMatrixWorld(); P(s, 0, 0, V0); world.update(cam, V0, 0.016, s); }
@@ -221,6 +232,7 @@ function dots(f) {
   const s = strategy(f), B = s.split.map((n, i) => ({ n, c: i ? 'b' : '', t: s.split.length > 1 ? n * s.o : '' })); if (s.n === 9) B.push({ n: 1, c: 'x', t: '−' + s.o }); if (s.n === 5) B.push({ n: 5, c: 'x', t: '' });
   return '<div class="blocks">' + B.map(b => `<div><div class="dots" style="grid-template-columns:repeat(${s.o},auto)">${`<i class="${b.c}"></i>`.repeat(b.n * s.o)}</div>${B.some(q => q.t) ? `<span>${b.t}</span>` : ''}</div>`).join('') + '</div>';
 }
+let askTop = 0; const readTop = () => { askTop = qEl.hidden ? 0 : qEl.getBoundingClientRect().bottom; };
 /* what a question says, what it reads out loud, and how it is explained */
 function promptOf(it) {
   if (!it.kind) { const s = strategy(it.f), q = `${it.a} × ${it.b}`; return { t: q, sub: '', done: `${q} = ${it.f.p}`, hint: s.hint, steps: s.steps, pic: dots(it.f), say: () => Voice.say(q) }; }
@@ -236,7 +248,7 @@ function openGate(g) {
 }
 function setNums(door, s) {
   const o = optionsOf(ask.it, ask.tried, ask.keep === undefined ? null : ask.keep); ask.nums = o.list; ask.right = o.right; ask.pick = -1; ask.open = true; ask.door = door; door.show(T, P, s, ask.nums); qb.className = ''; const names = ['A', 'W', 'D'];
-  qb.innerHTML = ask.nums.map((n, i) => `<button data-n="${i}" style="background:${LANE_COL[i]}">${isTouch ? '' : kb(names[i])}<span>${n}</span></button>`).join('');
+  qb.innerHTML = ask.nums.map((n, i) => `<button data-n="${i}" style="background:${LANE_COL[i]}">${isTouch ? '' : kb(names[i])}<span>${n}</span></button>`).join(''); readTop();
 }
 qt.addEventListener('pointerdown', e => { if (ask && e.target.closest('[data-ear]')) { e.preventDefault(); wake(); ask.sayAgain(); } });
 qb.addEventListener('pointerdown', e => { const b = e.target.closest('[data-n]'); if (b) { e.preventDefault(); wake(); choose(+b.dataset.n); } });
@@ -336,7 +348,7 @@ pEl.addEventListener('click', e => {
 });
 
 /* ---------- screens ---------- */
-function layout() { document.body.classList.toggle('touch', isTouch); tEl.hidden = !(isTouch && mode === 'play' && !ask && ride && ride.lane === null); qEl.hidden = !(ask && mode === 'play'); document.body.classList.toggle('asking', !qEl.hidden); lastTeach = null; if (tEl.hidden) { touches.clear(); paintTouch(); } if (mode === 'title') { const g = $('#go'); if (g) g.textContent = isTouch ? 'Tap to ride' : 'Press W to ride'; } }
+function layout() { document.body.classList.toggle('touch', isTouch); tEl.hidden = !(isTouch && mode === 'play' && !ask && ride && ride.lane === null); qEl.hidden = !(ask && mode === 'play'); document.body.classList.toggle('asking', !qEl.hidden); readTop(); lastTeach = null; if (tEl.hidden) { touches.clear(); paintTouch(); } if (mode === 'title') { const g = $('#go'); if (g) g.textContent = isTouch ? 'Tap to ride' : 'Press W to ride'; } }
 function setMode(m) { mode = m; $('#title').hidden = m !== 'title'; $('#hud').hidden = m === 'title' || m === 'garage' || m === 'parent'; $('#parent').hidden = m !== 'parent'; if (m !== 'parent') $('#parent').innerHTML = ''; $('#pause').style.visibility = m === 'play' ? 'visible' : 'hidden'; $('#score').style.visibility = m === 'pit' ? 'hidden' : 'visible'; $('#card').hidden = !(m === 'pause' || m === 'end'); pEl.hidden = !(m === 'pit' || m === 'garage'); if (m !== 'play') { $('#teach').classList.remove('on'); $('#next').classList.remove('on'); } if (m === 'title') { ride.reset(); snap(); pit = null; ride.hold = false; drawTitle(); } layout(); snd.quiet(m === 'pause'); }
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.700 21.300l1.500-7L1.900 9.500l7.100-.8z"/></svg>';
 function drawTitle() {
@@ -451,16 +463,16 @@ function draw(dt) {
     const nx = T.pits.find(q => !q.done), low = mode === 'play' && r.bat < 0.25 && nx && !ask && r.lane === null; $('#next').classList.toggle('on', !!low); if (low) $('#next').textContent = `Charger ${Math.max(0, Math.round((nx.s - s) / 10) * 10)} m`;
     const b = $('#bal'); b.classList.toggle('on', r.wh && r.wt > 0.35); if (r.wh) b.querySelector('.ndl').style.left = Math.max(2, Math.min(98, r.wa / 1.12 * 100)) + '%'; let kx = 0; for (const p of touches.values()) if (p.steer) kx = Math.max(-1, Math.min(1, (p.x - p.x0) / 58)); if (isTouch) knob.style.transform = `translateX(${kx * 44}px)`;
   }
-  flash = Math.max(0, flash - dt * 2.6); pipe.hit = me.calm ? 0 : flash * 0.42; pipe.boost = me.calm || !live ? 0 : Math.max(0, Math.min(1, (r.v - 19) / 9)); pipe.dt = dt; pipe.blurOn = !me.calm && live; pipe.flashK = me.calm ? 0 : world.flash; if (still || !camInit) pipe.fresh = 2; snd.ride(r, live && !(pit && pit.key)); renderer.info.reset(); pipe.render(world.scene, cam);
+  flash = Math.max(0, flash - dt * 2.6); pipe.hit = me.calm ? 0 : flash * 0.42; pipe.dt = dt; pipe.flashK = me.calm ? 0 : world.flash; snd.ride(r, live && !(pit && pit.key)); renderer.info.reset(); cam.updateMatrixWorld(); doorsA.face(cam, innerWidth, innerHeight, askTop); doorsB.face(cam, innerWidth, innerHeight, askTop); pipe.render(world.scene, cam);
 }
 const E1 = $('#prog i'), E2 = $('#bat i'), E3 = $('#bat');
 function frame(now) {
   requestAnimationFrame(frame); const gap = now - tick; tick = now; if (gap > 3 && gap < 60) base = Math.min(base * 1.002, gap < base ? base + (gap - base) * 0.2 : base * 1.002); if (halve && (odd = !odd)) return;
   let dt = Math.min(0.1, (now - last) / 1000); last = now; if (dt <= 0 || mode === 'pause' || mode === 'load' || mode === 'parent') return;
   if (mode === 'play' || mode === 'end') simulate(dt); draw(Math.min(dt, 0.05)); if (mode !== 'play') return;
-  /* late pictures: first hold a steady half speed on fast screens, then draw a little smaller. Shapes and shadows never change mid-ride. */
+  /* late pictures: first hold a steady half speed on fast screens, then fade out the extra shadows and light, and only then draw a little smaller. The picture never gets small enough to look blurry. */
   fpsN++; fpsT += dt; const slow = dt * 1000 > base * (halve ? 2 : 1) * 1.5; if (slow) lateAll++; settle -= dt; if (settle > 0) { late = 0; return; } late = late * 0.985 + (slow ? 0.015 : 0);
-  if (late > 0.14) { late = 0; settle = 1.2; if (base < 11 && !halve) halve = true; else if (scale > 0.55) { scale *= 0.84; fit(); } }
+  if (late > 0.14) { late = 0; settle = 1.2; if (base < 11 && !halve) halve = true; else if (!pipe.lite && quality < 3) pipe.lite = true; else if (pipe.k * 0.9 >= clear() * 0.86) { scale *= 0.9; fit(); } }
 }
 async function boot() { try { if (Voice.ok) speechSynthesis.getVoices(); } catch (e) { /* no voice */ } await recover(); try { await document.fonts.load('italic 800 40px Ride', 'RIDE 0123'); } catch (e) { /* use the backup font */ } quality = TEST && !FULL ? 3 : 0; fit(); loadPlace(here().i, false); setMode('title'); draw(0.016); $('#load').hidden = true; last = performance.now(); if (!TEST) requestAnimationFrame(frame); }
 $('#load').hidden = false; const ready = boot();

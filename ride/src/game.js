@@ -108,7 +108,7 @@ let quality = 0, scale = 1;
 function fit() { const w = innerWidth, h = innerHeight; pipe.size(w, h, quality, scale); cam.aspect = w / h; if (world) world.quality(quality); cam.updateProjectionMatrix(); }
 /* draw everything twice (the second time with shadows and lights settled), seen or not, so every material and picture is ready before he starts */
 function warm() {
-  const was = []; world.scene.traverse(o => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); try { for (let i = 0; i < 2; i++) pipe.render(world.scene, cam); pipe.finish(); } finally { for (const [o, v, f] of was) { o.visible = v; o.frustumCulled = f; } }
+  const was = []; for (const g of [world.scene, pipe.over]) g.traverse(o => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); try { for (let i = 0; i < 2; i++) pipe.render(world.scene, cam); pipe.finish(); } finally { for (const [o, v, f] of was) { o.visible = v; o.frustumCulled = f; } }
 }
 const time1 = n => { const t = performance.now(); for (let i = 0; i < n; i++) { pipe.render(world.scene, cam); pipe.finish(); } return (performance.now() - t) / n; };
 let ms = 0;

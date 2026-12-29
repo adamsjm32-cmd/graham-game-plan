@@ -8,17 +8,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ride">
-<meta name="theme-color" content="#2f6f9e">
+<meta name="theme-color" content="#1b1a2b">
 <title>Ride</title>
 <!-- Built from src/. Uses three.js (MIT) and Barlow Condensed (OFL); see src/THIRD-PARTY.txt -->
 <style>/*CSS*/</style>
 </head>
 <body>
 <canvas id="view" aria-label="E-bike riding game"></canvas>
-<div id="flash"></div>
+<div id="vig"></div><div id="flash"></div>
 <div id="hud" hidden>
-  <div id="prog"><i></i><b></b></div>
+  <div id="prog"><i></i></div>
   <div id="gauge"><div id="mph"><span>0</span><small>mph</small></div><div id="bat"><i></i></div></div>
+  <div id="next"></div>
   <button id="pause" aria-label="Pause"><i></i><i></i></button>
   <div id="score"><span>0</span><small>style</small></div>
   <div id="pop" aria-live="polite"></div>
@@ -29,8 +30,11 @@
   <div id="pad"><svg viewBox="0 0 160 80"><path d="M42 18 20 40l22 22M118 18l22 22-22 22"/></svg><i></i></div>
   <div class="tb jump" data-b="jump">Jump</div><div class="tb trick" data-b="trick">Trick</div><div class="tb turbo" data-b="turbo">Turbo</div><div class="tb brake" data-b="brake">Brake</div>
 </div>
-<div id="title"><h1>Ride</h1><button id="go" class="big"></button></div>
+<div id="q" hidden><div id="qt"></div><div id="qh"></div><div id="qb"></div></div>
+<div id="title"></div>
+<div id="panel" hidden></div>
 <div id="card" hidden></div>
+<div id="load" hidden>Loading</div>
 <script>/*JS*/</script>
 </body>
 </html>

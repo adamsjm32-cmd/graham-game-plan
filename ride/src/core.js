@@ -10,21 +10,15 @@ export const FLIP_T = 0.72;     // seconds for one full flip or spin
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
-/* ---------- the test track ---------- */
-/* length, curve (1/radius, + is right), slope, surface (0 dirt, 1 pavement) */
-const SEGS = [
-  [90, 0, 0, 1], [55, 1 / 170, 0, 1], [45, -1 / 150, 0, 1],      // easy start
-  [150, 0, 0, 0],                                               // easy ramp lives here
-  [115, 1 / 68, 0.012, 0], [30, 0, 0, 0], [120, -1 / 66, 0.012, 0], // two big curves
-  [40, 0, 0, 1], [270, 0, 0, 1],                                // long straight
-  [70, 1 / 130, -0.13, 0], [80, -1 / 120, -0.15, 0], [50, 0, -0.10, 0], // downhill
-  [235, 0, 0, 0],                                               // big ramp lives here
-  [60, 0, 0, 1], [160, 0, 0, 1]                                 // finish and room to roll out
-];
-export const SECTIONS = { start: 0, ramp1: 262, curves: 340, straight: 645, down: 915, ramp2: 1200, finish: 1355 };
-
-export function buildTrack() {
-  const n = SEGS.reduce((a, g) => a + g[0], 0);
+/* ---------- turning a list of road pieces into a road ---------- */
+export function buildTrack(road) {
+  const n = road.reduce((a, q) => a + q[0], 0), SEGS = road, ramps = [], gates = [], pits = [];
+  { let s = 0; for (const [len, , , , f] of road) {
+    if (f === 'r1') ramps.push({ s0: s + 40, len: 12, h: 1.9, vy: 7.2, name: 'easy' });
+    if (f === 'r2') ramps.push({ s0: s + 70, len: 18, h: 3.6, vy: 11.2, name: 'big' });
+    if (f === 'gate') gates.push({ s0: s + 8, a: s + 100, b: s + 166, end: s + len });
+    if (f === 'pit') pits.push({ s0: s, s: s + 78, end: s + len });
+    s += len; } }
   let k = new Float64Array(n + 1), g = new Float64Array(n + 1);
   const surf = new Uint8Array(n + 1);
   let i = 0;
@@ -42,10 +36,6 @@ export function buildTrack() {
     const m = (th[q] + th[q - 1]) / 2;
     px[q] = px[q - 1] + Math.sin(m); pz[q] = pz[q - 1] - Math.cos(m); py[q] = py[q - 1] + g[q - 1];
   }
-  const ramps = [
-    { s0: 262, len: 12, h: 1.9, vy: 7.2, name: 'easy' },
-    { s0: 1200, len: 18, h: 3.6, vy: 11.2, name: 'big' }
-  ];
   const at = (a, s) => { s = clamp(s, 0, n - 0.001); const q = s | 0, f = s - q; return a[q] + (a[q + 1] - a[q]) * f; };
   const rampAt = s => { for (const r of ramps) if (s >= r.s0 && s <= r.s0 + r.len) return r; return null; };
   const rampH = s => { const r = rampAt(s); return r ? r.h * Math.pow((s - r.s0) / r.len, 1.7) : 0; };
@@ -57,7 +47,7 @@ export function buildTrack() {
     else if (cur) { curves.push(cur); cur = null; }
   }
   return {
-    n, ramps, curves, finish: SECTIONS.finish, surf, rampAt, rampH, rampSlope,
+    n, ramps, gates, pits, curves, finish: n - 150, surf, rampAt, rampH, rampSlope,
     k: s => at(k, s), slope: s => at(g, s), elev: s => at(py, s), theta: s => at(th, s),
     x: s => at(px, s), z: s => at(pz, s),
     ground: s => at(py, s) + rampH(s),
@@ -71,6 +61,7 @@ export const TRICKS = {
   back:  { name: 'Backflip',   pts: 300, rot: 'pitch', dir: 1 },
   spinL: { name: '360',        pts: 250, rot: 'yaw',   dir: 1 },
   spinR: { name: '360',        pts: 250, rot: 'yaw',   dir: -1 },
+  gainer: { name: 'Gainer',    pts: 500, rot: 'pitch', dir: 1, T: 1.0 },
   hands: { name: 'No-hander',  pts: 150, dur: 0.5 },
   whip:  { name: 'Tail whip',  pts: 350, dur: 0.62 }
 };
@@ -78,7 +69,7 @@ const FAMILY = { spinL: 'spin', spinR: 'spin' };
 const COUNT = ['', '', 'Double ', 'Triple ', 'Quad '];
 
 export class Ride {
-  constructor(track) { this.T = track; this.events = []; this.reset(); }
+  constructor(track, tune) { this.T = track; this.events = []; this.tune = tune || { top: 1, acc: 1, jump: 1, spin: 1, turn: 1 }; this.reset(); }
   reset() {
     Object.assign(this, {
       s: 6, x: 0, v: 0, y: this.T.ground(6), vy: 0, psi: 0, steer: 0, time: 0,
@@ -87,7 +78,8 @@ export class Ride {
       drift: 0, driftT: 0, slide: 0,
       wh: false, wa: 0, wv: 0, wt: 0, wpts: 0, whLock: false, whIgnUp: false, whIgnDn: false,
       turbo: false, bat: 1, wobble: 0, off: false,
-      style: 0, landed: [], best: null, wheelieBest: 0, finished: false, curve: null
+      style: 0, landed: [], best: null, wheelieBest: 0, finished: false, curve: null,
+      lane: null, cap: 0, hold: false, limp: false, low: false
     });
     this.events.length = 0;
   }
@@ -106,11 +98,12 @@ export class Ride {
     if (!this.air || this.finished) return false;
     const d = TRICKS[id], left = this.toLand();
     if (d.rot) {
-      if (this.rot || left < 0.34) return false;
-      this.rot = { id, axis: d.rot, dir: d.dir, a: 0, rate: Math.PI * 2 / FLIP_T };
+      if (this.rot || left < (d.T ? 0.55 : 0.34)) return false;
+      this.rot = { id, axis: d.rot, dir: d.dir, a: 0, rate: Math.PI * 2 / (d.T || FLIP_T) * this.tune.spin };
+      if (id === 'gainer') this.v = Math.min(31, this.v + 1.5);
     } else {
       if (this.grab || left < 0.3) return false;
-      this.grab = { id, t: 0, dur: d.dur };
+      this.grab = { id, t: 0, dur: d.dur / this.tune.spin };
     }
     this.ev('trick', { id });
     return true;
@@ -135,16 +128,23 @@ export class Ride {
 
   /* inp: steer -1..1, pedal, brake, jump (held), wheelie, drift, turbo, up, down, lean -1..1 (touch), hold:{trick:bool} */
   step(inp, dt) {
-    const T = this.T; this.time += dt;
+    const T = this.T; if (!this.hold) this.time += dt;
+    if (this.lane !== null && !this.finished) inp = { steer: clamp((this.lane - this.x) * 0.34, -1, 1), pedal: true, hold: inp.hold || {} };   // answering: the bike holds its lane
     if (this.finished) inp = { steer: clamp(-this.x * 0.3, -1, 1), pedal: false, brake: this.v > 8, hold: {} };
     this.steer += (clamp(inp.steer || 0, -1, 1) - this.steer) * Math.min(1, dt * 10);
     this.jumpBuf = Math.max(0, this.jumpBuf - dt);
     this.wobble = Math.max(0, this.wobble - dt * 1.5);
     const k = T.k(this.s), slope = T.slope(this.s);
     const wasTurbo = this.turbo;
-    this.turbo = !!inp.turbo && this.bat > 0.1 && !this.finished;
+    this.turbo = !!inp.turbo && this.bat > 0.02 && !this.finished;
     if (this.turbo && !wasTurbo) this.ev('turbo', {});
 
+    // battery: riding uses it, Turbo uses more, rolling downhill gives a little back
+    if (!this.finished && !this.hold) {
+      this.bat = clamp(this.bat - this.v * dt / 1500 - (this.turbo ? 0.05 * dt : 0) + (!this.air && slope < -0.03 ? 0.011 * dt : 0), 0, 1);
+      if (this.bat < 0.2 && !this.low) { this.low = true; this.ev('low', {}); } else if (this.bat > 0.3) this.low = false;
+      if (this.bat <= 0 && !this.limp) { this.limp = true; this.ev('empty', {}); } else if (this.bat > 0.04) this.limp = false;
+    }
     if (!this.air) this.groundStep(inp, dt, k, slope); else this.airStep(inp, dt);
 
     // move along the road
@@ -157,7 +157,7 @@ export class Ride {
       if (r0 && this.s > r0.s0 + r0.len) {             // off the lip
         const pop = this.pop > 0;
         this.y = T.elev(s0) + r0.h;
-        const v = Math.max(r0.vy, this.v * T.rampSlope(r0.s0 + r0.len) * 0.62) * (pop ? 1.17 : 1) * (this.turbo ? 1.14 : 1);
+        const v = Math.max(r0.vy, this.v * T.rampSlope(r0.s0 + r0.len) * 0.62) * (pop ? 1.17 : 1) * (this.turbo ? 1.14 : 1) * this.tune.jump;
         this.pop = 0; this.jumpHold = 0;
         this.launch(v, { ramp: r0.name, pop });
       } else this.y = T.ground(this.s);
@@ -173,10 +173,13 @@ export class Ride {
     const T = this.T;
     // speed
     const pedal = inp.pedal || this.wh;
-    const top = this.turbo ? TURBO : pedal ? TOP : EASY;
-    let a = (top - this.v) * (this.turbo ? 1.7 : this.v < top ? 1.05 : 0.38);
+    let top = this.turbo ? TURBO : pedal ? TOP * this.tune.top : EASY;
+    if (this.limp) top = EASY + 1.5;                       // empty: still rolls, never stranded
+    let a = (top - this.v) * (this.turbo ? 1.7 : this.v < top ? 1.05 * this.tune.acc : 0.38);
+    if (this.cap && this.v > this.cap) a = Math.max(-14, (this.cap - this.v) * 3);
+    if (this.hold) { this.v = 0; a = 0; }
     if (inp.brake && !this.wh) a = this.v > 4.5 ? -13 : (4.2 - this.v) * 3;
-    if (!(inp.brake && !this.wh && this.v <= 4.5)) a -= 9.8 * slope * 1.6;
+    if (!this.hold && !(this.cap && this.v > this.cap) && !(inp.brake && !this.wh && this.v <= 4.5)) a -= 9.8 * slope * 1.6;
     this.off = Math.abs(this.x) > HALF + 0.4;
     if (this.off && this.v > 11) a -= 9;
     if (!this.drift && !this.wh) a -= Math.abs(this.steer) * this.v * 0.06;
@@ -199,7 +202,7 @@ export class Ride {
     this.slide += ((this.drift ? this.drift * (0.42 + 0.22 * Math.abs(this.steer)) : 0) - this.slide) * Math.min(1, dt * (this.drift ? 7 : 11));
 
     // steering: the road helps, but curves still push him wide
-    const lim = this.drift ? 0.5 : 0.46;
+    const lim = (this.drift ? 0.5 : 0.46) * this.tune.turn;
     this.psi += (this.steer * lim * Math.min(1, this.v / 6) - this.psi) * Math.min(1, dt * 7);
     const push = -k * this.v * this.v * (this.drift ? 0.7 : 0.8);
     this.x += (this.v * Math.sin(this.psi) + push) * dt;
@@ -213,7 +216,7 @@ export class Ride {
       if (this.onRamp || near) { this.pop = 1; this.jumpBuf = 0; this.ev('load', {}); }
       else {
         this.jumpBuf = 0; this.jumpHold = 0.24;
-        this.launch(5.4, { hop: true });
+        this.launch(5.4 * this.tune.jump, { hop: true });
       }
     }
   }

@@ -36,6 +36,12 @@ export function makeSound() {
     soft() { tone(330, 0.16, 'sine', 0.18); tone(294, 0.24, 'sine', 0.16, 0.12); }, low() { tone(440, 0.12, 'triangle', 0.14); tone(440, 0.12, 'triangle', 0.14, 0.2); },
     plug() { tone(180, 0.1, 'square', 0.14); tone(260, 0.6, 'sine', 0.14, 0.08, 780); }, full() { [523, 784, 1047, 1568].forEach((f, i) => tone(f, 0.35, 'triangle', 0.16, i * 0.09)); },
     crash() { tone(95, 0.3, 'sine', 0.5, 0, 38); burst(0.22, 0.42, 900); tone(210, 0.14, 'square', 0.07, 0.01, 90); }, clatter(k) { if (k === 'ball') { tone(300, 0.22, 'sine', 0.3, 0, 720); return; } const f = k === 'can' ? [900, 1340, 720] : k === 'barrel' ? [170, 230, 140] : [420, 610, 350]; f.forEach((q, i) => tone(q, 0.09, i % 2 ? 'square' : 'triangle', 0.13, i * 0.07)); burst(0.14, 0.24, 2200, 'bandpass'); }, rustle() { burst(0.28, 0.24, 3200, 'highpass'); },
+    ring(n, gold) { const s = [784, 988, 1175, 1568]; tone(s[Math.min(3, n - 1)] * (gold ? 1.5 : 1), 0.5, 'triangle', 0.18); tone(s[Math.min(3, n - 1)] * (gold ? 3 : 2), 0.35, 'sine', 0.09, 0.05); burst(0.14, 0.1, 6000, 'highpass'); },
+    pad() { tone(110, 0.8, 'sawtooth', 0.09, 0, 880); tone(220, 0.8, 'triangle', 0.12, 0.04, 1320); burst(0.7, 0.22, 1400, 'bandpass'); }, loop() { tone(98, 1.6, 'sine', 0.3, 0, 392); burst(1.5, 0.14, 800, 'bandpass'); },
+    mega() { tone(70, 1.1, 'sine', 0.42, 0, 210); tone(140, 1.1, 'sawtooth', 0.05, 0, 840); burst(1.2, 0.26, 2200, 'highpass'); }, thunder() { burst(2.4, 0.34, 170); burst(0.5, 0.12, 900); tone(52, 1.8, 'sine', 0.3, 0.05, 30); },
+    key() { [659, 784, 988, 1319, 1568, 1976].forEach((f, i) => { tone(f, 0.55, 'triangle', 0.17, i * 0.1); tone(f * 2, 0.3, 'sine', 0.05, i * 0.1 + 0.04); }); burst(1.2, 0.08, 7000, 'highpass'); },
+    /* turn the game down while a voice is talking */
+    duck(v) { if (c && on) set(master.gain, v ? 0.22 : 0.8, v ? 0.04 : 0.15); },
     splash() { burst(1.1, 0.26, 1500); burst(0.8, 0.12, 4200, 'highpass'); }, boom() { tone(120, 0.4, 'sine', 0.16, 0, 45); burst(0.5, 0.1, 2600, 'bandpass'); },
     finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.18, i * 0.11)); }, click() { tone(520, 0.06, 'triangle', 0.12); }
   };

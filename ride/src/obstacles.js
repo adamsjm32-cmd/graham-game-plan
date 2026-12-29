@@ -11,11 +11,13 @@ const L = -2.9, M = 0, R = 2.9;
 const SETS = {
   canyon: [[['boulder', L]], [['boulder', R]], [['log', L]], [['log', R]], [['log', M]], [['barrel', L], ['barrel', L + 1.1]], [['tumble', 0]], [['tumble', 0]], [['boulder', M]], [['cone', L], ['cone', M, 9], ['cone', R, 18]]],
   coast: [[['log', L]], [['log', R]], [['ball', M]], [['ball', L], ['ball', R, 14]], [['crate', R], ['crate', R - 1.2], ['crate', R - 0.6, 1]], [['boulder', L]], [['boulder', R]], [['log', M]], [['cone', R], ['cone', M, 9], ['cone', L, 18]]],
+  frost: [[['boulder', L]], [['boulder', R]], [['log', L]], [['log', R]], [['log', M]], [['barrel', L], ['barrel', L + 1.1]], [['crate', R], ['crate', R - 1.2], ['crate', R - 0.6, 1]], [['cone', L], ['cone', M, 9], ['cone', R, 18]]],
+  moon: [[['boulder', L]], [['boulder', R]], [['boulder', M]], [['crate', L], ['crate', L + 1.2]], [['barrel', R], ['barrel', R - 1.1]], [['can', M]], [['cone', R], ['cone', M, 9], ['cone', L, 18]]],
   city: [[['barrier', L]], [['barrier', R]], [['barrier', M]], [['cone', L], ['cone', M, 9], ['cone', R, 18]], [['box', R], ['box', R - 1], ['box', R - 0.5, 1]], [['can', L]], [['can', R], ['box', R - 1.2]], [['barrier', L], ['cone', M, 12]]]
 };
 export function placeObstacles(T, theme, r = Math.random, want = 8) {
   // stretches with no question, stop, ramp or landing on them
-  const bad = [[0, 175], [T.finish - 60, T.n], ...T.gates.map(g => [g.s0 - 45, g.end + 6]), ...T.pits.map(p => [p.s - 128, p.s + 45]), ...T.ramps.map(q => [q.s0 - 55, q.s0 + q.len + (q.name === 'big' ? 82 : 46)]), ...(T.quiet || [])];
+  const bad = [[0, 175], [T.finish - 60, T.n], ...T.gates.map(g => [g.s0 - 45, g.end + 6]), ...T.pits.map(p => [p.s - 128, p.s + 45]), ...T.ramps.map(q => [q.s0 - 55, q.s0 + q.len + (q.name === 'big' ? 82 : 46)]), ...T.ramps.filter(q => q.min).map(q => [q.s0 - 130, q.s0 + q.len]), ...T.landers.map(q => [q.s0 - 60, q.s0 + q.len + 70]), ...T.loops.map(q => [q.s0 - 130, q.s0 + q.len + 60]), ...(T.quiet || [])]; if (!SETS[theme]) return [];
   const free = []; for (let s = 175; s < T.finish - 60; s += 3) if (!bad.some(b => s > b[0] - 20 && s < b[1])) free.push(s);
   const out = [], spots = []; let last = null, guard = 0; const bag = [];
   while (spots.length < want && free.length && guard++ < 400) {

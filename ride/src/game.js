@@ -126,7 +126,7 @@ function pick(all) {
     const low = clear(); if (ms * Math.pow(low / pipe.k, 2) < LIMIT) while (ms >= LIMIT && pipe.k * 0.9 >= low) { scale *= 0.9; fit(); ms = best(); }
     if (ms < LIMIT || quality >= 3) break; if (ms > LIMIT * 4 && quality < 2) quality++;
   }
-  if (FORCE < 0) for (let i = 0; i < 4 && ms > 14; i++) { scale *= 0.88; fit(); ms = best(); }
+  if (FORCE < 0) for (let i = 0; i < 3 && ms > 14; i++) { scale *= 0.88; fit(); ms = best(); }
 }
 /* a busy view down the road, for the timing */
 function aim() { const s = 60; P(s, 0, 2, cam.position); P(s + 30, 0, 1.5, camL); cam.up.set(0, 1, 0); cam.lookAt(camL); cam.updateMatrixWorld(); P(s, 0, 0, V0); world.update(cam, V0, 0.016, s); }

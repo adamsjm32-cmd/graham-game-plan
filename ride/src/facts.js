@@ -62,8 +62,9 @@ export function mastered(log) {
   return Object.keys(days).filter(k => days[k].size >= 3);
 }
 
-const GROUP = [[2, 10, 5, 11, 3, 4], [9, 6, 8], [12, 7]];
-const groupOf = f => { const n = ORDER[Math.min(ORDER.indexOf(f.a), ORDER.indexOf(f.b))]; return GROUP.findIndex(g => g.includes(n)); };
+/* which facts each place adds: 2s, 5s and 10s, then 3s, 4s and 11s, then the rest */
+export const GROUP = [[2, 10, 5], [11, 3, 4], [9, 6, 8, 12, 7]];
+export const groupOf = f => { const n = ORDER[Math.min(ORDER.indexOf(f.a), ORDER.indexOf(f.b))]; return GROUP.findIndex(g => g.includes(n)); };
 
 /* Chooses the 12 facts of one ride as it goes. */
 export class Picker {

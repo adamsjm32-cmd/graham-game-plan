@@ -35,6 +35,8 @@ export function makeSound() {
     right(first) { tone(988, 0.09, 'square', 0.1); tone(1319, 0.42, 'square', 0.1, 0.085); tone(1976, 0.3, 'triangle', first ? 0.12 : 0.04, 0.1); burst(0.12, 0.12, 5200, 'highpass'); },
     soft() { tone(330, 0.16, 'sine', 0.18); tone(294, 0.24, 'sine', 0.16, 0.12); }, low() { tone(440, 0.12, 'triangle', 0.14); tone(440, 0.12, 'triangle', 0.14, 0.2); },
     plug() { tone(180, 0.1, 'square', 0.14); tone(260, 0.6, 'sine', 0.14, 0.08, 780); }, full() { [523, 784, 1047, 1568].forEach((f, i) => tone(f, 0.35, 'triangle', 0.16, i * 0.09)); },
+    crash() { tone(95, 0.3, 'sine', 0.5, 0, 38); burst(0.22, 0.42, 900); tone(210, 0.14, 'square', 0.07, 0.01, 90); }, clatter(k) { if (k === 'ball') { tone(300, 0.22, 'sine', 0.3, 0, 720); return; } const f = k === 'can' ? [900, 1340, 720] : k === 'barrel' ? [170, 230, 140] : [420, 610, 350]; f.forEach((q, i) => tone(q, 0.09, i % 2 ? 'square' : 'triangle', 0.13, i * 0.07)); burst(0.14, 0.24, 2200, 'bandpass'); }, rustle() { burst(0.28, 0.24, 3200, 'highpass'); },
+    splash() { burst(1.1, 0.26, 1500); burst(0.8, 0.12, 4200, 'highpass'); }, boom() { tone(120, 0.4, 'sine', 0.16, 0, 45); burst(0.5, 0.1, 2600, 'bandpass'); },
     finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.18, i * 0.11)); }, click() { tone(520, 0.06, 'triangle', 0.12); }
   };
 }

@@ -2,7 +2,7 @@
    The bike follows a road: s = distance along it, x = left/right of center, y = height in the world. */
 
 export const HALF = 5;          // half the road width, meters
-export const EDGE = 8.2;        // the bike never goes past this
+export const EDGE = 9.6;        // how far off the road he can ride
 export const GRAV = 14;
 export const TOP = 18, EASY = 9, TURBO = 27.5;
 export const SWEET = 0.62;      // best wheelie angle, radians
@@ -12,12 +12,13 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
 /* ---------- turning a list of road pieces into a road ---------- */
 export function buildTrack(road) {
-  const n = road.reduce((a, q) => a + q[0], 0), SEGS = road, ramps = [], gates = [], pits = [];
+  const n = road.reduce((a, q) => a + q[0], 0), SEGS = road, ramps = [], gates = [], pits = [], marks = {};
   { let s = 0; for (const [len, , , , f] of road) {
     if (f === 'r1') ramps.push({ s0: s + 40, len: 12, h: 1.9, vy: 7.2, name: 'easy' });
     if (f === 'r2') ramps.push({ s0: s + 70, len: 18, h: 3.6, vy: 11.2, name: 'big' });
     if (f === 'gate') gates.push({ s0: s + 8, a: s + 100, b: s + 166, end: s + len });
     if (f === 'pit') pits.push({ s0: s, s: s + 78, end: s + len });
+    if (f && !/^(r1|r2|gate|pit)$/.test(f)) marks[f] = [s, s + len];
     s += len; } }
   let k = new Float64Array(n + 1), g = new Float64Array(n + 1);
   const surf = new Uint8Array(n + 1);
@@ -47,10 +48,11 @@ export function buildTrack(road) {
     else if (cur) { curves.push(cur); cur = null; }
   }
   return {
-    n, ramps, gates, pits, curves, finish: n - 150, surf, rampAt, rampH, rampSlope,
+    n, ramps, gates, pits, marks, curves, finish: n - 150, surf, rampAt, rampH, rampSlope,
     k: s => at(k, s), slope: s => at(g, s), elev: s => at(py, s), theta: s => at(th, s),
     x: s => at(px, s), z: s => at(pz, s),
     ground: s => at(py, s) + rampH(s),
+    side: () => 0, edge: () => EDGE, things: [], quiet: [],          // the place fills these in: land beside the road, railings, things to hit
     paved: s => surf[clamp(Math.round(s), 0, n)] === 1
   };
 }
@@ -79,10 +81,14 @@ export class Ride {
       wh: false, wa: 0, wv: 0, wt: 0, wpts: 0, whLock: false, whIgnUp: false, whIgnDn: false,
       turbo: false, bat: 1, wobble: 0, off: false,
       style: 0, landed: [], best: null, wheelieBest: 0, finished: false, curve: null,
-      lane: null, cap: 0, hold: false, limp: false, low: false
+      lane: null, cap: 0, hold: false, limp: false, low: false, kick: 0, ti: 0
     });
-    this.events.length = 0;
+    this.events.length = 0; for (const t of this.T.things) { t.hit = t.over = t.done = false; t.vx = 0; t.x = t.x0 === undefined ? t.x : t.x0; }
+    this.was = null;
   }
+  /* the ground under the wheels. Ramps are only on the road, so he can also ride past one. */
+  gnd(s = this.s, x = this.x) { return this.T.elev(s) + (Math.abs(x) <= HALF + 0.35 ? this.T.rampH(s) : 0) + this.T.side(s, x); }
+  ramp(s = this.s) { return Math.abs(this.x) <= HALF + 0.35 ? this.T.rampAt(s) : null; }
   ev(type, data) { this.events.push(Object.assign({ type }, data)); }
 
   pressJump() { this.jumpBuf = 0.16; }
@@ -90,7 +96,7 @@ export class Ride {
   /* seconds until the wheels touch down */
   toLand() {
     let s = this.s, y = this.y, vy = this.vy, t = 0;
-    while (t < 4) { t += 0.02; vy -= GRAV * 0.02; y += vy * 0.02; s += this.v * 0.02; if (vy < 0 && y <= this.T.ground(s)) break; }
+    while (t < 4) { t += 0.02; vy -= GRAV * 0.02; y += vy * 0.02; s += this.v * 0.02; if (vy < 0 && y <= this.gnd(s)) break; }
     return t;
   }
 
@@ -148,25 +154,50 @@ export class Ride {
     if (!this.air) this.groundStep(inp, dt, k, slope); else this.airStep(inp, dt);
 
     // move along the road
-    const s0 = this.s;
+    const s0 = this.s, x0 = this.x, onRoad = Math.abs(x0) <= HALF + 0.35;
     this.s = Math.min(this.s + this.v * Math.cos(this.psi) * dt, T.n - 3);
-    if (Math.abs(this.x) > EDGE) { this.x = EDGE * Math.sign(this.x); this.psi *= 0.5; }
+    if (Math.abs(this.kick) > 0.02) { this.x += this.kick * dt; this.kick *= Math.exp(-2.8 * dt); } else this.kick = 0;
+    const edge = T.edge(this.s);
+    if (Math.abs(this.x) > edge) { if (Math.abs(x0) <= edge && this.v > 6) { this.kick = -Math.sign(this.x) * 2.2; this.ev('edge', { rail: edge < EDGE }); } this.x = edge * Math.sign(this.x); this.psi *= 0.4; }
+    if (T.rampAt(this.s)) { if (onRoad) { if (Math.abs(this.x) > HALF + 0.25) this.x = (HALF + 0.25) * Math.sign(this.x); } else if (Math.abs(this.x) < HALF + 1.5) this.x = (HALF + 1.5) * Math.sign(this.x); }
 
     if (!this.air) {
-      const r0 = T.rampAt(s0);
+      const r0 = onRoad ? T.rampAt(s0) : null;
       if (r0 && this.s > r0.s0 + r0.len) {             // off the lip
         const pop = this.pop > 0;
         this.y = T.elev(s0) + r0.h;
         const v = Math.max(r0.vy, this.v * T.rampSlope(r0.s0 + r0.len) * 0.62) * (pop ? 1.17 : 1) * (this.turbo ? 1.14 : 1) * this.tune.jump;
         this.pop = 0; this.jumpHold = 0;
         this.launch(v, { ramp: r0.name, pop });
-      } else this.y = T.ground(this.s);
+      } else this.y = this.gnd();
     } else {
       this.y += this.vy * dt;
-      if (this.vy < 0 && this.y <= T.ground(this.s)) this.land();
+      if (this.vy < 0 && this.y <= this.gnd()) this.land();
     }
+    this.meet(dt);
     this.trackCurve();
     if (!this.finished && this.s >= T.finish) { this.finished = true; if (this.wh) this.endWheelie(false); this.ev('finish', { time: this.time }); }
+  }
+
+  /* things in the way, on the road and beside it */
+  meet(dt) {
+    const L = this.T.things; while (this.ti < L.length && L[this.ti].s < this.s - 4) this.ti++;
+    for (let i = this.ti; i < L.length; i++) {
+      const t = L[i], ds = t.s - this.s; if (ds > 95) break;
+      if (t.go && !t.vx && !t.hit && ds < 62) t.vx = t.go; if (t.vx) t.x += t.vx * dt;
+      if (ds > 4 || t.hit || t.done || this.lane !== null || this.finished) continue;
+      const gap = Math.abs(this.x - t.x) - t.w, alt = this.y - this.gnd();
+      if (Math.abs(ds) < t.d + 0.42 && gap < 0.3) { if (alt < t.h) { this.bump(t); continue; } t.over = true; }
+      if (ds < -t.d - 0.45) { t.done = true; if (t.plain) continue; if (t.over) { this.style += 50; this.ev('clear', { t, pts: 50 }); } else if (t.hard && gap < 0.95 && !this.air && this.v > 11) { this.style += 30; this.ev('close', { t, pts: 30 }); } }
+    }
+  }
+  bump(t) {
+    t.hit = true; const away = Math.sign(this.x - t.x) || (Math.random() < 0.5 ? -1 : 1), fast = Math.min(1, this.v / 16);
+    if (t.kind === 'bush') { this.v *= 0.93; this.ev('bump', { t, soft: true }); return; }
+    if (this.wh) this.endWheelie(false); this.drift = 0; this.driftT = 0; this.pop = 0;
+    if (t.hard) { this.v = Math.max(4, this.v * 0.6); this.kick = away * (3 + 4.2 * fast); this.wobble = 1; if (!this.air) this.launch(1.4 + 1.6 * fast, { bump: true }); }
+    else { this.v *= 0.88; this.kick += away * 2.1 * fast; this.wobble = Math.max(this.wobble, 0.55); }
+    this.ev('bump', { t, hard: !!t.hard });
   }
 
   groundStep(inp, dt, k, slope) {
@@ -205,14 +236,16 @@ export class Ride {
     const lim = (this.drift ? 0.5 : 0.46) * this.tune.turn;
     this.psi += (this.steer * lim * Math.min(1, this.v / 6) - this.psi) * Math.min(1, dt * 7);
     const push = -k * this.v * this.v * (this.drift ? 0.7 : 0.8);
-    this.x += (this.v * Math.sin(this.psi) + push) * dt;
+    let rough = 0;                                           // off the road the ground is uneven: it shakes him around and hills push back
+    if (this.off) { const g = (T.side(this.s, this.x + 0.4) - T.side(this.s, this.x - 0.4)) / 0.8; rough = (Math.sin(this.s * 0.83) + Math.sin(this.s * 0.37 + 1.3)) * 0.85 * Math.min(1, this.v / 11) - g * Math.min(9, this.v) * 0.8; }
+    this.x += (this.v * Math.sin(this.psi) + push + rough) * dt;
 
     this.wheelieStep(inp, dt);
 
     // jumping
-    this.onRamp = T.rampAt(this.s);
+    this.onRamp = this.ramp();
     if (this.jumpBuf > 0) {
-      const near = T.rampAt(this.s + this.v * 0.32);
+      const near = this.ramp(this.s + this.v * 0.32);
       if (this.onRamp || near) { this.pop = 1; this.jumpBuf = 0; this.ev('load', {}); }
       else {
         this.jumpBuf = 0; this.jumpHold = 0.24;
@@ -274,7 +307,7 @@ export class Ride {
   }
 
   land() {
-    const T = this.T; this.air = false; this.y = T.ground(this.s); this.vy = 0; this.jumpHold = 0;
+    const T = this.T; this.air = false; this.y = this.gnd(); this.vy = 0; this.jumpHold = 0;
     let miss = false;
     if (this.rot) { if (Math.PI * 2 - this.rot.a > 0.95) miss = true; else this.done.push(this.rot.id); }
     if (this.grab && this.grab.t > this.grab.dur * 0.55) this.done.push(this.grab.id);

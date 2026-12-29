@@ -1,6 +1,6 @@
 /* The journeys. Each one is a road from a starting point to a real place.
    A piece of road is: length, curve (1/radius, + is right), slope, surface (0 dirt, 1 pavement), feature.
-   Features: gate = a question on the road, pit = charging stop, r1 = easy ramp, r2 = big ramp. */
+   Features: gate = a question on the road, pit = charging stop, r1 = easy ramp, r2 = big ramp. Any other name marks a landmark. */
 const p = (len, k = 0, g = 0, surf = 0, f = '') => [len, k, g, surf, f];
 const GATE = s => p(185, 0, 0, s, 'gate'), PIT = p(130, 0, 0, 1, 'pit');
 
@@ -8,22 +8,22 @@ export const LEVELS = [
   {
     id: 'canyon', name: 'Canyon Run', to: 'to the Mesa Diner', need: 0, theme: 'canyon',
     road: [p(120, 0, 0, 1), p(80, 1 / 150, 0, 1), p(150, 0, 0, 0, 'r1'), GATE(0), p(115, 1 / 74, 0.012), p(30), p(120, -1 / 70, 0.012), GATE(0),
-      p(170, 0, 0, 1), p(75, 1 / 130, -0.12), p(85, -1 / 115, -0.14), p(40, 0, -0.08), GATE(0), PIT,
+      p(190, 0, 0, 1, 'arch'), p(75, 1 / 130, -0.12), p(85, -1 / 115, -0.14), p(40, 0, -0.08), GATE(0), PIT,
       p(90, -1 / 85, 0, 1), p(235, 0, 0, 0, 'r2'), GATE(0), p(120, 1 / 72, 0.02), p(150, 0, 0, 0, 'r1'), GATE(0), PIT,
       p(110, 1 / 95, -0.05, 1), p(105, -1 / 80, -0.05, 1), GATE(1), p(235, 0, 0, 0, 'r2'), p(60, 0, 0, 1), p(150, 0, 0, 1)]
   },
   {
     id: 'coast', name: 'Coast Road', to: 'to the Surf Shack', need: 60, theme: 'coast',
     road: [p(120, 0, 0, 1), p(110, -1 / 130, 0.03, 1), GATE(1), p(130, -1 / 80, 0.03, 1), p(150, 0, 0, 1, 'r1'), GATE(1),
-      p(120, 1 / 75, 0.03, 1), p(130, 0, 0, 1), GATE(1), PIT,
+      p(120, 1 / 75, 0.03, 1), p(290, 0, 0, 1, 'bridge'), GATE(1), PIT,
       p(100, 1 / 90, -0.05, 0), p(110, -1 / 85, -0.05, 0), p(240, 0, 0, 0, 'r2'), GATE(0), p(125, 1 / 78, -0.04, 1), p(60, 0, 0, 1), p(115, -1 / 72, -0.03, 1), GATE(1), PIT,
       p(150, 0, 0, 0, 'r1'), p(100, -1 / 100, -0.02, 0), GATE(0), p(240, 0, 0, 0, 'r2'), p(60, 0, 0, 1), p(150, 0, 0, 1)]
   },
   {
     id: 'city', name: 'Neon City', to: 'to the Rooftop Arcade', need: 180, theme: 'city',
-    road: [p(140, 0, 0, 1), GATE(1), p(110, 1 / 70, 0, 1), p(150, 0, 0, 1, 'r1'), GATE(1), p(110, -1 / 70, 0.02, 1), p(140, 0, 0, 1), GATE(1), PIT,
+    road: [p(140, 0, 0, 1), GATE(1), p(110, 1 / 70, 0, 1), p(150, 0, 0, 1, 'r1'), GATE(1), p(110, -1 / 70, 0.02, 1), p(170, 0, 0, 1, 'rings'), GATE(1), PIT,
       p(240, 0, 0, 1, 'r2'), p(105, -1 / 68, 0, 1), GATE(1), p(150, 0, 0, 1, 'r1'), p(110, 1 / 70, -0.02, 1), GATE(1), PIT,
-      p(110, 1 / 72, 0, 1), p(90, 0, 0, 1), p(110, -1 / 72, 0, 1), GATE(1), p(240, 0, 0, 1, 'r2'), p(60, 0, 0, 1), p(150, 0, 0, 1)]
+      p(110, 1 / 72, 0, 1), p(90, 0, 0, 1, 'rail'), p(110, -1 / 72, 0, 1), GATE(1), p(240, 0, 0, 1, 'r2'), p(60, 0, 0, 1), p(150, 0, 0, 1)]
   }
 ];
 

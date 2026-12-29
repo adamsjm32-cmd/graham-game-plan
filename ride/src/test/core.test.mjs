@@ -1,6 +1,7 @@
 import { buildTrack, Ride, HALF, TRICKS } from '../core.js';
 import { LEVELS, RIDES } from '../levels.js';
-import { FACTS, FACT, strategy, choices, Picker, standing, mastered } from '../facts.js';
+import { placeObstacles } from '../obstacles.js';
+import { groupOf, FACTS, FACT, strategy, choices, Picker, standing, mastered } from '../facts.js';
 const DT = 1 / 120; let fails = 0; const ok = (c, m, x = '') => { if (!c) fails++; console.log((c ? 'ok   ' : 'FAIL ') + m, x); };
 const base = o => Object.assign({ steer: 0, pedal: true, hold: {} }, o);
 const aim = (r, T) => Math.max(-1, Math.min(1, -r.x * 0.35 + T.k(r.s) * r.v * 0.8 / 0.46));
@@ -17,7 +18,25 @@ for (const L of LEVELS) {
   const r = new Ride(T), low = []; let guard = 0; while (!r.finished && guard++ < 90000) { r.step(base({ steer: aim(r, T), turbo: true }), DT); for (const e of r.events) if (e.type === 'empty') low.push(r.s | 0); r.events.length = 0; } ok(low.length > 0 && r.finished, 'using Turbo nonstop runs the battery out, and he still reaches the end', 'empty at ' + low[0] + ' m; first stop at ' + T.pits[0].s);
   const q = new Ride(T); while (q.s < T.pits[0].s) q.step(base({ steer: aim(q, T) }), DT); console.log('     battery at first stop with no Turbo and no right answers:', (q.bat * 100 | 0) + '%');
 }
+/* obstacles */
+for (const L of LEVELS) {
+  const T = buildTrack(L.road); let lo = 99, hi = 0, bad = '', blocked = 0;
+  for (let z = 0; z < 300; z++) { const O = placeObstacles(T, L.theme); const n = new Set(O.map(o => Math.round(o.s / 40))).size; lo = Math.min(lo, n); hi = Math.max(hi, n);
+    for (const o of O) { if (T.gates.some(g => o.s > g.s0 - 40 && o.s < g.end)) bad = 'question'; if (T.pits.some(q => o.s > q.s - 120 && o.s < q.s + 40)) bad = 'stop'; if (T.ramps.some(q => o.s > q.s0 - 50 && o.s < q.s0 + q.len + 40)) bad = 'ramp'; if (o.s < 170 || o.s > T.finish - 50) bad = 'start or finish'; }
+    for (const o of O) if (!o.roll) { const row = O.filter(q => !q.roll && Math.abs(q.s - o.s) < 3); let open = 0; for (let x = -4.2; x <= 4.2; x += 0.2) if (row.every(q => Math.abs(q.x - x) > q.w + 0.5)) open++; if (open * 0.2 < 1.6) blocked++; } }
+  ok(!bad, L.name + ': obstacles never near a question, stop, ramp, start or finish', bad); ok(!blocked, 'always room to go around'); console.log('     spots per ride', lo, 'to', hi);
+  // ride straight into them
+  const r = new Ride(T); T.things = placeObstacles(T, L.theme); r.reset(); let hits = 0, worst = 0, g = 0; while (!r.finished && g++ < 90000) { if (r.bat < 0.5) r.bat = 1; const n = T.things.find(t => t.s > r.s && t.s - r.s < 40 && !t.hit); r.step(base({ steer: n ? Math.max(-1, Math.min(1, (n.x - r.x) * 0.6 + T.k(r.s) * r.v * 0.8 / 0.46)) : aim(r, T) }), DT); for (const e of r.events) { if (e.type === 'bump') hits++; } worst = Math.max(worst, Math.abs(r.x)); r.events.length = 0; if (!Number.isFinite(r.x + r.y + r.s)) throw Error('NaN'); }
+  ok(r.finished && hits > 0 && worst <= 9.6 && r.time < 330, 'hitting them knocks him off line but never ends the ride', `${hits} hits, ${r.time.toFixed(0)} s, up to ${worst.toFixed(1)} m from center`);
+}
+{ const T = buildTrack(LEVELS[0].road), mk = (kind, o) => { T.things = [Object.assign({ kind, s: 60, x: 0, x0: 0 }, { w: 0.8, d: 0.7, h: 0.78, hard: true }, o)]; const r = new Ride(T); r.s = 40; r.v = 17; r.x = 0.2; return r; };
+  let r = mk('boulder'), x = 0; r.style = 400; for (let i = 0; i < 300; i++) { r.step(base({}), DT); x = Math.max(x, r.x); } ok(x > 1.6 && r.style === 400, 'a boulder knocks him sideways; no points lost', x.toFixed(1) + ' m');
+  r = mk('boulder'); let ev = []; for (let i = 0; i < 300; i++) { if (r.s > 52 && !r.air && !ev.length) r.pressJump(); r.step(base({ jump: true }), DT); ev.push(...r.events.splice(0).map(e => e.type)); } ok(ev.includes('clear') && !ev.includes('bump'), 'he can jump over it and earns style');
+  r = mk('boulder', { x: 3, x0: 3 }); r.x = -4; ev = []; for (let i = 0; i < 300; i++) { r.step(base({}), DT); ev.push(...r.events.splice(0).map(e => e.type)); } ok(!ev.includes('bump'), 'steering around works'); }
+{ const T = buildTrack(LEVELS[0].road), r = new Ride(T); r.s = T.ramps[0].s0 - 20; r.x = 7.5; r.v = 11; let up = 0; for (let i = 0; i < 400; i++) { r.step(base({}), DT); up = Math.max(up, r.y - T.elev(r.s)); } ok(up < 0.1 && Math.abs(r.x) > 5, 'riding past a ramp on the dirt stays on the dirt'); }
+
 /* facts */
+{ const n = [0, 0, 0]; for (const f of FACTS) n[groupOf(f)]++; ok(n.join() === '30,21,15', 'facts are spread across the three places', n.join(' + ')); }
 let bad = 0; for (const f of FACTS) { const s = strategy(f); if (!new RegExp(`(^|\\D)${f.p}$`).test(s.steps)) { bad++; console.log('steps', f.k, s.steps); } if (new RegExp(`(^|\\D)${f.p}(\\D|$)`).test(s.hint.replace(/10 × \d+|5 × \d+|2 × \d+/g, ''))) { bad++; console.log('hint gives answer', f.k, s.hint); }
   if (s.n * s.o !== f.p || (s.n !== 9 && s.split.reduce((a, b) => a + b) !== s.n)) { bad++; console.log('split', f.k); }
   for (const m of s.steps.matchAll(/(\d+) ([+−×]) (\d+) = (\d+)/g)) { const [, a, o, b, c] = m; if ((o === '+' ? +a + +b : o === '×' ? a * b : a - b) !== +c) { bad++; console.log('false step', s.steps); } }

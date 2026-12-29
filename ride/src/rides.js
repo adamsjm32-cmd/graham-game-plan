@@ -114,7 +114,7 @@ export function buildRides() {
   /* headlight on the road at night */
   const beam = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 13).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, color: 0xfff0c8, map: canvasTex(128, 256, (g, w, h) => { const im = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const t = 1 - y / h, s = Math.abs(x / w - 0.5) * 2 / (0.25 + t * 0.7), a = Math.max(0, 1 - s * s) * Math.pow(1 - t, 0.9) * Math.min(1, t * 3), i = (y * w + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 255 * a; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }) })); beam.position.set(0, 0.07, -7.4); beam.visible = false; root.add(beam);
   /* light under the bike */
-  const under = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: common().glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); under.position.y = 0.06; under.visible = false; root.add(under);
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: common().glow, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); under.position.y = 0.06; under.visible = false; root.add(under);
 
   const hip = V(0, 0, 0), sh = V(0, 0, 0), t1 = V(0, 0, 0), t2 = V(0, 0, 0), poleK = V(0, 0.35, -1), poleE = V(0, -0.35, 0.5), t3 = V(0, 0, 0); let cur = fang;
   const api = {

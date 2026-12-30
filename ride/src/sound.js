@@ -17,6 +17,9 @@ export function makeSound() {
   const set = (p, v, t = 0.06) => p.setTargetAtTime(v, c.currentTime, t);
   function tone(f, dur, type, vol, when = 0, f2) { if (!c || !on) return; const t = c.currentTime + when, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05); }
   function burst(dur, vol, f, type = 'lowpass') { if (!c || !on) return; const t = c.currentTime, s = loopNoise(), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = type; fl.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05); }
+  let hiss = null;
+  function puff(dur, vol, f, type, when = 0, f2, q = 0.7) { if (!c || !on) return; const t = c.currentTime + when, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); if (!hiss) { hiss = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } s.buffer = hiss; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + dur + 0.03); }
+  const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319];
   /* music and voice */
   const packs = {}, clips = new Map(), want = { url: '', scene: 'menu' }; let talk = null, spoken = 0, tune = null, loading = '', musOn = true;
   const LEVEL = { ride: [0.62, 16000], menu: [0.44, 5200], ask: [0.18, 1100], pit: [0.16, 900], off: [0, 900] };
@@ -77,6 +80,13 @@ export function makeSound() {
     },
     get now() { return { music: tune && tune.url, level: mus ? mus.gain.value : 0, scene: want.scene, state: c && c.state, talking: !!talk, fx: master ? master.gain.value : 0 }; },
     splash() { burst(1.1, 0.26, 1500); burst(0.8, 0.12, 4200, 'highpass'); }, boom() { tone(120, 0.4, 'sine', 0.16, 0, 45); burst(0.5, 0.1, 2600, 'bandpass'); },
+    /* the show: launches, deep booms with a tail, crackle, and a rising tune as each line is written */
+    firework(kind, k = 1, d = 0) {
+      if (kind === 'boom' || kind === 'crackle') { tone(105 / Math.max(0.6, k), 0.75, 'sine', 0.24 * Math.min(1.5, k), d, 30); puff(0.95, 0.26 * Math.min(1.4, k), 1500, 'lowpass', d, 160); puff(0.09, 0.16 * k, 2600, 'highpass', d); if (kind === 'crackle') for (let i = 0; i < 16; i++) puff(0.022, 0.05 + Math.random() * 0.07, 3800, 'highpass', d + 0.35 + Math.random() * 1.1); }
+      else if (kind === 'rise') { puff(0.5, 0.035, 900, 'bandpass', d, 3200, 4); tone(520, 0.5, 'sine', 0.016, d, 1500); } else if (kind === 'zip') { puff(0.62, 0.16, 500, 'bandpass', d, 3600, 1.6); tone(260, 0.6, 'triangle', 0.05, d, 1050); }
+      else if (kind === 'word') [0, 2, 4].forEach((j, i) => tone(SCALE[(k + j) % 8] * (k + j > 7 ? 2 : 1), 0.7, 'triangle', 0.11, d + i * 0.055)); else if (kind === 'right') { tone(SCALE[(k + 3) % 8] * 2, 0.5, 'triangle', 0.1, d); tone(SCALE[(k + 5) % 8] * 2, 0.8, 'triangle', 0.1, d + 0.09); }
+      else { tone(62, 1.5, 'sine', 0.42, d, 26); puff(1.7, 0.36, 1100, 'lowpass', d, 90); [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, 1.5, 'triangle', 0.075, d + i * 0.03)); for (let i = 0; i < 24; i++) puff(0.022, 0.09, 3600, 'highpass', d + 0.3 + Math.random() * 1.5); }
+    },
     finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.18, i * 0.11)); }, click() { tone(520, 0.06, 'triangle', 0.12); }
   };
 }

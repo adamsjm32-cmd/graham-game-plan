@@ -250,20 +250,17 @@ export function buildWorld(T, renderer, themeName, look) {
   X.keep = keep; const old = !look || look === 'sunset' && 0 ? addLandmarks(themeName, X) : null; if (old) live.push(old); addSights(X); const weather = makeWeather(X);
 
   /* fireworks at the end of a ride */
-  let party = 0, pw = 0; const FW = ['#ff5a3c', '#ffd23d', '#4df0ff', '#c8f032', '#ff5fd2', '#fff3dc', '#8f7bff'];
-  const show = dt => { if (party <= 0) return; party -= dt; pw -= dt; if (pw > 0) return; pw = 0.24 + Math.random() * 0.35; P(clamp(T.finish + 40 + Math.random() * 55, 0, n - 1), (Math.random() - 0.5) * 44, 11 + Math.random() * 13, v); const c = FW[Math.random() * FW.length | 0]; bursts.add(v, c, 80, 12 + Math.random() * 5, 3.4, 0.85, 1.8); bursts.add(v, '#ffffff', 16, 5, 3, 0.8, 0.7); if (X.sound) X.sound('pop'); };
   let time = 0, hz = 0; const ahead = new THREE.Vector3(), mirN = new THREE.Vector3(), mirAt = new THREE.Vector3(), lastC = new THREE.Vector3(1e6, 0, 0); X.ahead = ahead;
   if (city || lake) scene.userData.mirror = { n: mirN, at: mirAt, uniforms: mirU, hide: mirrorHide, on: true }; if (X.mirrorHide) mirrorHide.push(...X.mirrorHide);
   return {
     scene, P, PL, theme: H, land, bursts, X, things, spot, uT, heavens, get flash() { return bolt.value * 0.05; },
-    party(on) { party = on ? 7 : 0; pw = 0.2; },
     quality(q) { const Q = TIERS[q]; scene.fog.far = H.far * 1.1 * Q.far; heavens.quality(Q); for (const m of X.grass) m.count = Math.max(1, Math.round(m.userData.n * Q.grass)); weather.quality(q); },
     /* ph: how many dots tall one meter is at one meter away. s: how far along the road he is */
     update(cam, at, dt, s = 0, ph = 700) {
       time += dt; uT.value = time; if (hz-- <= 0 || lastC.distanceToSquared(cam.position) > 900) { hz = 6; lastC.copy(cam.position); const F = scene.fog.far + 14; for (const q of still) q.o.visible = q.c.distanceTo(cam.position) - q.r < F; }
       P(clamp(s + 105, 0, n - 1), 0, 0, ahead); heavens.update(cam, at, time); if (X.follow) for (const q of X.follow) { q.position.x = cam.position.x; q.position.z = cam.position.z; }
       if (city) { const th = T.theta(s), g = T.slope(s); mirN.set(-Math.sin(th) * g, 1, Math.cos(th) * g).normalize(); P(s, 0, 0.02, mirAt); } else if (lake) { scene.userData.mirror.on = s > lake[0] - 240 && s < lake[1] + 20; mirN.set(0, 1, 0); mirAt.set(0, lakeY, 0); }
-      for (const f of live) f(time, dt, at, s, cam); show(dt); bursts.step(dt, ph); weather.step(cam, dt, ph, time);
+      for (const f of live) f(time, dt, at, s, cam); bursts.step(dt, ph); weather.step(cam, dt, ph, time);
     },
     dispose() { scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && !o.userData.keep) for (const m of [].concat(o.material)) { for (const k of ['map', 'emissiveMap']) if (m[k] && !Object.values(tx).includes(m[k])) m[k].dispose(); m.dispose(); } }); for (const L of [heavens.sun, heavens.wide]) if (L.shadow.map) L.shadow.map.dispose(); trash.forEach(t => t.dispose()); }
   };

@@ -4,7 +4,7 @@
 export const HALF = 5;          // half the road width, meters
 export const EDGE = 9.6;        // how far off the road he can ride
 export const GRAV = 14;
-export const TOP = 18, EASY = 9, TURBO = 27.5;
+export const TOP = 18, EASY = 9, TURBO = 27.5, BURST = 36, BURST_T = 2.3;      // meters a second, and how long a super burst lasts
 export const SWEET = 0.62;      // best wheelie angle, radians
 export const FLIP_T = 0.72;     // seconds for one full flip or spin
 
@@ -66,7 +66,7 @@ export function buildTrack(road, o = {}) {
     k: s => at(k, s), slope: s => at(g, s), elev: s => at(py, s), theta: s => at(th, s),
     x: s => at(px, s), z: s => at(pz, s),
     ground: s => at(py, s) + rampH(s),
-    side: () => 0, edge, things: [], quiet: [],          // the place fills these in: land beside the road, railings, things to hit
+    side: () => 0, edge, things: [], quiet: [], bursts: [],          // the place fills these in: land beside the road, railings, things to hit
     paved: s => surf[clamp(Math.round(s), 0, n)] === 1
   };
 }
@@ -97,9 +97,9 @@ export class Ride {
       wh: false, wa: 0, wv: 0, wt: 0, wpts: 0, whLock: false, whIgnUp: false, whIgnDn: false,
       turbo: false, bat: 1, wobble: 0, off: false,
       style: 0, landed: [], best: null, wheelieBest: 0, finished: false, curve: null,
-      lane: null, cap: 0, hold: false, limp: false, low: false, kick: 0, ti: 0, mega: null, hi: 0, rings: 0, padded: null
+      lane: null, cap: 0, hold: false, kick: 0, ti: 0, mega: null, hi: 0, rings: 0, padded: null, burst: 0, chain: 0, spent: false
     });
-    this.inLoop = null; for (const h of this.T.hoops) h.hit = false;
+    this.inLoop = null; for (const h of this.T.hoops) h.hit = false; for (const b of this.T.bursts) b.hit = b.gone = false;
     this.events.length = 0; for (const t of this.T.things) { t.hit = t.over = t.done = false; t.vx = 0; t.x = t.x0 === undefined ? t.x : t.x0; }
     this.was = null;
   }
@@ -160,15 +160,12 @@ export class Ride {
     this.wobble = Math.max(0, this.wobble - dt * 1.5);
     const k = T.k(this.s), slope = T.slope(this.s);
     const wasTurbo = this.turbo;
-    this.turbo = !!inp.turbo && this.bat > 0.02 && !this.finished;
+    if (this.bat <= 0.005) this.spent = true; else if (this.bat > 0.12 || !inp.turbo) this.spent = false;      // ran dry: let it fill a little first, so Turbo never sputters
+    this.turbo = !!inp.turbo && this.bat > 0 && !this.spent && !this.finished;
     if (this.turbo && !wasTurbo) this.ev('turbo', {});
 
-    // battery: riding uses it, Turbo uses more, rolling downhill gives a little back
-    if (!this.finished && !this.hold) {
-      this.bat = clamp(this.bat - this.v * dt / 1500 - (this.turbo ? 0.05 * dt : 0) + (!this.air && slope < -0.03 ? 0.011 * dt : 0), T.free ? 0.35 : 0, 1);
-      if (this.bat < 0.2 && !this.low) { this.low = true; this.ev('low', {}); } else if (this.bat > 0.3) this.low = false;
-      if (this.bat <= 0 && !this.limp) { this.limp = true; this.ev('empty', {}); } else if (this.bat > 0.04) this.limp = false;
-    }
+    // battery: only Turbo uses it. It fills back up while he rides, faster downhill. It never slows the bike.
+    if (!this.finished && !this.hold) this.bat = clamp(this.bat + (this.turbo ? -0.036 : slope < -0.03 && !this.air ? 0.022 : 0.012) * dt, 0, 1);
     if (!this.air) this.groundStep(inp, dt, k, slope); else this.airStep(inp, dt);
     const pad = T.pads.find(q => this.s >= q[0] && this.s <= q[1]);
     if (pad) { if (!this.air) this.v += Math.max(0, 27 - this.v) * Math.min(1, dt * 2.6); if (this.padded !== pad) { this.padded = pad; if (T.free) this.bat = Math.min(1, this.bat + 0.3); this.ev('pad', {}); } } else if (run) this.v = Math.max(this.v, Math.min(24.5, this.v + 9 * dt));
@@ -197,7 +194,8 @@ export class Ride {
       for (const h of T.hoops) if (s0 < h.s && this.s >= h.s && !h.hit && Math.abs(this.x) < h.r - 0.4 && Math.abs((y0 + this.y) / 2 + 0.9 - T.elev(h.s) - h.up) < h.r) { h.hit = true; this.rings++; const pts = (h.gold ? 200 : 100) + (this.rings === 3 ? 200 : 0); this.style += pts; this.ev('ring', { n: this.rings, pts, h, gold: !!h.gold }); }
       if (this.vy < 0 && this.y <= this.gnd()) this.land();
     }
-    this.meet(dt);
+    this.meet(dt); this.hitBurst(s0);
+    this.burst = this.cap || this.hold || this.finished ? 0 : Math.max(0, this.burst - dt);
     this.trackCurve();
     if (!this.finished && this.s >= T.finish) { this.finished = true; if (this.wh) this.endWheelie(false); this.ev('finish', { time: this.time }); }
   }
@@ -207,6 +205,16 @@ export class Ride {
     const s = this.s; if (this.finished) return 0;
     for (const l of this.T.loops) if (s > l.s0 - 78 && s < l.s0 + l.len + 2) return s > l.s0 - 64 ? 2 : 1;
     if (!this.air) for (const r of this.T.ramps) if (r.min && s > r.s0 - 76 && s <= r.s0 + r.len) return 1; return 0;
+  }
+
+  /* super bursts: a short glowing strip on one part of the road. He has to ride over it. */
+  hitBurst(s0) {
+    for (const b of this.T.bursts) {
+      if (b.hit || b.gone || this.s < b.s - 0.5) continue;
+      if (s0 > b.s + b.len) { b.gone = true; this.chain = 0; continue; }
+      if (this.finished || this.lane !== null || Math.abs(this.x - b.x) > b.w || this.y - this.gnd() > 0.5) continue;
+      b.hit = true; this.chain++; this.burst = BURST_T; this.v = Math.max(this.v + 3, 27); if (this.drift) { this.drift = 0; this.driftT = 0; } const pts = 100 + 50 * Math.min(4, this.chain - 1); this.style += pts; this.ev('burst', { b, n: this.chain, pts });
+    }
   }
 
   /* things in the way, on the road and beside it */
@@ -234,9 +242,8 @@ export class Ride {
     const T = this.T;
     // speed
     const pedal = inp.pedal || this.wh;
-    let top = this.turbo ? TURBO : pedal ? TOP * this.tune.top : EASY;
-    if (this.limp) top = EASY + 1.5;                       // empty: still rolls, never stranded
-    let a = (top - this.v) * (this.turbo ? 1.7 : this.v < top ? 1.05 * this.tune.acc : 0.38);
+    const top = this.burst ? BURST : this.turbo ? TURBO : pedal ? TOP * this.tune.top : EASY;
+    let a = (top - this.v) * (this.burst ? 3 : this.turbo ? 1.7 : this.v < top ? 1.05 * this.tune.acc : 0.38);
     if (this.cap && this.v > this.cap) a = Math.max(-14, (this.cap - this.v) * 3);
     if (this.hold) { this.v = 0; a = 0; }
     if (inp.brake && !this.wh) a = this.v > 4.5 ? -13 : (4.2 - this.v) * 3;
@@ -244,7 +251,7 @@ export class Ride {
     this.off = Math.abs(this.x) > HALF + 0.4;
     if (this.off && this.v > (this.tune.grip ? 15 : 11)) a -= 9;
     if (!this.drift && !this.wh) a -= Math.abs(this.steer) * this.v * 0.06;
-    this.v = clamp(this.v + a * dt, 0, 34);
+    this.v = clamp(this.v + a * dt, 0, 37);
 
     // drift
     const want = inp.drift && this.v > 8 && !this.wh && (this.drift || Math.abs(this.steer) > 0.3);
@@ -265,7 +272,7 @@ export class Ride {
     // steering: the road helps, but curves still push him wide
     const lim = (this.drift ? 0.5 : 0.46) * this.tune.turn;
     this.psi += (this.steer * lim * Math.min(1, this.v / 6) - this.psi) * Math.min(1, dt * 7);
-    const push = -k * this.v * this.v * (this.drift ? 0.7 : 0.8);
+    const push = -k * Math.min(this.v, 26) ** 2 * (this.drift ? 0.7 : 0.8) * (this.burst ? 0.75 : 1);      // a burst holds the road in a curve
     let rough = 0;                                           // off the road the ground is uneven: it shakes him around and hills push back
     if (this.off) { const g = (T.side(this.s, this.x + 0.4) - T.side(this.s, this.x - 0.4)) / 0.8; rough = (Math.sin(this.s * 0.83) + Math.sin(this.s * 0.37 + 1.3)) * (this.tune.grip ? 0.35 : 0.85) * Math.min(1, this.v / 11) - g * Math.min(9, this.v) * 0.8; }
     this.x += (this.v * Math.sin(this.psi) + push + rough) * dt;
@@ -317,7 +324,7 @@ export class Ride {
     this.slide += (0 - this.slide) * Math.min(1, dt * 6);
     this.wa += (0 - this.wa) * Math.min(1, dt * 6);
     this.x += (this.v * Math.sin(this.psi) + this.steer * 1.6) * dt;
-    if (this.turbo) this.v = Math.min(TURBO, this.v + 5 * dt);
+    if (this.turbo && this.v < TURBO) this.v = Math.min(TURBO, this.v + 5 * dt);
 
     const left = (this.rot || this.grab) ? this.toLand() : 9;
     if (this.rot) {

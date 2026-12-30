@@ -7,7 +7,7 @@
 const TWO = `
 helmet|hel-met|hermit,hamlet,velvet|It keeps your head safe.|v
 contest|con-test|costume,content,consent|People try to win it.|v
-insect|in-sect|inspect,insist,intact|A bug with six legs.|v
+insect|in-sect|inspect,insert,intact|A bug with six legs.|v
 plastic|plas-tic|plaster,elastic,drastic|Many toys are made of it.|v
 tunnel|tun-nel|funnel,kennel,tumbler|A path that goes under ground or water.|v
 summit|sum-mit|submit,summer,summon|The top of a mountain.|v

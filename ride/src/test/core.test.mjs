@@ -1,6 +1,6 @@
-import { buildTrack, Ride, HALF, TRICKS } from '../core.js';
+import { buildTrack, Ride, HALF, TRICKS, TURBO } from '../core.js';
 import { LEVELS, RIDES } from '../levels.js';
-import { placeObstacles } from '../obstacles.js';
+import { placeObstacles, placeBursts } from '../obstacles.js';
 import { WORDS, CHECK, doors, tiles, WordPicker, wordStanding, wordMastered, hintFor } from '../words.js';
 import { groupOf, FACTS, FACT, strategy, choices, Picker, standing, mastered } from '../facts.js';
 const DT = 1 / 120; let fails = 0; const ok = (c, m, x = '') => { if (!c) fails++; console.log((c ? 'ok   ' : 'FAIL ') + m, x); };
@@ -16,8 +16,10 @@ for (const L of LEVELS) {
       const lands = ev.filter(e => e.type === 'land' && e.count).length; if (!(r.finished && lands === T.ramps.length && !ev.some(e => e.type === 'wobble'))) ok(false, `${R.name} ${id}`, lands); }
   }
   ok(true, 'every trick on every bike checked on every ramp');
-  const r = new Ride(T), low = []; let guard = 0; while (!r.finished && guard++ < 90000) { r.step(base({ steer: aim(r, T), turbo: true }), DT); for (const e of r.events) if (e.type === 'empty') low.push(r.s | 0); r.events.length = 0; } ok(low.length > 0 && r.finished, 'using Turbo nonstop runs the battery out, and he still reaches the end', 'empty at ' + low[0] + ' m; first stop at ' + T.pits[0].s);
-  const q = new Ride(T); while (q.s < T.pits[0].s) q.step(base({ steer: aim(q, T) }), DT); console.log('     battery at first stop with no Turbo and no right answers:', (q.bat * 100 | 0) + '%');
+  /* battery: only Turbo uses it, and it never slows him */
+  const go = turbo => { const r = new Ride(T); let g = 0, dry = 0, slow = 99, on = 0, was = false; while (!r.finished && g++ < 90000) { r.step(base({ steer: aim(r, T), turbo }), DT); if (r.bat < 0.01) { dry++; } if (r.turbo && !was) on++; was = r.turbo; if (r.s > 300 && r.s < T.finish - 20 && Math.abs(T.slope(r.s)) < 0.01 && !r.air) slow = Math.min(slow, r.v); r.events.length = 0; } return { r, dry, slow, on }; };
+  const A = go(false), B = go(true); ok(A.r.bat === 1 && A.r.finished, 'riding never uses the battery'); ok(B.r.finished && B.slow > 15 && B.r.time < A.r.time, 'Turbo held down the whole way: never slower than a normal ride', `slowest ${B.slow.toFixed(1)}, ${B.r.time.toFixed(0)} s against ${A.r.time.toFixed(0)} s`); ok(B.on < 40, 'Turbo never sputters when it runs dry', B.on + ' starts');
+  { const r = new Ride(T); let t = 0; r.s = 320; r.v = 18; while (r.bat > 0.005 && t < 90) { r.step(base({ steer: aim(r, T), turbo: true }), DT); t += DT; } ok(t > 26, 'a full battery gives a long Turbo', t.toFixed(0) + ' seconds'); }
 }
 /* obstacles */
 for (const L of LEVELS) {
@@ -35,6 +37,19 @@ for (const L of LEVELS) {
   r = mk('boulder'); let ev = []; for (let i = 0; i < 300; i++) { if (r.s > 52 && !r.air && !ev.length) r.pressJump(); r.step(base({ jump: true }), DT); ev.push(...r.events.splice(0).map(e => e.type)); } ok(ev.includes('clear') && !ev.includes('bump'), 'he can jump over it and earns style');
   r = mk('boulder', { x: 3, x0: 3 }); r.x = -4; ev = []; for (let i = 0; i < 300; i++) { r.step(base({}), DT); ev.push(...r.events.splice(0).map(e => e.type)); } ok(!ev.includes('bump'), 'steering around works'); }
 { const T = buildTrack(LEVELS[0].road), r = new Ride(T); r.s = T.ramps[0].s0 - 20; r.x = 7.5; r.v = 11; let up = 0; for (let i = 0; i < 400; i++) { r.step(base({}), DT); up = Math.max(up, r.y - T.elev(r.s)); } ok(up < 0.1 && Math.abs(r.x) > 5, 'riding past a ramp on the dirt stays on the dirt'); }
+
+/* super bursts */
+for (const L of LEVELS) for (const D of [L, L.secret]) {
+  const T = buildTrack(D.road, D.opt), rk = RIDES.map(() => 0); let lo = 99, bad = '', short = 0, top = 0, far = 0, off = 0, hits = 0, seen = 0, wob = 0;
+  for (let z = 0; z < 60; z++) {
+    T.bursts = placeBursts(T, Math.random, D === L ? 6 : 5); T.things = []; lo = Math.min(lo, T.bursts.length); for (const b of T.bursts) { if (T.gates.some(g => b.s > g.s0 - 95 && b.s < g.b)) bad = 'question'; if (T.pits.some(q => b.s > q.s - 140 && b.s < q.s + 20)) bad = 'stop'; if (T.ramps.some(q => b.s + b.len > q.s0 && b.s < q.s0 + q.len)) bad = 'ramp'; if (T.loops.some(l => b.s > l.s0 - 180 && b.s < l.s0 + l.len)) bad = 'loop'; }
+    if (z % 6) continue; const R = RIDES[(z / 6) % RIDES.length], r = new Ride(T, R); let g = 0, mega = null; seen += T.bursts.length;
+    while (!r.finished && g++ < 90000) { const b = T.bursts.find(q => !q.hit && !q.gone && q.s + q.len > r.s && q.s - r.s < 75), n = b ? Math.max(-1, Math.min(1, (b.x - r.x) * 0.55 + T.k(r.s) * r.v * 0.8 / 0.46)) : aim(r, T); r.step(base({ steer: n, turbo: z % 12 === 0 }), DT); top = Math.max(top, r.v); if (Math.abs(r.x) > 5.4 && !D.opt?.thin && r.burst) off++; for (const e of r.events) { if (e.type === 'burst') hits++; if (e.type === 'wobble') wob++; if (e.type === 'land' && e.mega) { const m = T.gaps.find(q => r.s > q[0] - 2 && r.s < q[1]); if (m) short++; } } r.events.length = 0; if (!Number.isFinite(r.s + r.x + r.y + r.v)) throw Error('NaN'); }
+    if (!r.finished) bad = 'never finished';
+  }
+  ok(!bad && lo >= 3, `${D.name}: super bursts never before a question, stop, ramp or loop`, bad || 'at least ' + lo); ok(hits >= seen * 0.8 && top > 33 && !short, 'he can steer onto them, they beat Turbo, and every giant jump still clears', `${hits} of ${seen} hit, top ${top.toFixed(1)} against Turbo ${TURBO}; off the road ${(off / 120).toFixed(1)} s`);
+}
+{ const T = buildTrack(LEVELS[0].road); T.bursts = [{ s: 60, x: 2.9, w: 1.35, len: 10 }]; const r = new Ride(T); r.s = 40; r.v = 17; r.x = -1; for (let i = 0; i < 260; i++) r.step(base({ steer: -r.x * 0.1 - 0.1 }), DT); ok(!r.events.some(e => e.type === 'burst'), 'riding beside one does nothing'); }
 
 /* facts */
 { const n = [0, 0, 0]; for (const f of FACTS) n[groupOf(f)]++; ok(n.join() === '30,21,15', 'facts are spread across the three places', n.join(' + ')); }

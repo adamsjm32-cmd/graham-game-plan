@@ -15,9 +15,17 @@ const SETS = {
   moon: [[['boulder', L]], [['boulder', R]], [['boulder', M]], [['crate', L], ['crate', L + 1.2]], [['barrel', R], ['barrel', R - 1.1]], [['can', M]], [['cone', R], ['cone', M, 9], ['cone', L, 18]]],
   city: [[['barrier', L]], [['barrier', R]], [['barrier', M]], [['cone', L], ['cone', M, 9], ['cone', R, 18]], [['box', R], ['box', R - 1], ['box', R - 0.5, 1]], [['can', L]], [['can', R], ['box', R - 1.2]], [['barrier', L], ['cone', M, 12]]]
 };
+/* Super bursts: a strip on the left, middle or right that he has to steer over. New spots each ride.
+   Never before a question, a stop, a giant ramp or a loop, so the speed is his to use. */
+export function placeBursts(T, r = Math.random, want = 7) {
+  const L = 10, W = 1.35, float = T.grav < 12 ? 52 : 0, bad = [[0, 70], [T.finish - 110, T.n], ...T.gates.map(g => [g.s0 - 100, g.b + 8]), ...T.pits.map(p => [p.s - 150, p.s + 22]), ...T.ramps.map(q => q.min ? [q.s0 - 190, q.s0 + q.len] : [q.s0 - 30, q.s0 + q.len + (q.name === 'big' ? 70 : 42) + float]), ...T.landers.map(q => [q.s0 - 60, q.s0 + q.len + 6 + float]), ...T.gaps.map(q => [q[0] - 40, q[1] + 60]), ...T.loops.map(q => [q.s0 - 190, q.s0 + q.len + 12])];
+  const free = []; for (let s = 70; s < T.finish - 110; s += 2) if (!bad.some(b => s + L > b[0] && s < b[1])) free.push(s);
+  const out = []; let last = 9; for (let guard = 0; out.length < want && free.length && guard < 500; guard++) { const s = free[r() * free.length | 0]; if (out.some(q => Math.abs(q.s - s) < 85)) continue; out.push({ s, x: 0, w: W, len: L, hit: false, gone: false }); }
+  out.sort((a, b) => a.s - b.s); for (const q of out) { const side = [-2.9, 0, 2.9].filter(x => x !== last); q.x = last = side[r() * side.length | 0]; } return out;
+}
 export function placeObstacles(T, theme, r = Math.random, want = 8) {
   // stretches with no question, stop, ramp or landing on them
-  const bad = [[0, 175], [T.finish - 60, T.n], ...T.gates.map(g => [g.s0 - 45, g.end + 6]), ...T.pits.map(p => [p.s - 128, p.s + 45]), ...T.ramps.map(q => [q.s0 - 55, q.s0 + q.len + (q.name === 'big' ? 82 : 46)]), ...T.ramps.filter(q => q.min).map(q => [q.s0 - 130, q.s0 + q.len]), ...T.landers.map(q => [q.s0 - 60, q.s0 + q.len + 70]), ...T.loops.map(q => [q.s0 - 130, q.s0 + q.len + 60]), ...(T.quiet || [])]; if (!SETS[theme]) return [];
+  const bad = [[0, 175], [T.finish - 60, T.n], ...T.gates.map(g => [g.s0 - 45, g.end + 6]), ...T.pits.map(p => [p.s - 128, p.s + 45]), ...T.ramps.map(q => [q.s0 - 55, q.s0 + q.len + (q.name === 'big' ? 82 : 46)]), ...T.ramps.filter(q => q.min).map(q => [q.s0 - 130, q.s0 + q.len]), ...T.landers.map(q => [q.s0 - 60, q.s0 + q.len + 70]), ...T.loops.map(q => [q.s0 - 130, q.s0 + q.len + 60]), ...T.bursts.map(q => [q.s - 26, q.s + 72]), ...(T.quiet || [])]; if (!SETS[theme]) return [];
   const free = []; for (let s = 175; s < T.finish - 60; s += 3) if (!bad.some(b => s > b[0] - 20 && s < b[1])) free.push(s);
   const out = [], spots = []; let last = null, guard = 0; const bag = [];
   while (spots.length < want && free.length && guard++ < 400) {

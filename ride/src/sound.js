@@ -87,6 +87,6 @@ export function makeSound() {
       else if (kind === 'word') [0, 2, 4].forEach((j, i) => tone(SCALE[(k + j) % 8] * (k + j > 7 ? 2 : 1), 0.7, 'triangle', 0.11, d + i * 0.055)); else if (kind === 'right') { tone(SCALE[(k + 3) % 8] * 2, 0.5, 'triangle', 0.1, d); tone(SCALE[(k + 5) % 8] * 2, 0.8, 'triangle', 0.1, d + 0.09); }
       else { tone(62, 1.5, 'sine', 0.42, d, 26); puff(1.7, 0.36, 1100, 'lowpass', d, 90); [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, 1.5, 'triangle', 0.075, d + i * 0.03)); for (let i = 0; i < 24; i++) puff(0.022, 0.09, 3600, 'highpass', d + 0.3 + Math.random() * 1.5); }
     },
-    finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.18, i * 0.11)); }, click() { tone(520, 0.06, 'triangle', 0.12); }
+    finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.18, i * 0.11)); }, click() { tone(520, 0.06, 'triangle', 0.12); }, key1(n) { tone(SCALE[Math.min(7, n - 1)] , 0.09, 'triangle', 0.13); }
   };
 }

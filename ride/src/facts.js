@@ -65,30 +65,3 @@ export function mastered(log) {
 /* which facts each place adds: 2s, 5s and 10s, then 3s, 4s and 11s, then the rest */
 export const GROUP = [[2, 10, 5], [11, 3, 4], [9, 6, 8, 12, 7]];
 export const groupOf = f => { const n = ORDER[Math.min(ORDER.indexOf(f.a), ORDER.indexOf(f.b))]; return GROUP.findIndex(g => g.includes(n)); };
-
-/* Chooses the 12 facts of one ride as it goes. */
-export class Picker {
-  constructor(st, level, r = Math.random) {
-    this.st = st; this.level = level; this.r = r; this.used = new Set(); this.again = []; this.n = 0; this.missRun = 0; this.fresh = 0;
-  }
-  state(f) { return this.st[f.k] || (groupOf(f) === 0 && [2, 5, 10].includes(ORDER[Math.min(ORDER.indexOf(f.a), ORDER.indexOf(f.b))]) ? 'known' : 'new'); }
-  from(kinds, any) {
-    const lv = f => any || groupOf(f) <= this.level, fav = f => groupOf(f) === this.level ? 3 : 1;
-    const c = FACTS.filter(f => !this.used.has(f.k) && kinds.includes(this.state(f)) && lv(f)); if (!c.length) return null;
-    let t = c.reduce((s, f) => s + fav(f), 0) * this.r(); for (const f of c) { t -= fav(f); if (t <= 0) return f; } return c[c.length - 1];
-  }
-  next() {
-    const i = this.n++;
-    // a missed fact comes back a few questions later
-    const due = this.again.findIndex(q => q.at <= i);
-    let f = null, back = false;
-    if (this.missRun >= 2) f = this.from(['known'], true);              // after two misses, one he knows
-    else if (due >= 0) { f = FACT[this.again.splice(due, 1)[0].k]; back = true; }
-    if (!f && [0, 4, 7, 10].includes(i)) f = this.from(['known']) || this.from(['known'], true);
-    if (!f && this.fresh < 3 && [3, 6, 9].includes(i)) { f = this.from(['work', 'new']); if (f) this.fresh++; }
-    f = f || this.from(['slow']) || this.from(['known']) || this.from(['slow', 'known'], true) || (this.fresh < 3 && (this.fresh++, this.from(['work', 'new'], true))) || FACTS[this.r() * FACTS.length | 0];
-    this.used.add(f.k);
-    const s = this.r() < 0.5; return { f, a: s ? f.a : f.b, b: s ? f.b : f.a, back, state: this.state(f) };
-  }
-  result(f, r) { if (r === 1) this.missRun = 0; else { this.missRun++; if (!this.again.some(q => q.k === f.k)) this.again.push({ k: f.k, at: this.n + 2 }); } }
-}

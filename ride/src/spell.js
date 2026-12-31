@@ -100,7 +100,7 @@ pock-et|ck|My keys are in my pocket.`, 5: `
 run-ning|dbl|She is running up the hill.
 swim-ming|dbl|We went swimming in the lake.
 stopped|dbl|The bus stopped at our street.
-planned|dbl|We planned the trip for weeks.
+planned|dbl|We planned a trip to the lake.
 hop-ping|dbl|The frog is hopping away.
 big-gest|dbl|That is the biggest fish I have seen.
 rid-ing|drop|He is riding down the trail.
@@ -112,7 +112,7 @@ car-ried|yi|He carried the bag upstairs.
 cried|yi|The baby cried all night.
 fun-ni-er|yi|This joke is even funnier.
 ba-bies|yi|The babies are asleep.
-hur-ried|yi|We hurried to the bus stop.
+hur-ried|yi|We hurried in from the rain.
 ta-ble|le|Set the table for dinner.
 puz-zle|le|The puzzle has a missing piece.
 lit-tle|le|A little bird sat on the roof.

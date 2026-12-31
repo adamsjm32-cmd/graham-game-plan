@@ -4,7 +4,7 @@ import { FACT, strategy } from './facts.js';
 import { STEPS } from './sums.js';
 import { CHECK, STEPSW, say as beatsOf } from './words.js';
 import { STEPSS, TIPS } from './spell.js';
-import { SKILLS, bank, levels, shown, masteredIn, skillOf, startHis } from './learn.js';
+import { SKILLS, bank, levels, shown, masteredIn, skillOf, startHis, factsFirst } from './learn.js';
 import { LEVELS, BY_N } from './levels.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15,7 +15,7 @@ const SAY = { mastered: 'Mastered', known: 'Solid', slow: 'Getting there', work:
 
 /* all the numbers, in one place, so the page and the copied summary always agree. start: where the skills began */
 export function report(log, reps, start) {
-  const All = log.filter(e => e.y === 'q' && skillOf(e)), rides = log.filter(e => e.y === 'ride'), st = shown(log, reps), lv = levels(log, start || startHis(reps)), week = Date.now() - 7 * 864e5, first = L => L.filter(e => e.r === 1).length;
+  const All = log.filter(e => e.y === 'q' && skillOf(e)), rides = log.filter(e => e.y === 'ride'), st = shown(log, reps), lv = start ? levels(log, start) : factsFirst(levels(log, startHis(reps)), st), week = Date.now() - 7 * 864e5, first = L => L.filter(e => e.r === 1).length;
   const skills = SKILLS.map(S => {
     const Q = All.filter(e => skillOf(e) === S.id), by = {}, ms = masteredIn(log, S.id); for (const e of Q) (by[e.k] = by[e.k] || []).push(e); const own = Q.filter(e => /^(type|match|build|spell)$/.test(e.m) && !e.as), now = Q.filter(e => e.t >= week), was = Q.filter(e => e.t < week);
     const items = bank(S.id).map(q => { const L = by[q.k] || []; return { q, n: L.length, first: first(L), miss: L.filter(e => e.r !== 1).length, last: L.length ? L[L.length - 1].t : 0, wrong: [...new Set(L.flatMap(e => e.w || []))], st: ms.has(q.k) ? 'mastered' : st[FACT[q.k] ? q.k : S.id + q.k] || 'new' }; });

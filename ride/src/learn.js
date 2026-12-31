@@ -35,6 +35,8 @@ export function shown(log, reps) {
   const st = standing(reps, log), by = {}; for (const e of log) if (e.y === 'q' && !FACT[e.k]) (by[skillOf(e) + e.k] = by[skillOf(e) + e.k] || []).push(e);
   for (const k in by) { const L = by[k].slice(-3); st[k] = L[L.length - 1].r !== 1 ? 'work' : L.filter(e => e.r === 1).length >= 2 ? 'known' : 'slow'; } return st;
 }
+/* His edition: the times tables and dividing facts come first. Bigger problems wait until most of the facts are solid. */
+export function factsFirst(lv, st) { const solid = id => BANK[id].filter(q => q.L < 4 && st[FACT[q.k] ? q.k : id + q.k] === 'known').length; if (solid('x') < 50) lv.x = Math.min(lv.x, 3.49); if (solid('/') < 80) lv['/'] = Math.min(lv['/'], 3.49); return lv; }
 const keyOf = (id, q) => FACT[q.k] ? q.k : id + q.k;
 /* Mastered: right on the first try with no help, on 3 different days. Picking from three choices does not count. Typing it, building it or finding the voice that says it does. */
 export function masteredIn(log, id) { const d = {}; for (const e of log) if (e.y === 'q' && e.r === 1 && !e.as && /^(type|match|build|spell)$/.test(e.m) && skillOf(e) === id) (d[e.k] = d[e.k] || new Set()).add(new Date(e.t).toDateString()); return new Set(Object.keys(d).filter(k => d[k].size >= 3)); }
@@ -52,7 +54,7 @@ class Deck {
     const aim = Math.max(1, lv - 0.2); let want = Math.floor(aim) + (r() < aim % 1 ? 1 : 0); if (this.run >= 2) want = Math.floor(lv) - 1; else if (i === 0 && !placing) want--; want = Math.max(1, Math.min(top, want));
     /* near the right step first, then a step away, and so on. With enough new ones already, only ones he has met. */
     const full = !placing && m.fresh >= FRESH; for (const strict of full ? [true, false] : [false]) for (let d = 0; d < top; d++) for (const L of d ? [want - d, want + d] : [want]) {
-      let C = B.filter(q => q.L === L && !(strict && this.keepsake(q) && ['new', 'work'].includes(this.state(q)))); if (!C.length) continue; if (this.run >= 2) { const K = C.filter(q => ['known', 'slow'].includes(this.state(q))); if (K.length) C = K; }
+      if (L > 3 && m.facts && 'x/'.includes(id) && m.lv[id] <= 3.49) continue; let C = B.filter(q => q.L === L && !(strict && this.keepsake(q) && ['new', 'work'].includes(this.state(q)))); if (!C.length) continue; if (this.run >= 2) { const K = C.filter(q => ['known', 'slow'].includes(this.state(q))); if (K.length) C = K; }
       const w = q => ({ work: 3, slow: 2.4, new: 1.6, known: m.done(id).has(q.k) ? 0.35 : 1 })[this.state(q)]; let t = C.reduce((s, q) => s + w(q), 0) * r(); const q = C.find(z => (t -= w(z)) <= 0) || C[C.length - 1];
       this.used.add(q.k); if (!placing && this.keepsake(q) && ['new', 'work'].includes(this.state(q))) m.fresh++; return { q };
     }
@@ -68,7 +70,7 @@ class Deck {
 }
 /* ---------- one ride ---------- */
 export class Mix {
-  constructor({ log, reps, start, plan, r = Math.random }) { this.log = log; this.r = r; this.lv = levels(log, start); this.st = shown(log, reps); this.i = 0; this.fresh = 0; this.memo = {}; this.plan = plan.filter(id => SKILL[id]); if (!this.plan.length) this.plan = ['x']; this.decks = Object.fromEntries(this.plan.map(id => [id, new Deck(id, this)])); this.bag = []; this.last = ''; }
+  constructor({ log, reps, start, plan, facts = false, r = Math.random }) { this.log = log; this.r = r; this.lv = levels(log, start); this.st = shown(log, reps); this.facts = facts; if (facts) factsFirst(this.lv, this.st); this.i = 0; this.fresh = 0; this.memo = {}; this.plan = plan.filter(id => SKILL[id]); if (!this.plan.length) this.plan = ['x']; this.decks = Object.fromEntries(this.plan.map(id => [id, new Deck(id, this)])); this.bag = []; this.last = ''; }
   done(id) { return this.memo[id] || (this.memo[id] = masteredIn(this.log, id)); }
   /* every chosen skill gets a turn before any comes around again */
   turn() { if (!this.bag.length) { this.bag = this.plan.slice(); for (let i = this.bag.length - 1; i > 0; i--) { const j = this.r() * (i + 1) | 0;[this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]]; } if (this.bag.length > 1 && this.bag[this.bag.length - 1] === this.last) this.bag.unshift(this.bag.pop()); } return this.decks[this.last = this.bag.pop()]; }
@@ -77,6 +79,7 @@ export class Mix {
   /* a missed one comes back a few questions later. The level moves right away, so the next one already fits better. */
   result(it, r, ms = 9999, helped = 0) {
     const id = it.sk, D = this.decks[id], k = keyOf(id, it.f); if (!(r === 1 && helped)) this.lv[id] = step(this.lv[id], this.lv.n[id]++, r, it.f.L - this.lv[id], ms < 6000, SKILL[id].top);
+    if (this.facts) factsFirst(this.lv, this.st);
     if (r === 1) { D.run = 0; if (!FACT[it.f.k]) this.st[k] = !this.st[k] || this.st[k] === 'work' ? 'slow' : 'known'; else if (this.st[k] === 'work' || !this.st[k]) this.st[k] = 'slow'; }
     else { D.run++; this.st[k] = 'work'; if (!D.again.some(q => q.k === it.f.k)) D.again.push({ k: it.f.k, at: this.i + 2 }); }
   }

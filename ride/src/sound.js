@@ -34,7 +34,7 @@ export function makeSound() {
       const want = 0.3 + push * 0.5 + (r.turbo ? 0.35 : 0) + (r.burst ? 0.5 : 0); eng += (want - eng) * (want > eng ? 0.12 : 0.012); const g = motorOn ? live * eng * Math.min(1, v / 5) : 0, f = 62 + v * 4.6 + (r.turbo || r.burst ? 26 : 0) + (air ? 14 : 0);
       set(n.o1.frequency, f, 0.09); set(n.o2.frequency, f * 2.004, 0.09); set(n.o3.frequency, f * 4.01, 0.09);
       set(n.motor.fl.frequency, 240 + v * 26 + (r.turbo ? 260 : 0)); set(n.motor.g.gain, g * 0.052, 0.08); set(n.whine.fl.frequency, f * 4); set(n.whine.g.gain, g * 0.008, 0.1);
-      const pv = r.T.paved(r.s) && !r.off; set(n.tire.fl.frequency, pv ? 1500 : 420, 0.04); set(n.tire.g.gain, live * (air ? 0 : v * (pv ? 0.0017 : 0.0052)), air ? 0.015 : 0.03);
+      if (r.board) { const w = r.board === 'surf'; set(n.motor.g.gain, 0, 0.05); set(n.whine.g.gain, 0, 0.05); set(n.tire.fl.frequency, w ? 1100 : 2300, 0.05); set(n.tire.g.gain, live * (air ? 0 : v * (0.0042 + Math.abs(r.steer) * 0.004)), 0.05); set(n.skid.g.gain, 0, 0.05); set(n.wind.g.gain, live * (w ? 0.05 + (r.tube > 0 ? 0.08 : 0) : 0.035), 0.15); return; } const pv = r.T.paved(r.s) && !r.off; set(n.tire.fl.frequency, pv ? 1500 : 420, 0.04); set(n.tire.g.gain, live * (air ? 0 : v * (pv ? 0.0017 : 0.0052)), air ? 0.015 : 0.03);
       set(n.skid.g.gain, live * (r.drift && !air ? 0.12 : 0), 0.05); set(n.skid.fl.frequency, pv ? 1700 : 800);
       set(n.wind.g.gain, live * (Math.min(0.12, Math.max(0, v - 18) * 0.007) + (air ? 0.03 : 0)), 0.12);
     },

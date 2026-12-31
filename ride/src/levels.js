@@ -1,8 +1,8 @@
 /* The journeys. Each one is a road from a starting point to a real place.
    A piece of road is: length, curve (1/radius, + is right), slope, surface (0 dirt, 1 pavement), feature.
-   Features: gate = a question on the road, pit = charging stop, r1 = easy ramp, r2 = big ramp. Any other name marks a landmark. */
+   Features: gate = a question on the road, pit = charging stop, r1 = easy ramp, r2 = big ramp, surf = a wave to ride, snow = a run to snowboard down. Any other name marks a landmark. */
 const p = (len, k = 0, g = 0, surf = 0, f = '') => [len, k, g, surf, f];
-const GATE = s => p(185, 0, 0, s, 'gate'), PIT = p(130, 0, 0, 1, 'pit'), MEGA = (s, len = 300) => p(len, 0, 0, s, 'mega'), LOOP = p(195, 0, 0, 1, 'loop');
+const GATE = s => p(185, 0, 0, s, 'gate'), PIT = p(130, 0, 0, 1, 'pit'), MEGA = (s, len = 300) => p(len, 0, 0, s, 'mega'), LOOP = p(195, 0, 0, 1, 'loop'), SURF = p(480, 0, 0, 0, 'surf'), SNOW = p(500, 0, -0.1, 0, 'snow');
 
 /* What he works on is his choice before each ride (learn.js), so no road belongs to one subject.
    secret: opens when every question on a ride has been answered right. No questions on it, only tricks. */
@@ -22,14 +22,14 @@ export const LEVELS = [
     road: [p(120, 0, 0, 1), p(110, -1 / 130, 0.03, 1), GATE(1), p(130, -1 / 80, 0.03, 1), p(150, 0, 0, 1, 'r1'), GATE(1),
       p(120, 1 / 75, 0.03, 1), p(290, 0, 0, 1, 'bridge'), GATE(1), PIT,
       p(100, 1 / 90, -0.05, 0), p(110, -1 / 85, -0.05, 0), p(240, 0, 0, 0, 'r2'), GATE(0), p(125, 1 / 78, -0.04, 1), p(60, 0, 0, 1), p(115, -1 / 72, -0.03, 1), GATE(1), PIT,
-      p(150, 0, 0, 0, 'r1'), p(100, -1 / 100, -0.02, 0), GATE(0), MEGA(1, 310), p(50, 0, 0, 1), p(150, 0, 0, 1)],
+      p(115, 1 / 100, -0.055, 1), SURF, p(125, -1 / 95, 0.055, 1), GATE(0), MEGA(1, 310), p(50, 0, 0, 1), p(150, 0, 0, 1)],
     secret: { id: 'sunset', name: 'Golden Leap', to: 'across the sunset sea', theme: 'coast', look: 'sunset', opt: { free: true },
-      road: [p(120, 0, 0, 1), MEGA(1), p(120, -1 / 85, 0.03, 1), MEGA(1), p(240, 0, 0, 1, 'r2'), p(115, 1 / 78, 0, 1), LOOP, p(100, 1 / 100, -0.03, 1), MEGA(1, 310), p(50, 0, 0, 1), p(150, 0, 0, 1)] }
+      road: [p(120, 0, 0, 1), MEGA(1), p(120, -1 / 85, 0.03, 1), MEGA(1), p(120, 1 / 90, -0.065, 1), SURF, p(125, -1 / 85, 0.065, 1), LOOP, p(100, 1 / 100, -0.03, 1), MEGA(1, 310), p(50, 0, 0, 1), p(150, 0, 0, 1)] }
   },
   {
     id: 'frost', n: 3, name: 'Frost Peak', to: 'to the Sky Lodge', need: 100, theme: 'frost',
     road: [p(130, 0, 0, 1), p(105, 1 / 90, 0.03, 1), GATE(1), p(150, 0, 0, 0, 'r1'), p(110, -1 / 78, 0.03, 0), GATE(0), p(200, 0, 0, 1, 'cave'), p(100, -1 / 95, 0.02, 1), GATE(1), PIT,
-      MEGA(1), p(115, 1 / 76, -0.05, 0), GATE(0), p(235, 0, 0, 0, 'r2'), p(105, 1 / 84, -0.05, 1), GATE(1), p(110, -1 / 80, -0.02, 1), GATE(1), PIT,
+      MEGA(1), p(115, 1 / 76, -0.05, 0), GATE(0), SNOW, p(105, 1 / 84, -0.05, 1), GATE(1), p(110, -1 / 80, -0.02, 1), GATE(1), PIT,
       p(190, 0, 0, 1, 'lake'), p(100, -1 / 92, -0.03, 1), MEGA(1, 310), p(50, 0, 0, 1), p(150, 0, 0, 1)],
     secret: { id: 'aurora', name: 'Aurora Road', to: 'over the northern lights', theme: 'sky', look: 'aurora', opt: { free: true, thin: true, grav: 11, mega: 15 },
       road: [p(130, 0, 0, 1), LOOP, p(120, 1 / 80, 0.06, 1), MEGA(1, 310), p(130, -1 / 72, -0.06, 1), p(235, 0, 0, 1, 'r2'), LOOP, p(110, 1 / 76, 0, 1), MEGA(1, 320), p(50, 0, 0, 1), p(150, 0, 0, 1)] }

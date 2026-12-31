@@ -50,10 +50,9 @@ class Deck {
     const { m, id } = this, r = m.r, i = this.n++, lv = m.lv[id], placing = (m.lv.n[id] || 0) + this.used.size < 8, B = BANK[id].filter(q => !this.used.has(q.k)), top = SKILL[id].top;
     const due = this.again.findIndex(q => q.at <= m.i && itemOf(q.k).L < lv + 1); if (due >= 0 && this.run < 2) { const q = itemOf(this.again.splice(due, 1)[0].k); this.used.add(q.k); return { q, back: true }; }
     const aim = Math.max(1, lv - 0.2); let want = Math.floor(aim) + (r() < aim % 1 ? 1 : 0); if (this.run >= 2) want = Math.floor(lv) - 1; else if (i === 0 && !placing) want--; want = Math.max(1, Math.min(top, want));
-    /* near the right step first, then a step away, and so on */
-    for (let d = 0; d < top; d++) for (const L of d ? [want - d, want + d] : [want]) {
-      let C = B.filter(q => q.L === L); if (!C.length) continue; if (this.run >= 2) { const K = C.filter(q => ['known', 'slow'].includes(this.state(q))); if (K.length) C = K; }
-      if (!placing && m.fresh >= FRESH) { const K = C.filter(q => !this.keepsake(q) || !['new', 'work'].includes(this.state(q))); if (K.length) C = K; else if (d < 2) continue; }
+    /* near the right step first, then a step away, and so on. With enough new ones already, only ones he has met. */
+    const full = !placing && m.fresh >= FRESH; for (const strict of full ? [true, false] : [false]) for (let d = 0; d < top; d++) for (const L of d ? [want - d, want + d] : [want]) {
+      let C = B.filter(q => q.L === L && !(strict && this.keepsake(q) && ['new', 'work'].includes(this.state(q)))); if (!C.length) continue; if (this.run >= 2) { const K = C.filter(q => ['known', 'slow'].includes(this.state(q))); if (K.length) C = K; }
       const w = q => ({ work: 3, slow: 2.4, new: 1.6, known: m.done(id).has(q.k) ? 0.35 : 1 })[this.state(q)]; let t = C.reduce((s, q) => s + w(q), 0) * r(); const q = C.find(z => (t -= w(z)) <= 0) || C[C.length - 1];
       this.used.add(q.k); if (!placing && this.keepsake(q) && ['new', 'work'].includes(this.state(q))) m.fresh++; return { q };
     }

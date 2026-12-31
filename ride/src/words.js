@@ -99,7 +99,7 @@ bubble|bub-ble|babble,bobble,pebble|A ball of soap and air.|l
 unlock|un-lock|unload,unlike,uncork|To open it with a key.|p|un=undo
 replay|re-play|reply,relay,repay|To play it again.|p|re=again
 preview|pre-view|review,prevent,previous|A look before it comes out.|p|pre=before
-mistake|mis-take|mistook,misplace,intake|Something you got wrong.|p|mis=wrong
+mistake|mis-take|mistaken,misplace,intake|Something you got wrong.|p|mis=wrong
 helpful|help-ful|helpless,hopeful,helper|Ready to help.|s|ful=full of
 careless|care-less|careful,caress,carefree|Not being careful.|s|less=without
 darkness|dark-ness|darkest,dullness,darken|When there is no light.|s`, 3: `
@@ -115,7 +115,7 @@ posture|pos-ture|pasture,poster,pastor|How you sit or stand.
 fracture|frac-ture|fraction,structure,rapture|A crack in a bone.
 avalanche|av-a-lanche|avenue,available,allowance|Snow crashing down a mountain.
 enormous|e-nor-mous|ominous,numerous,anonymous|Very, very big.
-basement|base-ment|casement,placement,baseman|The room under a house.
+basement|base-ment|casement,placement,baseline|The room under a house.
 television|tel-e-vi-sion|telephone,telescope,supervision|You watch shows on it.||tele=far`, 4: `
 explosion|ex-plo-sion|expansion,exposure,erosion|A big blast.
 permission|per-mis-sion|admission,promotion,persuasion|When someone says you may.

@@ -149,7 +149,7 @@ export function buildRider(M) {
   const UPV = V(0, 1, 0), ZV = V(0, 0, 1);
   /* put on what he picked */
   function wear(L) {
-    if (!kit.paint(L)) return; const C = k => HEX[L[k]], black = L.boots === 'Black'; for (const k in hats) hats[k].visible = k === L.helmet; for (const k in tops) tops[k].visible = k === L.top; R.shell2.color.set(C('h1')); R.peak.color.set(C('h3')); R.strap.color.set(C('h3')); R.mask.color.set(C('h2')); R.lens.color.set(dark(C('lens'), 0.35)); R.knuck.color.set(C('s3')); R.armor.color.set(C('s2')); R.hood.color.set(dark(C('s1'), 0.18));
+    if (!kit.paint(L)) return; const C = k => HEX[L[k]], black = L.boots === 'Black'; for (const k in hats) hats[k].visible = k === L.helmet; for (const k in tops) tops[k].visible = k === L.top; R.shell2.color.set(C('h1')); R.peak.color.set(C('h3')); R.strap.color.set(C('h3')); R.mask.color.set(C('h2')); R.lens.color.set(dark(C('lens'), 0.08)); R.lens.iridescence = L.lens === 'Blue' ? 1 : 0.22; R.lens.roughness = 0.1; R.knuck.color.set(C('s3')); R.armor.color.set(C('s2')); R.hood.color.set(dark(C('s1'), 0.18));
     R.glove.color.set(L.gloves === 'Black' ? '#1b1c26' : dark(C('gloves'), 0.12)); R.boot.color.set(L.boots === 'White' ? '#f3efe6' : C('boots')); R.bootD.color.set(black ? '#3a3c4a' : '#1d1e28'); R.seatP.color.set(dark(C('p1'), 0.12)); const f = WIDE[L.fit]; torso.scale.x = torso.scale.z = 1 + (f - 1) * 0.55; for (const a of arms) a.L.k = f; for (const l of legs) l.L.k = WIDE[L.legs];
   }
   wear(LOOK0); return { G, R, pose, wear };

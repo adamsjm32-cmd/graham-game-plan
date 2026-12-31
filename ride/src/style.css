@@ -200,3 +200,6 @@ h1{font-weight:800;font-size:clamp(84px,27vmin,250px);line-height:.8;color:var(-
 .nums{display:flex;gap:14px;justify-content:center;margin:auto 0}.nums div{display:grid;justify-items:center;gap:4px}.nums b{font-size:128px;line-height:.86;font-weight:800;min-width:.7em;text-align:center}.nums button{width:84px;height:48px;border-radius:10px;background:rgba(255,243,220,.14);font-size:24px}
 .foot .mix{background:var(--coral);color:#fff}
 @media (max-height:430px){.nums b{font-size:64px}.nums button{height:36px}.opts button{min-height:36px;font-size:18px}.pal button{min-height:28px}.zones u{width:22px;height:22px}}
+#panel.pic .duo.sgs{display:flex}#panel.pic .duo.sgs [data-a]{display:none}#panel.pic .duo.sgs .sg{flex:1}
+@media (orientation:portrait){#q.spq #qt{margin-top:calc(74px + var(--t))}}
+#panel .foot{background:var(--ink);box-shadow:0 -8px 12px var(--ink),0 16px 0 var(--ink)}
